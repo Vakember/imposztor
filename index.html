@@ -254,6 +254,14 @@ h1 {line-height:0}
 .secret.visible .face {display:flex;animation:turn .22s cubic-bezier(.15,.74,.25,1.14) both}
 .face strong {font-size:clamp(28px,5.8vw,39px);line-height:1.04;max-width:100%;padding:0 4px;overflow-wrap:anywhere;hyphens:auto}
 .face strong.long {font-size:clamp(22px,4.6vw,29px)}
+.spy-label {display:inline-flex;align-items:center;gap:7px;margin-bottom:3px;padding:1px 14px 1px 8px;line-height:1;font-size:19px;letter-spacing:-.03em;background:var(--sheet);border:2px solid var(--ink);border-radius:12px;box-shadow:2px 2px var(--ink);transform:rotate(-2deg)}
+.spy-label svg {width:34px;height:34px}
+.spy-label~strong {font-size:clamp(24px,7vw,36px)}
+@media (max-height:740px), (max-width:365px) {
+  .secret .spy-label {font-size:16px}
+  .secret .spy-label svg {width:27px;height:27px}
+  .spy-label~strong {font-size:clamp(21px,7vw,29px)}
+}
 .finished {overflow:hidden}
 .finished>svg {margin-bottom:15px;animation:pop .45s cubic-bezier(.2,.8,.2,1.6)}
 .finished p {margin:17px auto 14px;max-width:334px;font-size:17px}
@@ -551,376 +559,380 @@ dialog::backdrop {background:#19152278;backdrop-filter:blur(4px)}
   <script>
   'use strict';
   (() => {
-// Minden sor egy saját témacsoport. A "|" jellel elválasztott feladványok egyben jelennek meg.
+// Feladvány~segédszó párok. A segédszót csak az imposztor kapja meg.
 const packs = [
   ["Állatok", `
-Kutya|Macska|Aranyhal|Papagáj|Hörcsög|Tengerimalac|Nyúl|Teknős|Kanári|Vadászgörény
-Ló|Szamár|Kecske|Juh|Tehén|Kakas|Kacsa|Liba|Pulyka|Disznó
-Róka|Farkas|Medve|Őz|Szarvas|Vaddisznó|Sün|Mókus|Vakond|Denevér
-Oroszlán|Tigris|Elefánt|Zsiráf|Zebra|Víziló|Orrszarvú|Gepárd|Gorilla|Koala
-Kenguru|Panda|Lajhár|Teve|Szurikáta|Cápa|Delfin|Bálna|Polip|Medúza
-Tengeri csillag|Csikóhal|Fóka|Pingvin|Rák|Krokodil|Béka|Kaméleon|Kígyó|Gőte
-Sas|Bagoly|Gólya|Galamb|Flamingó|Páva|Strucc|Harkály|Méh|Szúnyog
-Hangya|Pók|Pillangó|Katica|Csiga|Vörös panda|Mosómedve|Borz|Vidra|Hód
-Hiúz|Rozmár|Leopárd|Láma|Alpaka|Jávorszarvas|Bölény|Tapír|Kobra|Kardszárnyú delfin
-Gömbhal|Pelikán|Jégmadár|Kakadu|Kolibri|Szitakötő|Szöcske|Kullancs|Skorpió|Földigiliszta
+Kutya~Hűség|Macska~Doboz|Aranyhal~Csillogás|Papagáj~Utánzás|Hörcsög~Kerék|Tengerimalac~Forgács|Nyúl~Ugrás|Teknős~Lassúság|Kanári~Dallam|Vadászgörény~Bújócska
+Ló~Nyereg|Szamár~Makacsság|Kecske~Szikla|Juh~Pulóver|Tehén~Legelő|Kakas~Hajnal|Kacsa~Tó|Liba~Tollpárna|Pulyka~Ünnep|Disznó~Sár
+Róka~Alkonyat|Farkas~Falka|Medve~Barlang|Őz~Riadalom|Szarvas~Tisztás|Vaddisznó~Avar|Sün~Védelem|Mókus~Tartalék|Vakond~Alagút|Denevér~Alkonyat
+Oroszlán~Király|Tigris~Csíkok|Elefánt~Emlékezet|Zsiráf~Magasság|Zebra~Forgalom|Víziló~Folyó|Orrszarvú~Páncél|Gepárd~Rajt|Gorilla~Erő|Koala~Szundítás
+Kenguru~Rugó|Panda~Fekete|Lajhár~Ág|Teve~Oázis|Szurikáta~Őrség|Cápa~Uszony|Delfin~Fütty|Bálna~Óriás|Polip~Ölelés|Medúza~Csípés
+Tengeri csillag~Szimmetria|Csikóhal~Sakk|Fóka~Part|Pingvin~Frakk|Rák~Olló|Krokodil~Páncél|Béka~Eső|Kaméleon~Rejtőzködés|Kígyó~Vedlés|Gőte~Tópart
+Sas~Magaslat|Bagoly~Éjszaka|Gólya~Kémény|Galamb~Üzenet|Flamingó~Egyensúly|Páva~Legyező|Strucc~Futás|Harkály~Kopogás|Méh~Virág|Szúnyog~Zümmögés
+Hangya~Szorgalom|Pók~Sarok|Pillangó~Átalakulás|Katica~Szerencse|Csiga~Eső|Vörös panda~Lombkorona|Mosómedve~Maszk|Borz~Csíkos|Vidra~Csúszda|Hód~Gát
+Hiúz~Lopakodás|Rozmár~Sarkvidék|Leopárd~Mintás|Láma~Hegység|Alpaka~Puha|Jávorszarvas~Kanada|Bölény~Préri|Tapír~Ormány|Kobra~Kosár|Kardszárnyú delfin~Fekete
+Gömbhal~Levegő|Pelikán~Halászat|Jégmadár~Villanás|Kakadu~Bóbita|Kolibri~Lebegés|Szitakötő~Vízpart|Szöcske~Rét|Kullancs~Kirándulás|Skorpió~Sivatag|Földigiliszta~Talaj
 `],
   ["Ételek", `
-Pizza|Hamburger|Hot dog|Gyros|Taco|Burrito|Szusi|Rántott hús|Sült krumpli|Lasagne
-Spagetti|Kebab|Tavaszi tekercs|Csirkefalatok|Melegszendvics|Lángos|Gulyásleves|Halászlé|Lecsó|Töltött káposzta
-Pörkölt|Túrós csusza|Paprikás krumpli|Rakott krumpli|Zöldborsófőzelék|Meggyleves|Húsleves|Tojásos nokedli|Hurka|Kolbász
-Kifli|Zsemle|Kenyér|Pogácsa|Perec|Croissant|Rántotta|Tükörtojás|Vaj|Sajt
-Sonka|Szalámi|Joghurt|Müzli|Zabkása|Alma|Körte|Banán|Eper|Görögdinnye
-Ananász|Szőlő|Málna|Citrom|Narancs|Őszibarack|Szilva|Cseresznye|Kivi|Mangó
-Uborka|Paradicsom|Sárgarépa|Hagyma|Fokhagyma|Kukorica|Brokkoli|Padlizsán|Gomba|Sütőtök
-Rizs|Ketchup|Mustár|Majonéz|Savanyú káposzta|Rántott sajt|Chilis bab|Sült csirke|Gyümölcssaláta|Cézársaláta
-Tócsni|Túrós batyu|Borsóleves|Paradicsomleves|Macis sajt|Tojáskrém|Padlizsánkrém|Szalonna|Halrudacska|Tonhal
-Garnéla|Lazac|Avokádó|Cékla|Olajbogyó|Grapefruit|Kókuszdió|Ribizli|Füge|Gránátalma
+Pizza~Szelet|Hamburger~Torony|Hot dog~Stadion|Gyros~Forgás|Taco~Roppanás|Burrito~Csomag|Szusi~Pálcika|Rántott hús~Vasárnap|Sült krumpli~Köret|Lasagne~Rétegek
+Spagetti~Csavarás|Kebab~Parázs|Tavaszi tekercs~Zöldség|Csirkefalatok~Mártogatás|Melegszendvics~Olvadás|Lángos~Strand|Gulyásleves~Bogrács|Halászlé~Karácsony|Lecsó~Nyár|Töltött káposzta~Levél
+Pörkölt~Szaft|Túrós csusza~Tepertő|Paprikás krumpli~Egytálétel|Rakott krumpli~Rétegek|Zöldborsófőzelék~Menza|Meggyleves~Hideg|Húsleves~Család|Tojásos nokedli~Tavasz|Hurka~Vásár|Kolbász~Füst
+Kifli~Hold|Zsemle~Szendvics|Kenyér~Szeletelés|Pogácsa~Vendégség|Perec~Csomó|Croissant~Reggeli|Rántotta~Serpenyő|Tükörtojás~Napsütés|Vaj~Kenés|Sajt~Érlelés
+Sonka~Húsvét|Szalámi~Karika|Joghurt~Kanál|Müzli~Reggel|Zabkása~Meleg|Alma~Ősz|Körte~Izzó|Banán~Energia|Eper~Tejszín|Görögdinnye~Kánikula
+Ananász~Korona|Szőlő~Fürt|Málna~Bokor|Citrom~Tea|Narancs~Gerezd|Őszibarack~Bolyhos|Szilva~Lekvár|Cseresznye~Páros|Kivi~Szőrös|Mangó~Trópus
+Uborka~Karika|Paradicsom~Szósz|Sárgarépa~Ropogás|Hagyma~Könny|Fokhagyma~Illat|Kukorica~Mozi|Brokkoli~Lombkorona|Padlizsán~Lila|Gomba~Erdő|Sütőtök~Ősz
+Rizs~Szemek|Ketchup~Flakon|Mustár~Virsli|Majonéz~Krémes|Savanyú káposzta~Tél|Rántott sajt~Olvadás|Chilis bab~Tűz|Sült csirke~Ropogós|Gyümölcssaláta~Színek|Cézársaláta~Öntet
+Tócsni~Reszelés|Túrós batyu~Pékség|Borsóleves~Tavasz|Paradicsomleves~Betűk|Macis sajt~Háromszög|Tojáskrém~Pirítós|Padlizsánkrém~Füstös|Szalonna~Parázs|Halrudacska~Panír|Tonhal~Konzerv
+Garnéla~Tenger|Lazac~Folyó|Avokádó~Villa|Cékla~Folt|Olajbogyó~Mediterrán|Grapefruit~Keserű|Kókuszdió~Pálma|Ribizli~Savanyú|Füge~Aprómagvas|Gránátalma~Rubin
 `],
   ["Italok és finomságok", `
-Csapvíz|Ásványvíz|Szóda|Limonádé|Bodzaszörp|Almalé|Narancslé|Kóla|Jeges tea|Gyümölcsturmix
-Energiaital|Sportital|Kókuszvíz|Málnaszörp|Paradicsomlé|Kakaó|Forró csoki|Tej|Kávé|Cappuccino
-Jegeskávé|Zöld tea|Kamillatea|Tejeskávé|Puncs|Pezsgő|Sör|Vörösbor|Fröccs|Koktél
-Palacsinta|Gofri|Fánk|Kürtőskalács|Rétes|Zserbó|Mézeskalács|Aranygaluska|Túrógombóc|Somlói galuska
-Kakaós csiga|Bejgli|Kókuszgolyó|Madártej|Tejbegríz|Fagylalt|Jégkrém|Tiramisu|Muffin|Brownie
-Sajttorta|Marcipán|Puding|Krémes|Piskóta|Almás pite|Tejszínhab|Lekvár|Méz|Mogyorókrém
-Gumicukor|Nyalóka|Vattacukor|Étcsoki|Rágógumi|Pillecukor|Bonbon|Karamella|Keksz|Pattogatott kukorica
-Csipsz|Ropi|Sós mogyoró|Pisztácia|Tökmag|Bubble tea|Alkoholmentes sör|Epres tejturmix|Kefir|Kávéhab
-Matcha|Jégkása|Gyömbérsör|Vaníliás karika|Dobostorta|Képviselőfánk|Törökméz|Túrótorta|Gyümölcstorta|Csokoládéfondü
-Habcsók|Nápolyi|Keksztekercs|Macaron|Müzliszelet|Mézes krémes|Pudingpor|Gesztenyepüré|Mazsola|Tortagyertya
+Csapvíz~Pohár|Ásványvíz~Forrás|Szóda~Buborék|Limonádé~Terasz|Bodzaszörp~Virág|Almalé~Prés|Narancslé~Reggeli|Kóla~Jégkocka|Jeges tea~Citrom|Gyümölcsturmix~Sűrű
+Energiaital~Éjszaka|Sportital~Edzés|Kókuszvíz~Pálma|Málnaszörp~Hígítás|Paradicsomlé~Fűszer|Kakaó~Reggeli|Forró csoki~Tél|Tej~Bajusz|Kávé~Ébredés|Cappuccino~Felhő
+Jegeskávé~Nyár|Zöld tea~Levelek|Kamillatea~Nyugalom|Tejeskávé~Reggel|Puncs~Vásár|Pezsgő~Koccintás|Sör~Korsó|Vörösbor~Folt|Fröccs~Terasz|Koktél~Esernyő
+Palacsinta~Feldobás|Gofri~Rács|Fánk~Farsang|Kürtőskalács~Vásár|Rétes~Nyújtás|Zserbó~Ünnep|Mézeskalács~Dísz|Aranygaluska~Sodó|Túrógombóc~Morzsa|Somlói galuska~Kanál
+Kakaós csiga~Pékség|Bejgli~Repedés|Kókuszgolyó~Reszelék|Madártej~Felhő|Tejbegríz~Gyerekkor|Fagylalt~Tölcsér|Jégkrém~Pálcika|Tiramisu~Réteg|Muffin~Papír|Brownie~Szaftos
+Sajttorta~Szelet|Marcipán~Mandula|Puding~Remegés|Krémes~Cukrászda|Piskóta~Levegős|Almás pite~Rács|Tejszínhab~Könnyű|Lekvár~Befőzés|Méz~Ragacsos|Mogyorókrém~Kenyér
+Gumicukor~Rugalmas|Nyalóka~Pálca|Vattacukor~Vásár|Étcsoki~Keserű|Rágógumi~Buborék|Pillecukor~Tábortűz|Bonbon~Ajándék|Karamella~Olvadás|Keksz~Morzsa|Pattogatott kukorica~Film
+Csipsz~Zacskó|Ropi~Törés|Sós mogyoró~Buli|Pisztácia~Héj|Tökmag~Rágcsálás|Bubble tea~Gyöngy|Alkoholmentes sör~Sofőr|Epres tejturmix~Rózsaszín|Kefir~Savanykás|Kávéhab~Könnyű
+Matcha~Japán|Jégkása~Szívószál|Gyömbérsör~Csípős|Vaníliás karika~Keksz|Dobostorta~Karamell|Képviselőfánk~Töltelék|Törökméz~Vásár|Túrótorta~Friss|Gyümölcstorta~Zselé|Csokoládéfondü~Mártogatás
+Habcsók~Levegő|Nápolyi~Rétegek|Keksztekercs~Spirál|Macaron~Színes|Müzliszelet~Túra|Mézes krémes~Ünnep|Pudingpor~Sűrítés|Gesztenyepüré~Ősz|Mazsola~Aszalás|Tortagyertya~Kívánság
 `],
   ["Otthon", `
-Kanapé|Fotel|Dohányzóasztal|Könyvespolc|Váza|Szőnyeg|Függöny|Redőny|Csillár|Képkeret
-Falikép|Faliújság|Gyertya|Kandalló|Díszpárna|Ágy|Paplan|Párna|Lepedő|Matrac
-Éjjeliszekrény|Ébresztőóra|Olvasólámpa|Vállfa|Ruhásszekrény|Fiók|Fogas|Kilincs|Lábtörlő|Cipőkanál
-Zuhanyzó|Fürdőkád|Tükör|Törölköző|Fogkefe|Fogkrém|Szappan|Sampon|Szivacs|Vécépapír
-Fésű|Szennyeskosár|Borotva|Körömolló|Fürdőköpeny|Hűtőszekrény|Sütő|Mikró|Kenyérpirító|Vízforraló
-Mosogatógép|Serpenyő|Kukta|Bögre|Tányér|Villa|Kanál|Kés|Vágódeszka|Dugóhúzó
-Mosógép|Porszívó|Vasaló|Felmosó|Seprű|Lapát|Vödör|Kuka|Ruhacsipesz|Kalapács
-Csavarhúzó|Létra|Zseblámpa|Kulcscsomó|Virágcserép|Papírzsebkendő|Fürdősó|Vécékefe|Fogmosópohár|Mosogatószer
-Öblítő|Mosópor|Poroló|Szemeteszsák|Ablakpárkány|Roletta|Fűtőtest|Konnektor|Kapucsengő|Kémény
-Ereszcsatorna|Kerti törpe|Öntözőkanna|Fűnyíró|Talicska|Sövény|Fahasáb|Postaláda|Kerti hinta|Légfrissítő
+Kanapé~Sorozat|Fotel~Karfa|Dohányzóasztal~Nappali|Könyvespolc~Gerinc|Váza~Csokor|Szőnyeg~Mezítláb|Függöny~Ablak|Redőny~Sötétítés|Csillár~Mennyezet|Képkeret~Emlék
+Falikép~Dekoráció|Faliújság~Hirdetés|Gyertya~Ünnep|Kandalló~Tél|Díszpárna~Kényelem|Ágy~Pihenés|Paplan~Melegség|Párna~Álom|Lepedő~Sarok|Matrac~Pihenés
+Éjjeliszekrény~Elalvás|Ébresztőóra~Reggel|Olvasólámpa~Fény|Vállfa~Akasztás|Ruhásszekrény~Rend|Fiók~Tárolás|Fogas~Kabát|Kilincs~Érkezés|Lábtörlő~Küszöb|Cipőkanál~Sarok
+Zuhanyzó~Gyors|Fürdőkád~Hab|Tükör~Pára|Törölköző~Száradás|Fogkefe~Reggel|Fogkrém~Menta|Szappan~Csúszós|Sampon~Illat|Szivacs~Nedvszívó|Vécépapír~Tekercs
+Fésű~Csomó|Szennyeskosár~Halom|Borotva~Sima|Körömolló~Apró|Fürdőköpeny~Puha|Hűtőszekrény~Maradék|Sütő~Hőség|Mikró~Forgás|Kenyérpirító~Reggeli|Vízforraló~Gőz
+Mosogatógép~Tabletta|Serpenyő~Nyél|Kukta~Nyomás|Bögre~Kakaó|Tányér~Adag|Villa~Fogak|Kanál~Leves|Kés~Éles|Vágódeszka~Aprítás|Dugóhúzó~Ünnep
+Mosógép~Forgás|Porszívó~Zaj|Vasaló~Gyűrődés|Felmosó~Nedves|Seprű~Boszorkány|Lapát~Homok|Vödör~Szállítás|Kuka~Hulladék|Ruhacsipesz~Szél|Kalapács~Ütés
+Csavarhúzó~Barkács|Létra~Magasság|Zseblámpa~Sötétség|Kulcscsomó~Csörgés|Virágcserép~Föld|Papírzsebkendő~Nátha|Fürdősó~Pihenés|Vécékefe~Tisztaság|Fogmosópohár~Mosdó|Mosogatószer~Hab
+Öblítő~Illat|Mosópor~Folt|Poroló~Ütögetés|Szemeteszsák~Kidobás|Ablakpárkány~Növény|Roletta~Árnyék|Fűtőtest~Tél|Konnektor~Áram|Kapucsengő~Vendég|Kémény~Füst
+Ereszcsatorna~Eső|Kerti törpe~Sapka|Öntözőkanna~Locsolás|Fűnyíró~Zaj|Talicska~Kerék|Sövény~Határ|Fahasáb~Tűz|Postaláda~Levél|Kerti hinta~Lendület|Légfrissítő~Illat
 `],
   ["Helyszínek", `
-Játszótér|Vidámpark|Állatkert|Mozi|Színház|Múzeum|Könyvtár|Cirkusz|Koncertterem|Stadion
-Uszoda|Strand|Korcsolyapálya|Szabadulószoba|Diszkó|Pékség|Piac|Bevásárlóközpont|Szupermarket|Cukrászda
-Fagyizó|Pizzéria|Étterem|Kávézó|Kocsma|Büfé|Hentesüzlet|Virágbolt|Fodrászat|Edzőterem
-Kórház|Gyógyszertár|Rendőrség|Börtön|Bíróság|Tűzoltóság|Posta|Bank|Városháza|Templom
-Temető|Óvoda|Iskola|Egyetem|Kollégium|Repülőtér|Vasútállomás|Buszmegálló|Kikötő|Parkolóház
-Benzinkút|Autómosó|Aluljáró|Szálloda|Kemping|Kilátó|Vadaspark|Botanikus kert|Focipálya|Kaszinó
-Pince|Padlás|Garázs|Erkély|Lift|Lépcsőház|Tetőterasz|Istálló|Gyár|Raktár
-Világítótorony|Kastély|Bunker|Űrállomás|Lakatlan sziget|Könyvesbolt|Kikötői móló|Műhely|Lőtér|Borospince
-Esküvői szalon|Pihenőhely|Almaültetvény|Méhészet|Sóbarlang|Pályaudvar|Planetárium|Kalandpark|Vásárcsarnok|Szauna
-Bálterem|Kondipark|Árvaház|Hegyi menedékház|Horgásztó|Lakótelep|Közösségi kert|Kutyafuttató|Félpálya|Síközpont
+Játszótér~Homok|Vidámpark~Sikítás|Állatkert~Rács|Mozi~Sötét|Színház~Függöny|Múzeum~Múlt|Könyvtár~Csend|Cirkusz~Sátor|Koncertterem~Visszhang|Stadion~Szurkolás
+Uszoda~Klór|Strand~Papucs|Korcsolyapálya~Egyensúly|Szabadulószoba~Rejtély|Diszkó~Hajnal|Pékség~Illat|Piac~Alkudozás|Bevásárlóközpont~Tömeg|Szupermarket~Kosár|Cukrászda~Ünneplés
+Fagyizó~Nyár|Pizzéria~Kemence|Étterem~Étlap|Kávézó~Találkozó|Kocsma~Pult|Büfé~Szünet|Hentesüzlet~Mérleg|Virágbolt~Illat|Fodrászat~Tükör|Edzőterem~Izzadás
+Kórház~Látogatás|Gyógyszertár~Recept|Rendőrség~Igazolvány|Börtön~Bezártság|Bíróság~Ítélet|Tűzoltóság~Sziréna|Posta~Csomag|Bank~Kamat|Városháza~Ügyintézés|Templom~Harang
+Temető~Emlékezés|Óvoda~Alvás|Iskola~Csengő|Egyetem~Vizsga|Kollégium~Szobatárs|Repülőtér~Indulás|Vasútállomás~Peron|Buszmegálló~Várakozás|Kikötő~Horgony|Parkolóház~Rámpa
+Benzinkút~Megállás|Autómosó~Hab|Aluljáró~Lépcső|Szálloda~Recepció|Kemping~Sátor|Kilátó~Panoráma|Vadaspark~Ösvény|Botanikus kert~Levelek|Focipálya~Gyep|Kaszinó~Szerencse
+Pince~Hűvös|Padlás~Doboz|Garázs~Szerelés|Erkély~Kilátás|Lift~Gomb|Lépcsőház~Emelet|Tetőterasz~Naplemente|Istálló~Szalma|Gyár~Gépsor|Raktár~Polc
+Világítótorony~Part|Kastély~Bál|Bunker~Menedék|Űrállomás~Lebegés|Lakatlan sziget~Magány|Könyvesbolt~Dedikálás|Kikötői móló~Deszka|Műhely~Szerszám|Lőtér~Cél|Borospince~Hordó
+Esküvői szalon~Próba|Pihenőhely~Utazás|Almaültetvény~Szüret|Méhészet~Zümmögés|Sóbarlang~Légzés|Pályaudvar~Menetrend|Planetárium~Csillagok|Kalandpark~Kötél|Vásárcsarnok~Stand|Szauna~Hőség
+Bálterem~Keringő|Kondipark~Szabadtér|Árvaház~Gondoskodás|Hegyi menedékház~Túra|Horgásztó~Csend|Lakótelep~Panel|Közösségi kert~Palánta|Kutyafuttató~Póráz|Félpálya~Szünet|Síközpont~Hó
 `],
   ["Foglalkozások", `
-Orvos|Ápoló|Fogorvos|Állatorvos|Gyógyszerész|Sebész|Mentős|Pszichológus|Gyógytornász|Masszőr
-Tanár|Óvónő|Edző|Könyvtáros|Iskolaigazgató|Rendőr|Tűzoltó|Katona|Bíró|Ügyvéd
-Nyomozó|Testőr|Biztonsági őr|Úszómester|Parkolóőr|Polgármester|Postás|Futár|Idegenvezető|Tolmács
-Szakács|Cukrász|Pék|Pincér|Pultos|Hentes|Pénztáros|Fodrász|Kozmetikus|Szabó
-Cipész|Ékszerész|Takarító|Virágárus|Fotós|Kőműves|Villanyszerelő|Vízvezeték-szerelő|Asztalos|Autószerelő
-Kertész|Méhész|Halász|Vadász|Erdész|Gazda|Pilóta|Mozdonyvezető|Taxisofőr|Űrhajós
-Énekes|Színész|Bűvész|Bohóc|Humorista|Táncos|Karmester|Rendező|Író|Festőművész
-Újságíró|Programozó|Építész|Régész|Meteorológus|Matróz|Kalauz|Kamionsofőr|Személyi edző|Jelmeztervező
-Vágó|Könyvelő|Közlekedési rendőr|Légiutas-kísérő|Illusztrátor|Manikűrös|Rádiós műsorvezető|Tánctanár|Tudós|Bányász
-Kéményseprő|Műszerész|Pszichiáter|Szemész|Mosogatófiú|Kutyakozmetikus|Zsonglőr|Műkorcsolyázó|Kőfaragó|Rendezvényszervező
+Orvos~Rendelés|Ápoló~Ügyelet|Fogorvos~Fúrás|Állatorvos~Gazdi|Gyógyszerész~Recept|Sebész~Precizitás|Mentős~Sziréna|Pszichológus~Beszélgetés|Gyógytornász~Mozgás|Masszőr~Lazítás
+Tanár~Kréta|Óvónő~Mese|Edző~Stopper|Könyvtáros~Csend|Iskolaigazgató~Iroda|Rendőr~Igazoltatás|Tűzoltó~Létra|Katona~Egyenruha|Bíró~Szabály|Ügyvéd~Védelem
+Nyomozó~Rejtély|Testőr~Veszély|Biztonsági őr~Belépés|Úszómester~Medence|Parkolóőr~Bírság|Polgármester~Város|Postás~Levél|Futár~Csomag|Idegenvezető~Zászló|Tolmács~Nyelv
+Szakács~Fűszer|Cukrász~Díszítés|Pék~Hajnal|Pincér~Tálca|Pultos~Jégkocka|Hentes~Kötény|Pénztáros~Apró|Fodrász~Olló|Kozmetikus~Arckezelés|Szabó~Méret
+Cipész~Talp|Ékszerész~Csillogás|Takarító~Rend|Virágárus~Csokor|Fotós~Fény|Kőműves~Tégla|Villanyszerelő~Feszültség|Vízvezeték-szerelő~Csöpögés|Asztalos~Fűrész|Autószerelő~Olaj
+Kertész~Metszés|Méhész~Füst|Halász~Háló|Vadász~Türelem|Erdész~Ösvény|Gazda~Föld|Pilóta~Felhő|Mozdonyvezető~Menetrend|Taxisofőr~Viteldíj|Űrhajós~Lebegés
+Énekes~Mikrofon|Színész~Szerep|Bűvész~Titok|Bohóc~Nevetés|Humorista~Poén|Táncos~Ritmus|Karmester~Pálca|Rendező~Kamera|Író~Határidő|Festőművész~Vászon
+Újságíró~Hír|Programozó~Hibakeresés|Építész~Alaprajz|Régész~Ásatás|Meteorológus~Előrejelzés|Matróz~Fedélzet|Kalauz~Jegy|Kamionsofőr~Távolság|Személyi edző~Ismétlés|Jelmeztervező~Színpad
+Vágó~Jelenet|Könyvelő~Számok|Közlekedési rendőr~Irányítás|Légiutas-kísérő~Fedélzet|Illusztrátor~Könyv|Manikűrös~Lakk|Rádiós műsorvezető~Mikrofon|Tánctanár~Lépés|Tudós~Kísérlet|Bányász~Mélység
+Kéményseprő~Szerencse|Műszerész~Aprólékosság|Pszichiáter~Lélek|Szemész~Lencse|Mosogatófiú~Hab|Kutyakozmetikus~Szőr|Zsonglőr~Egyensúly|Műkorcsolyázó~Jég|Kőfaragó~Véső|Rendezvényszervező~Program
 `],
   ["Sport", `
-Foci|Kosárlabda|Kézilabda|Röplabda|Vízilabda|Tenisz|Asztalitenisz|Tollaslabda|Golf|Baseball
-Rögbi|Jégkorong|Amerikai foci|Fallabda|Strandröplabda|Maraton|Magasugrás|Távolugrás|Gátfutás|Gerelyhajítás
-Súlyemelés|Torna|Ökölvívás|Birkózás|Karate|Cselgáncs|Vívás|Íjászat|Hegymászás|Lovaglás
-Úszás|Műugrás|Búvárkodás|Szörfözés|Vitorlázás|Kajakozás|Evezés|Síelés|Hódeszkázás|Szánkózás
-Műkorcsolya|Kerékpározás|Gördeszkázás|Gokartozás|Autóverseny|Jóga|Fekvőtámasz|Guggolás|Felülés|Húzódzkodás
-Futópad|Ugrókötél|Súlyzó|Bokszzsák|Trambulin|Bowling|Biliárd|Darts|Sakk|Ejtőernyőzés
-Olimpia|Világbajnokság|Dobogó|Aranyérem|Kupa|Csapatkapitány|Kapus|Szurkoló|Tizenegyes|Les
-Piros lap|Öngól|Félidő|Bemelegítés|Öltöző|Triatlon|Síugrás|Szinkronúszás|Hosszútávfutás|Váltófutás
-Tízpróba|Sziklamászás|Kötélhúzás|Rúdugrás|Vadvízi evezés|Röplabdaháló|Síbot|Búvárszemüveg|Focicipő|Kezdőrúgás
-Szabadrúgás|Szöglet|Célfotó|Döntő|Cserepad|Kapufa|Sípszó|Izomláz|Tapsvihar|Világrekord
+Foci~Gyep|Kosárlabda~Palánk|Kézilabda~Gyanta|Röplabda~Háló|Vízilabda~Medence|Tenisz~Salak|Asztalitenisz~Pörgés|Tollaslabda~Szél|Golf~Zöld|Baseball~Kesztyű
+Rögbi~Ovális|Jégkorong~Csúszás|Amerikai foci~Sisak|Fallabda~Visszhang|Strandröplabda~Homok|Maraton~Kitartás|Magasugrás~Léc|Távolugrás~Lendület|Gátfutás~Akadály|Gerelyhajítás~Távolság
+Súlyemelés~Erő|Torna~Egyensúly|Ökölvívás~Kötél|Birkózás~Szőnyeg|Karate~Öv|Cselgáncs~Dobás|Vívás~Párbaj|Íjászat~Célpont|Hegymászás~Kötél|Lovaglás~Nyereg
+Úszás~Hossz|Műugrás~Magasság|Búvárkodás~Palack|Szörfözés~Hullám|Vitorlázás~Szél|Kajakozás~Lapát|Evezés~Ritmus|Síelés~Lejtő|Hódeszkázás~Egyensúly|Szánkózás~Gyerekkor
+Műkorcsolya~Elegancia|Kerékpározás~Lánc|Gördeszkázás~Trükk|Gokartozás~Kanyar|Autóverseny~Rajt|Jóga~Légzés|Fekvőtámasz~Talaj|Guggolás~Comb|Felülés~Has|Húzódzkodás~Rúd
+Futópad~Szalag|Ugrókötél~Ritmus|Súlyzó~Edzés|Bokszzsák~Ütés|Trambulin~Rugó|Bowling~Bábu|Biliárd~Posztó|Darts~Célzás|Sakk~Taktika|Ejtőernyőzés~Zuhanás
+Olimpia~Láng|Világbajnokság~Országok|Dobogó~Helyezés|Aranyérem~Győzelem|Kupa~Serleg|Csapatkapitány~Karszalag|Kapus~Kesztyű|Szurkoló~Sál|Tizenegyes~Nyomás|Les~Vonal
+Piros lap~Kiállítás|Öngól~Pech|Félidő~Pihenés|Bemelegítés~Felkészülés|Öltöző~Szekrény|Triatlon~Állóképesség|Síugrás~Repülés|Szinkronúszás~Összhang|Hosszútávfutás~Kitartás|Váltófutás~Bot
+Tízpróba~Sokoldalúság|Sziklamászás~Fogás|Kötélhúzás~Csapat|Rúdugrás~Hajlékonyság|Vadvízi evezés~Sodrás|Röplabdaháló~Határ|Síbot~Támasz|Búvárszemüveg~Látás|Focicipő~Stopli|Kezdőrúgás~Közép
+Szabadrúgás~Sorfal|Szöglet~Sarok|Célfotó~Pillanat|Döntő~Tét|Cserepad~Várakozás|Kapufa~Csattanás|Sípszó~Megállás|Izomláz~Másnap|Tapsvihar~Közönség|Világrekord~Csúcs
 `],
   ["Természet", `
-Erdő|Mező|Sivatag|Dzsungel|Mocsár|Barlang|Hegycsúcs|Völgy|Szikla|Sziget
-Félsziget|Vulkán|Gleccser|Szurdok|Homokdűne|Tenger|Óceán|Tó|Folyó|Patak
-Vízesés|Forrás|Gejzír|Hullám|Örvény|Jéghegy|Zátony|Korall|Kagyló|Kavics
-Napsütés|Szivárvány|Eső|Zivatar|Villám|Mennydörgés|Hópehely|Jégeső|Köd|Szélvihar
-Tornádó|Dér|Harmat|Jégcsap|Lavina|Rózsa|Tulipán|Napraforgó|Pitypang|Levendula
-Hóvirág|Kaktusz|Fenyőfa|Tölgyfa|Pálmafa|Bambusz|Csalán|Fűszál|Falevél|Toboz
-Nap|Hold|Föld|Mars|Szaturnusz|Csillag|Üstökös|Tejút|Fekete lyuk|Napfogyatkozás
-Sarki fény|Naplemente|Hajnal|Földrengés|Szökőár|Zúzmara|Zápor|Hófúvás|Homokvihar|Szellő
-Napforduló|Délibáb|Szivacsállat|Barlangi cseppkő|Tópart|Víztükör|Óriáshullám|Zátonysziget|Mohaszőnyeg|Páfrány
-Orgonabokor|Nárcisz|Margaréta|Gesztenyefa|Makk|Fenyőgyanta|Fészek|Pókháló|Méhkas|Hangyaboly
+Erdő~Ösvény|Mező~Virág|Sivatag~Szomjúság|Dzsungel~Pára|Mocsár~Süllyedés|Barlang~Visszhang|Hegycsúcs~Kilátás|Völgy~Mély|Szikla~Kemény|Sziget~Hajótörés
+Félsziget~Part|Vulkán~Kitörés|Gleccser~Olvadás|Szurdok~Keskeny|Homokdűne~Szél|Tenger~Só|Óceán~Mélység|Tó~Nyaralás|Folyó~Sodrás|Patak~Malom
+Vízesés~Robaj|Forrás~Kezdet|Gejzír~Gőz|Hullám~Ritmus|Örvény~Forgás|Jéghegy~Veszély|Zátony~Sekély|Korall~Színes|Kagyló~Héj|Kavics~Csobbanás
+Napsütés~Árnyék|Szivárvány~Színek|Eső~Esernyő|Zivatar~Nyár|Villám~Fény|Mennydörgés~Zaj|Hópehely~Minta|Jégeső~Kopogás|Köd~Láthatóság|Szélvihar~Tető
+Tornádó~Tölcsér|Dér~Hajnal|Harmat~Csepp|Jégcsap~Eresz|Lavina~Lejtő|Rózsa~Romantika|Tulipán~Tavasz|Napraforgó~Olaj|Pitypang~Kívánság|Levendula~Illat
+Hóvirág~Ébredés|Kaktusz~Sivatag|Fenyőfa~Ünnep|Tölgyfa~Árnyék|Pálmafa~Vakáció|Bambusz~Panda|Csalán~Csípés|Fűszál~Gyep|Falevél~Ősz|Toboz~Gyanta
+Nap~Meleg|Hold~Éjszaka|Föld~Kék|Mars~Rozsda|Szaturnusz~Ékszer|Csillag~Kívánság|Üstökös~Csóva|Tejút~Galaxis|Fekete lyuk~Gravitáció|Napfogyatkozás~Árnyék
+Sarki fény~Észak|Naplemente~Romantika|Hajnal~Ébredés|Földrengés~Repedés|Szökőár~Part|Zúzmara~Fagy|Zápor~Felhő|Hófúvás~Fehér|Homokvihar~Por|Szellő~Enyhe
+Napforduló~Évszak|Délibáb~Illúzió|Szivacsállat~Tenger|Barlangi cseppkő~Türelem|Tópart~Nád|Víztükör~Nyugalom|Óriáshullám~Szörf|Zátonysziget~Trópus|Mohaszőnyeg~Puha|Páfrány~Árnyék
+Orgonabokor~Ballagás|Nárcisz~Tavasz|Margaréta~Jóslás|Gesztenyefa~Ősz|Makk~Malac|Fenyőgyanta~Ragacsos|Fészek~Otthon|Pókháló~Sarok|Méhkas~Zümmögés|Hangyaboly~Nyüzsgés
 `],
   ["Közlekedés", `
-Autó|Motorbicikli|Bicikli|Roller|Görkorcsolya|Egykerekű|Robogó|Quad|Traktor|Teherautó
-Kamion|Lakóautó|Limuzin|Sportkocsi|Kabrió|Autóbusz|Villamos|Metró|Vonat|Trolibusz
-Taxi|Mentőautó|Rendőrautó|Tűzoltóautó|Kukásautó|Markoló|Targonca|Úthenger|Hókotró|Lovas kocsi
-Repülőgép|Helikopter|Hőlégballon|Siklóernyő|Drón|Rakéta|Tengeralattjáró|Vitorlás|Komp|Motorcsónak
-Gumicsónak|Vízibicikli|Óceánjáró|Libegő|Sikló|Biztonsági öv|Légzsák|Kormánykerék|Fék|Gázpedál
-Kuplung|Sebességváltó|Kézifék|Csomagtartó|Visszapillantó tükör|Ablaktörlő|Kipufogó|Pótkerék|Rendszám|Duda
-Gyalogátkelőhely|Körforgalom|Jelzőlámpa|Sorompó|Alagút|Híd|Autópálya|Kerékpárút|Járda|Dugó
-Defekt|Jogosítvány|Bukósisak|Menetjegy|Menetrend|Dízelmozdony|Gőzmozdony|Fogaskerekű|HÉV|Vasúti sín
-Kerékpárpumpa|Teherbicikli|Bérautó|Kétéltű jármű|Lakókocsi|Hajókürt|Horgony|Mentőöv|Mentőmellény|Vitorla
-Evezőlapát|Kabinos felvonó|Autómentő|Vasúti jelző|Elakadásjelző háromszög|Fedélzeti kijelző|Gyerekülés|Parkolójegy|Kerékbilincs|Vészkijárat
+Autó~Kormány|Motorbicikli~Sisak|Bicikli~Pedál|Roller~Lökés|Görkorcsolya~Aszfalt|Egykerekű~Egyensúly|Robogó~Város|Quad~Terep|Traktor~Föld|Teherautó~Rakomány
+Kamion~Határ|Lakóautó~Kemping|Limuzin~Ünnep|Sportkocsi~Gyorsaság|Kabrió~Szél|Autóbusz~Menetrend|Villamos~Sín|Metró~Lépcső|Vonat~Állomás|Trolibusz~Vezeték
+Taxi~Viteldíj|Mentőautó~Sziréna|Rendőrautó~Villogó|Tűzoltóautó~Létra|Kukásautó~Hajnal|Markoló~Építkezés|Targonca~Raktár|Úthenger~Aszfalt|Hókotró~Tél|Lovas kocsi~Patkó
+Repülőgép~Felhő|Helikopter~Rotor|Hőlégballon~Kosár|Siklóernyő~Lejtő|Drón~Kamera|Rakéta~Kilövés|Tengeralattjáró~Mélység|Vitorlás~Szél|Komp~Átkelés|Motorcsónak~Hullám
+Gumicsónak~Levegő|Vízibicikli~Strand|Óceánjáró~Luxus|Libegő~Magasság|Sikló~Meredek|Biztonsági öv~Kattanás|Légzsák~Ütközés|Kormánykerék~Irány|Fék~Megállás|Gázpedál~Gyorsulás
+Kuplung~Váltás|Sebességváltó~Fokozat|Kézifék~Lejtő|Csomagtartó~Bőrönd|Visszapillantó tükör~Hátrafelé|Ablaktörlő~Eső|Kipufogó~Hang|Pótkerék~Tartalék|Rendszám~Azonosító|Duda~Türelem
+Gyalogátkelőhely~Csíkok|Körforgalom~Kijárat|Jelzőlámpa~Színek|Sorompó~Várakozás|Alagút~Sötét|Híd~Összekötés|Autópálya~Matrica|Kerékpárút~Sisak|Járda~Séta|Dugó~Késés
+Defekt~Lapos|Jogosítvány~Vizsga|Bukósisak~Védelem|Menetjegy~Ellenőrzés|Menetrend~Pontosság|Dízelmozdony~Üzemanyag|Gőzmozdony~Füst|Fogaskerekű~Hegy|HÉV~Előváros|Vasúti sín~Párhuzamos
+Kerékpárpumpa~Levegő|Teherbicikli~Kosár|Bérautó~Kaució|Kétéltű jármű~Part|Lakókocsi~Nyaralás|Hajókürt~Indulás|Horgony~Súly|Mentőöv~Lebegés|Mentőmellény~Biztonság|Vitorla~Vászon
+Evezőlapát~Sodrás|Kabinos felvonó~Hegy|Autómentő~Meghibásodás|Vasúti jelző~Piros|Elakadásjelző háromszög~Útszél|Fedélzeti kijelző~Információ|Gyerekülés~Család|Parkolójegy~Aprópénz|Kerékbilincs~Büntetés|Vészkijárat~Menekülés
 `],
   ["Szabadidő", `
-Kirándulás|Sátorozás|Tábortűz|Szalonnasütés|Piknik|Horgászat|Kutyasétáltatás|Kertészkedés|Sárkányeregetés|Hógolyózás
-Hóemberépítés|Napozás|Kavicsdobálás|Madárles|Kincskeresés|Társasjáték|Kártyavár|Dominó|Kirakó|Keresztrejtvény
-Sudoku|Bújócska|Fogócska|Ugróiskola|Székfoglaló|Kő-papír-olló|Párnacsata|Karaoke|Csocsó|Léghoki
-Rajzolás|Akvarellfestés|Agyagozás|Origami|Kötés|Horgolás|Hímzés|Varrás|Barkácsolás|Gyöngyfűzés
-Bélyeggyűjtés|Fényképezés|Naplóírás|Olvasás|Sütögetés|Házibuli|Születésnap|Esküvő|Leánybúcsú|Legénybúcsú
-Jelmezbál|Osztálytalálkozó|Kerti parti|Borkóstoló|Moziest|Vakrandi|Wellnesshétvége|Bevásárlás|Bolhapiac|Városnézés
-Függőágy|Piknikkosár|Hátizsák|Iránytű|Távcső|Sátor|Hálózsák|Strandlabda|Úszógumi|Napernyő
-Homokvár|Szappanbuborék|Vízipisztoly|Frizbi|Hintaszék|Galambetetés|Úszómatrac|Naptej|Kerti medence|Papírrepülő
-Virágpréselés|Graffiti|Sziklakert|Asztali szerepjáték|Hajómodell|Színező|Bakancslista|Hintázás|Vonatos kirándulás|Pihenőnap
-Távolsági túra|Barlangtúra|Erdőjárás|Állatsimogató|Kötélpark|Éjszakai fürdőzés|Kézműves vásár|Szabadtéri mozi|Séta a parton|Üvegfestés
+Kirándulás~Természet|Sátorozás~Éjszaka|Tábortűz~Parázs|Szalonnasütés~Nyárs|Piknik~Pokróc|Horgászat~Türelem|Kutyasétáltatás~Póráz|Kertészkedés~Föld|Sárkányeregetés~Szél|Hógolyózás~Tél
+Hóemberépítés~Répa|Napozás~Barnulás|Kavicsdobálás~Tó|Madárles~Csend|Kincskeresés~Térkép|Társasjáték~Dobókocka|Kártyavár~Egyensúly|Dominó~Láncreakció|Kirakó~Darabok|Keresztrejtvény~Betű
+Sudoku~Rács|Bújócska~Rejtek|Fogócska~Üldözés|Ugróiskola~Kréta|Székfoglaló~Zene|Kő-papír-olló~Kéz|Párnacsata~Toll|Karaoke~Mikrofon|Csocsó~Rúd|Léghoki~Korong
+Rajzolás~Ceruza|Akvarellfestés~Ecset|Agyagozás~Korong|Origami~Papír|Kötés~Sál|Horgolás~Fonal|Hímzés~Minta|Varrás~Tű|Barkácsolás~Szerszám|Gyöngyfűzés~Ékszer
+Bélyeggyűjtés~Album|Fényképezés~Pillanat|Naplóírás~Titok|Olvasás~Kaland|Sütögetés~Parázs|Házibuli~Szomszéd|Születésnap~Torta|Esküvő~Igen|Leánybúcsú~Barátnők|Legénybúcsú~Barátok
+Jelmezbál~Álarc|Osztálytalálkozó~Emlék|Kerti parti~Grill|Borkóstoló~Pince|Moziest~Kanapé|Vakrandi~Meglepetés|Wellnesshétvége~Pihenés|Bevásárlás~Lista|Bolhapiac~Alku|Városnézés~Térkép
+Függőágy~Árnyék|Piknikkosár~Kirándulás|Hátizsák~Váll|Iránytű~Észak|Távcső~Távolság|Sátor~Cövek|Hálózsák~Éjszaka|Strandlabda~Színes|Úszógumi~Lebegés|Napernyő~Árnyék
+Homokvár~Vödör|Szappanbuborék~Szivárvány|Vízipisztoly~Nyár|Frizbi~Dobás|Hintaszék~Ringás|Galambetetés~Morzsa|Úszómatrac~Pihenés|Naptej~Védelem|Kerti medence~Nyár|Papírrepülő~Hajtogatás
+Virágpréselés~Könyv|Graffiti~Fal|Sziklakert~Kövek|Asztali szerepjáték~Kocka|Hajómodell~Makett|Színező~Ceruza|Bakancslista~Álmok|Hintázás~Lendület|Vonatos kirándulás~Ablak|Pihenőnap~Nyugalom
+Távolsági túra~Kitartás|Barlangtúra~Sötét|Erdőjárás~Ösvény|Állatsimogató~Puha|Kötélpark~Magasság|Éjszakai fürdőzés~Csillagok|Kézműves vásár~Stand|Szabadtéri mozi~Vászon|Séta a parton~Hullám|Üvegfestés~Átlátszó
 `],
   ["Világjáró", `
-Franciaország|Olaszország|Spanyolország|Portugália|Németország|Ausztria|Svájc|Görögország|Horvátország|Lengyelország
-Hollandia|Norvégia|Svédország|Izland|Írország|Japán|Kína|India|Thaiföld|Törökország
-Egyiptom|Marokkó|Kenya|Ausztrália|Új-Zéland|Kanada|Mexikó|Brazília|Argentína|Kuba
-Párizs|London|Róma|Velence|Barcelona|Madrid|Berlin|Bécs|Prága|Amszterdam
-Athén|Isztambul|New York|Las Vegas|Dubaj|Eiffel-torony|Colosseum|Pisai ferde torony|Big Ben|New York-i Szabadság-szobor
-Kínai nagy fal|Gízai piramisok|Tádzs Mahal|Niagara-vízesés|Grand Canyon|Mount Everest|Alpok|Szahara|Amazonas|Nílus
-Útlevél|Bőrönd|Kézipoggyász|Beszállókártya|Képeslap|Hűtőmágnes|Térkép|Szuvenír|Vámvizsgálat|Időeltolódás
-Nászút|Szafari|Hajóút|Turistacsoport|Szállodai reggeli|Dél-Korea|Finnország|Dánia|Belgium|Csehország
-Bulgária|Szlovénia|Szlovákia|Románia|Szerbia|Monaco|Málta|Indonézia|Dél-Afrika|Peru
-Hawaii|Bali|Szicília|Nápoly|Los Angeles|Miami|Tokió|Kairó|Rio de Janeiro|Sydney
+Franciaország~Divat|Olaszország~Tészta|Spanyolország~Flamenco|Portugália~Óceán|Németország~Autópálya|Ausztria~Hegyek|Svájc~Pontosság|Görögország~Szigetek|Horvátország~Kavics|Lengyelország~Borostyán
+Hollandia~Kerékpár|Norvégia~Fjord|Svédország~Bútor|Izland~Gejzír|Írország~Zöld|Japán~Tavasz|Kína~Sárkány|India~Fűszer|Thaiföld~Masszázs|Törökország~Bazár
+Egyiptom~Homok|Marokkó~Fűszer|Kenya~Szafari|Ausztrália~Korall|Új-Zéland~Gyapjú|Kanada~Juhar|Mexikó~Csípős|Brazília~Karnevál|Argentína~Tangó|Kuba~Szivar
+Párizs~Romantika|London~Köd|Róma~Ókor|Velence~Csatorna|Barcelona~Mozaik|Madrid~Foci|Berlin~Fal|Bécs~Keringő|Prága~Híd|Amszterdam~Bicikli
+Athén~Oszlop|Isztambul~Szoros|New York~Felhőkarcoló|Las Vegas~Neon|Dubaj~Luxus|Eiffel-torony~Vas|Colosseum~Aréna|Pisai ferde torony~Egyensúly|Big Ben~Idő|New York-i Szabadság-szobor~Fáklya
+Kínai nagy fal~Határ|Gízai piramisok~Geometria|Tádzs Mahal~Márvány|Niagara-vízesés~Robaj|Grand Canyon~Mélység|Mount Everest~Oxigén|Alpok~Síelés|Szahara~Hőség|Amazonas~Esőerdő|Nílus~Áradás
+Útlevél~Pecsét|Bőrönd~Gurulás|Kézipoggyász~Mérethatár|Beszállókártya~Kapu|Képeslap~Bélyeg|Hűtőmágnes~Emlék|Térkép~Tájékozódás|Szuvenír~Ajándék|Vámvizsgálat~Határ|Időeltolódás~Alvás
+Nászút~Romantika|Szafari~Terepjáró|Hajóút~Fedélzet|Turistacsoport~Idegenvezető|Szállodai reggeli~Büfé|Dél-Korea~Popzene|Finnország~Szauna|Dánia~Kockák|Belgium~Csokoládé|Csehország~Sör
+Bulgária~Tenger|Szlovénia~Barlang|Szlovákia~Tátra|Románia~Kárpátok|Szerbia~Duna|Monaco~Kaszinó|Málta~Sziget|Indonézia~Vulkán|Dél-Afrika~Szafari|Peru~Hegység
+Hawaii~Virág|Bali~Rizs|Szicília~Vulkán|Nápoly~Pizza|Los Angeles~Film|Miami~Pálma|Tokió~Neon|Kairó~Piramis|Rio de Janeiro~Tánc|Sydney~Opera
 `],
   ["Technika", `
-Okostelefon|Laptop|Táblagép|Okosóra|Asztali számítógép|Monitor|Billentyűzet|Egérpad|Nyomtató|Szkenner
-Projektor|Webkamera|Hangfal|Fejhallgató|Vezeték nélküli füles|Játékkonzol|Kontroller|VR-szemüveg|Videókártya|Processzor
-Merevlemez|Pendrive|Memóriakártya|Hálózati kábel|Router|Töltő|Külső akkumulátor|Hosszabbító|Távirányító|Televízió
-Internet|Wi-Fi|Bluetooth|GPS|QR-kód|Jelszó|Ujjlenyomat|Arcfelismerés|Repülő üzemmód|Képernyőzár
-Érintőképernyő|Képernyőkép|Videóhívás|Hangüzenet|Értesítés|E-mail|Levélszemét|Mém|Szelfi|Hashtag
-Hangulatjel|Lájk|Csoportos csevegés|Élő közvetítés|Podcast|Keresőmotor|Webáruház|Böngésző|Vírusirtó|Szoftverfrissítés
-Robotporszívó|Műhold|Napelem|Lézer|3D nyomtató|Mozgásérzékelő|Mesterséges intelligencia|Robotkar|Önvezető autó|Térfigyelő kamera
-Bankautomata|Ételautomata|Hajszárító|Digitális mérleg|Légkondicionáló|Érintőceruza|Képernyővédő fólia|Mobilhálózat|Éjjellátó|Zajszűrés
-LED-szalag|Chipkártya|Vezeték nélküli töltés|Izzó|Villanykapcsoló|Digitális fényképezőgép|Villanypásztor|Hőszivattyú|Okosotthon|Gőzfejlesztő
-Vízálló hangszóró|Fejlámpa|Vezérlőpult|SIM-kártya|Kaputelefon|Felhőtárhely|Kézszárító|Áramkimaradás|Optikai kábel|Robotkutya
+Okostelefon~Zseb|Laptop~Hordozható|Táblagép~Rajzolás|Okosóra~Csukló|Asztali számítógép~Munka|Monitor~Kijelző|Billentyűzet~Gépelés|Egérpad~Csúszás|Nyomtató~Papír|Szkenner~Másolat
+Projektor~Vászon|Webkamera~Hívás|Hangfal~Basszus|Fejhallgató~Zene|Vezeték nélküli füles~Tok|Játékkonzol~Kanapé|Kontroller~Gomb|VR-szemüveg~Elmerülés|Videókártya~Grafika|Processzor~Hűtés
+Merevlemez~Tárolás|Pendrive~Zseb|Memóriakártya~Fényképezés|Hálózati kábel~Kapcsolat|Router~Villogás|Töltő~Konnektor|Külső akkumulátor~Utazás|Hosszabbító~Távolság|Távirányító~Kanapé|Televízió~Műsor
+Internet~Kapcsolat|Wi-Fi~Jelerősség|Bluetooth~Párosítás|GPS~Útvonal|QR-kód~Beolvasás|Jelszó~Titok|Ujjlenyomat~Azonosítás|Arcfelismerés~Kamera|Repülő üzemmód~Csend|Képernyőzár~Minta
+Érintőképernyő~Ujj|Képernyőkép~Mentés|Videóhívás~Távolság|Hangüzenet~Lejátszás|Értesítés~Rezgés|E-mail~Melléklet|Levélszemét~Reklám|Mém~Humor|Szelfi~Póz|Hashtag~Keresés
+Hangulatjel~Érzelem|Lájk~Szív|Csoportos csevegés~Barátok|Élő közvetítés~Közönség|Podcast~Beszélgetés|Keresőmotor~Kulcsszó|Webáruház~Kosár|Böngésző~Lapfül|Vírusirtó~Védelem|Szoftverfrissítés~Újraindítás
+Robotporszívó~Morzsa|Műhold~Keringés|Napelem~Tető|Lézer~Sugár|3D nyomtató~Réteg|Mozgásérzékelő~Riasztó|Mesterséges intelligencia~Tanulás|Robotkar~Gyár|Önvezető autó~Szenzor|Térfigyelő kamera~Utca
+Bankautomata~Készpénz|Ételautomata~Apró|Hajszárító~Zúgás|Digitális mérleg~Súly|Légkondicionáló~Nyár|Érintőceruza~Rajz|Képernyővédő fólia~Karcolás|Mobilhálózat~Lefedettség|Éjjellátó~Sötét|Zajszűrés~Csend
+LED-szalag~Fény|Chipkártya~Azonosítás|Vezeték nélküli töltés~Energia|Izzó~Fény|Villanykapcsoló~Kattanás|Digitális fényképezőgép~Lencse|Villanypásztor~Legelő|Hőszivattyú~Fűtés|Okosotthon~Automatika|Gőzfejlesztő~Vasalás
+Vízálló hangszóró~Medence|Fejlámpa~Túra|Vezérlőpult~Gomb|SIM-kártya~Előfizetés|Kaputelefon~Csengő|Felhőtárhely~Mentés|Kézszárító~Levegő|Áramkimaradás~Gyertya|Optikai kábel~Sebesség|Robotkutya~Játék
 `],
   ["Ruhák és kiegészítők", `
-Póló|Ing|Blúz|Pulóver|Kapucnis felső|Kardigán|Mellény|Zakó|Öltöny|Farmer
-Melegítőnadrág|Rövidnadrág|Szoknya|Overál|Kantáros nadrág|Esőkabát|Bőrdzseki|Télikabát|Bundakabát|Poncsó
-Fürdőruha|Bikini|Pizsama|Hálóing|Fehérnemű|Zokni|Harisnya|Jelmez|Esküvői ruha|Munkaruha
-Edzőcipő|Bokacsizma|Gumicsizma|Szandál|Papucs|Magassarkú|Túrabakancs|Balerinacipő|Stoplis cipő|Deszkás cipő
-Cipőfűző|Talpbetét|Sámfa|Bokazokni|Térdzokni|Kalap|Baseballsapka|Kötött sapka|Fejpánt|Kendő
-Sál|Kesztyű|Fülvédő|Napszemüveg|Szemüveg|Nyakkendő|Csokornyakkendő|Öv|Nadrágtartó|Masni
-Gyűrű|Fülbevaló|Karkötő|Nyaklánc|Karóra|Medál|Bross|Hajcsat|Hajgumi|Kézitáska
-Övtáska|Pénztárca|Cipzár|Gomb|Zseb|Fűző|Legyező|Cilinder|Svájcisapka|Koktélruha
-Esőnadrág|Sínadrág|Sálcsat|Szakadt farmer|Haspóló|Sportmez|Csíkos póló|Mamusz|Bőrszíj|Szegecs
-Pelerin|Fülhallgatótok|Kontaktlencse|Kötény|Gomblyuk|Válltömés|Kesztyűbáb|Nyári ruha|Magas szárú cipő|Esernyő
+Póló~Pamut|Ing~Gomb|Blúz~Elegancia|Pulóver~Tél|Kapucnis felső~Zseb|Kardigán~Réteg|Mellény~Ujjatlan|Zakó~Gallér|Öltöny~Ünnep|Farmer~Kék
+Melegítőnadrág~Kényelem|Rövidnadrág~Nyár|Szoknya~Szellő|Overál~Egyrészes|Kantáros nadrág~Pánt|Esőkabát~Kapucni|Bőrdzseki~Motor|Télikabát~Hideg|Bundakabát~Puha|Poncsó~Köpeny
+Fürdőruha~Medence|Bikini~Nyaralás|Pizsama~Éjszaka|Hálóing~Alvás|Fehérnemű~Alsó|Zokni~Pár|Harisnya~Szem|Jelmez~Farsang|Esküvői ruha~Fehér|Munkaruha~Védelem
+Edzőcipő~Futás|Bokacsizma~Ősz|Gumicsizma~Pocsolya|Szandál~Nyár|Papucs~Otthon|Magassarkú~Egyensúly|Túrabakancs~Ösvény|Balerinacipő~Lapos|Stoplis cipő~Gyep|Deszkás cipő~Ugrás
+Cipőfűző~Csomó|Talpbetét~Kényelem|Sámfa~Tartás|Bokazokni~Sport|Térdzokni~Iskola|Kalap~Karima|Baseballsapka~Árnyék|Kötött sapka~Fonal|Fejpánt~Homlok|Kendő~Selyem
+Sál~Nyak|Kesztyű~Páros|Fülvédő~Hideg|Napszemüveg~Vakáció|Szemüveg~Élesség|Nyakkendő~Csomó|Csokornyakkendő~Elegancia|Öv~Derék|Nadrágtartó~Váll|Masni~Ajándék
+Gyűrű~Ígéret|Fülbevaló~Páros|Karkötő~Csukló|Nyaklánc~Ékszer|Karóra~Pontosság|Medál~Emlék|Bross~Dísz|Hajcsat~Frizura|Hajgumi~Lófarok|Kézitáska~Tárolás
+Övtáska~Fesztivál|Pénztárca~Készpénz|Cipzár~Fogak|Gomb~Varrás|Zseb~Apró|Fűző~Szoros|Legyező~Hőség|Cilinder~Bűvész|Svájcisapka~Festő|Koktélruha~Estély
+Esőnadrág~Kirándulás|Sínadrág~Lejtő|Sálcsat~Dísz|Szakadt farmer~Divat|Haspóló~Köldök|Sportmez~Csapat|Csíkos póló~Matróz|Mamusz~Papucs|Bőrszíj~Csukló|Szegecs~Fém
+Pelerin~Szél|Fülhallgatótok~Töltés|Kontaktlencse~Látás|Kötény~Konyha|Gomblyuk~Rögzítés|Válltömés~Zakó|Kesztyűbáb~Színház|Nyári ruha~Könnyű|Magas szárú cipő~Boka|Esernyő~Felhő
 `],
   ["Suli és munka", `
-Tolltartó|Ceruza|Golyóstoll|Radír|Hegyező|Színes ceruza|Filctoll|Szövegkiemelő|Vonalzó|Körző
-Szögmérő|Számológép|Kockás füzet|Tankönyv|Iskolatáska|Kréta|Tábla|Iskolapad|Tornaterem|Menza
-Iskolacsengő|Órarend|Házi feladat|Dolgozat|Felelés|Puska|Bizonyítvány|Érettségi|Ballagás|Osztálykirándulás
-Matematika|Történelem|Irodalom|Nyelvtan|Földrajz|Kémia|Biológia|Fizika|Testnevelés|Énekóra
-Rajzóra|Informatika|Nyelvvizsga|Zárthelyi|Szakdolgozat|Iroda|Tárgyaló|Íróasztal|Forgószék|Fénymásoló
-Gémkapocs|Tűzőgép|Névjegykártya|Naptár|Határidőnapló|Boríték|Bélyegző|Parafatábla|Iratmegsemmisítő|Kávégép
-Állásinterjú|Önéletrajz|Próbaidő|Fizetésnap|Szabadság|Túlóra|Ebédszünet|Értekezlet|Prezentáció|Határidő
-Csapatépítő|Otthoni munka|Előléptetés|Főnök|Gyakornok|Igazgatói intő|Késés|Iskolabüfé|Padtárs|Ülésrend
-Piros pont|Szorgalmi feladat|Tornazsák|Szertár|Tanterem|Tavaszi szünet|Tankönyvosztás|Első tanítási nap|Pályaválasztás|Szalagavató
-Diákigazolvány|Félév|Vizsgaidőszak|Jegyzetfüzet|Tanulmányi ösztöndíj|Egyetemi előadás|Belépőkártya|Munkaidő|Nyugdíj|Ebédjegy
+Tolltartó~Tárolás|Ceruza~Grafit|Golyóstoll~Tinta|Radír~Hiba|Hegyező~Forgács|Színes ceruza~Rajz|Filctoll~Kupak|Szövegkiemelő~Neon|Vonalzó~Egyenes|Körző~Geometria
+Szögmérő~Fok|Számológép~Művelet|Kockás füzet~Rács|Tankönyv~Tanulás|Iskolatáska~Váll|Kréta~Por|Tábla~Szivacs|Iskolapad~Ülés|Tornaterem~Sport|Menza~Ebéd
+Iskolacsengő~Szünet|Órarend~Beosztás|Házi feladat~Otthon|Dolgozat~Jegy|Felelés~Stressz|Puska~Csalás|Bizonyítvány~Értékelés|Érettségi~Tétel|Ballagás~Virág|Osztálykirándulás~Busz
+Matematika~Képlet|Történelem~Évszám|Irodalom~Vers|Nyelvtan~Szabály|Földrajz~Térkép|Kémia~Kísérlet|Biológia~Sejt|Fizika~Gravitáció|Testnevelés~Futás|Énekóra~Dallam
+Rajzóra~Ecset|Informatika~Egér|Nyelvvizsga~Beszéd|Zárthelyi~Egyetem|Szakdolgozat~Kutatás|Iroda~Munka|Tárgyaló~Megbeszélés|Íróasztal~Lámpa|Forgószék~Kerekek|Fénymásoló~Papír
+Gémkapocs~Papír|Tűzőgép~Fém|Névjegykártya~Bemutatkozás|Naptár~Dátum|Határidőnapló~Tervezés|Boríték~Levél|Bélyegző~Tinta|Parafatábla~Rajzszög|Iratmegsemmisítő~Csíkok|Kávégép~Szünet
+Állásinterjú~Kérdés|Önéletrajz~Tapasztalat|Próbaidő~Kezdés|Fizetésnap~Utalás|Szabadság~Utazás|Túlóra~Este|Ebédszünet~Étkezés|Értekezlet~Kolléga|Prezentáció~Dia|Határidő~Nyomás
+Csapatépítő~Kolléga|Otthoni munka~Kanapé|Előléptetés~Rang|Főnök~Döntés|Gyakornok~Kezdő|Igazgatói intő~Büntetés|Késés~Pontosság|Iskolabüfé~Szendvics|Padtárs~Szomszéd|Ülésrend~Sorrend
+Piros pont~Dicséret|Szorgalmi feladat~Plusz|Tornazsák~Felszerelés|Szertár~Eszköz|Tanterem~Tábla|Tavaszi szünet~Húsvét|Tankönyvosztás~Szeptember|Első tanítási nap~Izgalom|Pályaválasztás~Jövő|Szalagavató~Keringő
+Diákigazolvány~Kedvezmény|Félév~Vizsga|Vizsgaidőszak~Kávé|Jegyzetfüzet~Előadás|Tanulmányi ösztöndíj~Támogatás|Egyetemi előadás~Jegyzet|Belépőkártya~Ajtó|Munkaidő~Beosztás|Nyugdíj~Pihenés|Ebédjegy~Menza
 `],
   ["Magyarország", `
-Budapest|Debrecen|Szeged|Pécs|Győr|Miskolc|Eger|Sopron|Siófok|Kecskemét
-Veszprém|Székesfehérvár|Esztergom|Szentendre|Visegrád|Balaton|Velencei-tó|Tisza-tó|Hévízi-tó|Duna
-Tisza|Dunakanyar|Alföld|Hortobágy|Mátra|Bükk|Kékestető|Bakony|Badacsony|Tihany
-Parlament|Lánchíd|Budai Vár|Halászbástya|Hősök tere|Gellért-hegy|Margitsziget|Városliget|Széchenyi fürdő|Puskás Aréna
-János-hegy|Váci utca|Nagyvásárcsarnok|Erzsébet híd|Normafa|Rubik-kocka|Puli|Vizsla|Komondor|Szürkemarha
-Mangalica|Túró Rudi|Szaloncukor|Erős Pista|Szódásszifon|Matyó hímzés|Kalocsai paprika|Gémeskút|Busójárás|Csárdás
-Forint|Szent Korona|Kokárda|Himnusz|Nemzeti színű zászló|Március 15.|Augusztus 20.|Tűzijáték|Húsvéti locsolás|Mikuláscsomag
-Disznótor|Bogrács|Szüret|Termálfürdő|Romkocsma|Hollókő|Esztergomi bazilika|Pannonhalma|Bükki Nemzeti Park|Tokaj
-Szegedi dóm|Tihanyi apátság|Egri vár|Budaörs|Városligeti Műjégpálya|Lillafüred|Szent István-bazilika|Gödöllői kastély|Fertő tó|Balatonfüred
-Keszthely|Mohács|Soproni Tűztorony|Deák Ferenc tér|Négyes metró|Kisföldalatti|Széll Kálmán tér|Oroszlány|Budavári Sikló|Balatoni komp
+Budapest~Hidak|Debrecen~Karnevál|Szeged~Paprika|Pécs~Kerámia|Győr~Folyók|Miskolc~Acél|Eger~Ostrom|Sopron~Hűség|Siófok~Éjszaka|Kecskemét~Barack
+Veszprém~Királyné|Székesfehérvár~Koronázás|Esztergom~Duna|Szentendre~Művészet|Visegrád~Lovag|Balaton~Nyaralás|Velencei-tó~Bicikli|Tisza-tó~Nád|Hévízi-tó~Meleg|Duna~Híd
+Tisza~Virágzás|Dunakanyar~Kilátás|Alföld~Síkság|Hortobágy~Puszta|Mátra~Síelés|Bükk~Barlang|Kékestető~Magasság|Bakony~Erdő|Badacsony~Bor|Tihany~Visszhang
+Parlament~Kupola|Lánchíd~Oroszlán|Budai Vár~Történelem|Halászbástya~Panoráma|Hősök tere~Szobrok|Gellért-hegy~Kilátás|Margitsziget~Futás|Városliget~Park|Széchenyi fürdő~Gőz|Puskás Aréna~Mérkőzés
+János-hegy~Libegő|Váci utca~Vásárlás|Nagyvásárcsarnok~Piac|Erzsébet híd~Fehér|Normafa~Szánkózás|Rubik-kocka~Forgatás|Puli~Fürtök|Vizsla~Vadászat|Komondor~Pásztor|Szürkemarha~Szarv
+Mangalica~Göndör|Túró Rudi~Pöttyök|Szaloncukor~Fenyő|Erős Pista~Csípős|Szódásszifon~Buborék|Matyó hímzés~Virág|Kalocsai paprika~Fűszer|Gémeskút~Puszta|Busójárás~Jelmez|Csárdás~Páros
+Forint~Apró|Szent Korona~Ékszer|Kokárda~Szalag|Himnusz~Dallam|Nemzeti színű zászló~Szél|Március 15.~Forradalom|Augusztus 20.~Ünnep|Tűzijáték~Fény|Húsvéti locsolás~Illat|Mikuláscsomag~Csizma
+Disznótor~Hajnal|Bogrács~Tűz|Szüret~Ősz|Termálfürdő~Gőz|Romkocsma~Éjszaka|Hollókő~Hagyomány|Esztergomi bazilika~Kupola|Pannonhalma~Szerzetes|Bükki Nemzeti Park~Túra|Tokaj~Édesség
+Szegedi dóm~Szabadtér|Tihanyi apátság~Levendula|Egri vár~Hősök|Budaörs~Repülés|Városligeti Műjégpálya~Korcsolya|Lillafüred~Vízesés|Szent István-bazilika~Budapest|Gödöllői kastély~Királyné|Fertő tó~Határ|Balatonfüred~Sétány
+Keszthely~Kastély|Mohács~Csata|Soproni Tűztorony~Óváros|Deák Ferenc tér~Találkozó|Négyes metró~Alagút|Kisföldalatti~Sárga|Széll Kálmán tér~Találkozó|Oroszlány~Bánya|Budavári Sikló~Emelkedő|Balatoni komp~Átkelés
 `],
   ["Zene és film", `
-Gitár|Zongora|Hegedű|Cselló|Dobfelszerelés|Fuvola|Trombita|Szaxofon|Harmonika|Hárfa
-Ukulele|Furulya|Triangulum|Szintetizátor|Szájharmonika|Mikrofon|Kotta|Bakelitlemez|Kazetta|Lemezjátszó
-Rádió|Sláger|Refrén|Dalszöveg|Gitárszóló|Duett|Kórus|Zenekar|Lemezlovas|Videóklip
-Rockzene|Popzene|Rap|Jazz|Diszkózene|Metál|Népdal|Klasszikus zene|Opera|Musical
-Balett|Keringő|Tangó|Diszkógömb|Zenei fesztivál|Akciófilm|Vígjáték|Horrorfilm|Romantikus film|Kalandfilm
-Dokumentumfilm|Rajzfilm|Némafilm|Sci-fi|Western|Krimi|Szappanopera|Valóságshow|Híradó|Vetélkedő
-Filmplakát|Előzetes|Felirat|Szinkron|Főszereplő|Statiszta|Kaszkadőr|Forgatókönyv|Csapótábla|Kamera
-Vörös szőnyeg|Oscar-díj|Autogram|Vastaps|Stáblista|Basszusgitár|Klarinét|Lant|Hegedűvonó|Dobverő
-Ütem|Metronóm|Hangpróba|Ráadás|Színpad|Hangmérnök|Forgatás|Játékfilm|Képregény|Filmzene
-Jelmezpróba|Trükkfelvétel|Zöld háttér|Stúdió|Mozijegy|3D szemüveg|Nézőtér|Színfalak|Táncparkett|Könnyűzene
+Gitár~Akkord|Zongora~Billentyű|Hegedű~Váll|Cselló~Ülés|Dobfelszerelés~Ritmus|Fuvola~Levegő|Trombita~Réz|Szaxofon~Jazz|Harmonika~Redő|Hárfa~Angyal
+Ukulele~Sziget|Furulya~Fa|Triangulum~Csengés|Szintetizátor~Elektronika|Szájharmonika~Zseb|Mikrofon~Színpad|Kotta~Vonal|Bakelitlemez~Tű|Kazetta~Szalag|Lemezjátszó~Forgás
+Rádió~Frekvencia|Sláger~Dallam|Refrén~Ismétlés|Dalszöveg~Rím|Gitárszóló~Koncert|Duett~Páros|Kórus~Együtt|Zenekar~Próba|Lemezlovas~Keverés|Videóklip~Kép
+Rockzene~Koncert|Popzene~Rádió|Rap~Szöveg|Jazz~Rögtönzés|Diszkózene~Tánc|Metál~Torzítás|Népdal~Hagyomány|Klasszikus zene~Karmester|Opera~Ének|Musical~Színpad
+Balett~Lábujj|Keringő~Bál|Tangó~Szenvedély|Diszkógömb~Tükröződés|Zenei fesztivál~Sátor|Akciófilm~Üldözés|Vígjáték~Nevetés|Horrorfilm~Sötétség|Romantikus film~Randi|Kalandfilm~Utazás
+Dokumentumfilm~Valóság|Rajzfilm~Gyerekkor|Némafilm~Csend|Sci-fi~Jövő|Western~Sivatag|Krimi~Rejtély|Szappanopera~Dráma|Valóságshow~Kamera|Híradó~Este|Vetélkedő~Nyeremény
+Filmplakát~Fal|Előzetes~Ízelítő|Felirat~Olvasás|Szinkron~Hang|Főszereplő~Középpont|Statiszta~Tömeg|Kaszkadőr~Veszély|Forgatókönyv~Jelenet|Csapótábla~Kezdés|Kamera~Lencse
+Vörös szőnyeg~Bemutató|Oscar-díj~Gála|Autogram~Aláírás|Vastaps~Közönség|Stáblista~Vége|Basszusgitár~Mély|Klarinét~Fúvós|Lant~Húrok|Hegedűvonó~Mozgás|Dobverő~Ritmus
+Ütem~Lüktetés|Metronóm~Pontosság|Hangpróba~Beállítás|Ráadás~Visszatérés|Színpad~Fény|Hangmérnök~Keverő|Forgatás~Ismétlés|Játékfilm~Vászon|Képregény~Buborék|Filmzene~Hangulat
+Jelmezpróba~Méret|Trükkfelvétel~Illúzió|Zöld háttér~Vágás|Stúdió~Felvétel|Mozijegy~Belépés|3D szemüveg~Mélység|Nézőtér~Sor|Színfalak~Titok|Táncparkett~Lépés|Könnyűzene~Sláger
 `],
   ["Kínos helyzetek", `
-Elrontott kézfogás|Üvegajtónak sétálás|Rosszul sikerült kacsintás|Intés egy idegennek|Elfelejtett név|Elfelejtett születésnap|Rosszkor jött nevetés|Kínos csend|Bennragadás a liftben|Elesés a lépcsőn
-Rosszul ejtett név|Lekésett busz|Elalvás a vonaton|Fordítva felvett póló|Felemás cipő|Kilógó címke|Nyitott slicc|Szakadt nadrág|Lyukas zokni|Rágó a hajban
-Spenót a fogon|Maszatos szemüveg|Elkenődött rúzs|Béna frizura|Csíkos lebarnulás|Ázott cipő|Leöntött fehér ing|Kifordult esernyő|Kutyagumiba lépés|Odafagyott nyelv
-Véletlen videóhívás|Bekapcsolva maradt mikrofon|Rossz címzett|Kínos keresési előzmény|Régi kép lájkolása|Félregépelt üzenet|Lemerült telefon|Bennmaradt szűrő|Véletlen képernyőmegosztás|Zsebhívás
-Hangos csengőhang|Elfelejtett jelszó|Véletlenül elküldött matrica|Homályos csoportkép|Kínos profilkép|Korgó gyomor|Csuklás vizsga közben|Hangos tüsszentés|Elcsukló hang|Nevetőgörcs
-Böfögés a randin|Hangos horkolás|Túl csípős szósz|Ásítás egy fotón|Izzadságfolt|Félrenyelt víz|Fura táncmozdulat|Hamis éneklés|Félrehallott dalszöveg|Elrontott poén
-Visszautasított bankkártya|Otthon hagyott pénztárca|Kiömlött kávé|Leejtett torta|Odaégett vacsora|Túl sok só|Felrázott üdítő|Kilőtt pezsgődugó|Elszálló lufi|Beszorult gyűrű
-Kizáródás a lakásból|Elveszett ruhatári jegy|Lebukás puskázás közben|Elalvás órán|Késés a saját bulidról|Elrontott bemutatkozás|Félrement puszi|Véletlen tegezés|Elrontott koccintás|Rossz terembe nyitás
-Elfelejtett évforduló|Elcserélt ajándék|Rosszul felvett kabát|Túl hangos fülhallgató|Leszakadt gomb|Odaragadt rágó|Kifordított zseb|Elvétett pacsi|Elázott frizura|Rossz lakásba csengetés
-Becsípett kabátujj|Leejtett fagyi|Elfogyott vécépapír|Elfelejtett beszéd|Megszólaló telefon a moziban|Csúszós táncparkett|Félresikerült szelfi|Tüsszentés a fotón|Nevetés a csendben|Szétrepedt bevásárlószatyor
+Elrontott kézfogás~Találkozás|Üvegajtónak sétálás~Átlátszó|Rosszul sikerült kacsintás~Flört|Intés egy idegennek~Integetés|Elfelejtett név~Bemutatkozás|Elfelejtett születésnap~Naptár|Rosszkor jött nevetés~Csend|Kínos csend~Feszültség|Bennragadás a liftben~Gomb|Elesés a lépcsőn~Botlás
+Rosszul ejtett név~Bemutatkozás|Lekésett busz~Futás|Elalvás a vonaton~Állomás|Fordítva felvett póló~Címke|Felemás cipő~Sietség|Kilógó címke~Olló|Nyitott slicc~Cipzár|Szakadt nadrág~Reccsenés|Lyukas zokni~Vendégség|Rágó a hajban~Ragacs
+Spenót a fogon~Mosoly|Maszatos szemüveg~Látás|Elkenődött rúzs~Tükör|Béna frizura~Fodrász|Csíkos lebarnulás~Strand|Ázott cipő~Pocsolya|Leöntött fehér ing~Folt|Kifordult esernyő~Szél|Kutyagumiba lépés~Járda|Odafagyott nyelv~Tél
+Véletlen videóhívás~Kamera|Bekapcsolva maradt mikrofon~Értekezlet|Rossz címzett~Üzenet|Kínos keresési előzmény~Böngésző|Régi kép lájkolása~Görgetés|Félregépelt üzenet~Billentyűzet|Lemerült telefon~Töltő|Bennmaradt szűrő~Kamera|Véletlen képernyőmegosztás~Értekezlet|Zsebhívás~Beszélgetés
+Hangos csengőhang~Csend|Elfelejtett jelszó~Belépés|Véletlenül elküldött matrica~Csevegés|Homályos csoportkép~Emlék|Kínos profilkép~Közösség|Korgó gyomor~Éhség|Csuklás vizsga közben~Izgalom|Hangos tüsszentés~Allergia|Elcsukló hang~Lámpaláz|Nevetőgörcs~Komolyság
+Böfögés a randin~Vacsora|Hangos horkolás~Alvás|Túl csípős szósz~Könnycsepp|Ásítás egy fotón~Pillanat|Izzadságfolt~Hőség|Félrenyelt víz~Köhögés|Fura táncmozdulat~Ritmus|Hamis éneklés~Mikrofon|Félrehallott dalszöveg~Rádió|Elrontott poén~Csend
+Visszautasított bankkártya~Kassza|Otthon hagyott pénztárca~Vásárlás|Kiömlött kávé~Reggel|Leejtett torta~Szülinap|Odaégett vacsora~Füst|Túl sok só~Ízesítés|Felrázott üdítő~Buborék|Kilőtt pezsgődugó~Koccintás|Elszálló lufi~Égbolt|Beszorult gyűrű~Ujj
+Kizáródás a lakásból~Kulcs|Elveszett ruhatári jegy~Kabát|Lebukás puskázás közben~Dolgozat|Elalvás órán~Unalom|Késés a saját bulidról~Vendégek|Elrontott bemutatkozás~Köszönés|Félrement puszi~Üdvözlés|Véletlen tegezés~Illem|Elrontott koccintás~Pohár|Rossz terembe nyitás~Kíváncsiság
+Elfelejtett évforduló~Virág|Elcserélt ajándék~Csomag|Rosszul felvett kabát~Ruhatár|Túl hangos fülhallgató~Zene|Leszakadt gomb~Varrás|Odaragadt rágó~Cipő|Kifordított zseb~Aprópénz|Elvétett pacsi~Kéz|Elázott frizura~Eső|Rossz lakásba csengetés~Szomszéd
+Becsípett kabátujj~Ajtó|Leejtett fagyi~Tölcsér|Elfogyott vécépapír~Guriga|Elfelejtett beszéd~Színpad|Megszólaló telefon a moziban~Csend|Csúszós táncparkett~Egyensúly|Félresikerült szelfi~Kamera|Tüsszentés a fotón~Pillanat|Nevetés a csendben~Fegyelem|Szétrepedt bevásárlószatyor~Cipekedés
 `],
   ["Mesék és fantázia", `
-Sárkány|Tündér|Boszorkány|Varázsló|Manó|Óriás|Törpe|Sellő|Egyszarvú|Főnix
-Vérfarkas|Vámpír|Zombi|Szellem|Múmia|Szörnyeteg|Troll|Kobold|Démon|Kísértetkastély
-Királylány|Királyfi|Királynő|Udvari bolond|Lovag|Békakirály|Jótündér|Gonosz mostoha|Csodagyerek|Vándor
-Kincsesláda|Varázspálca|Repülő szőnyeg|Láthatatlanná tévő köpeny|Varázsital|Kristálygömb|Bűvös tükör|Óriásbab|Varázskönyv|Csodalámpa
-Bűbáj|Átok|Jóslat|Három kívánság|Időutazás|Átváltozás|Halhatatlanság|Gondolatolvasás|Láthatatlanság|Szupererő
-Elvarázsolt erdő|Mézeskalácsház|Felhővár|Palota|Trónterem|Királyi lakoma|Tündérország|Titkos átjáró|Sárkánybarlang|Kalandor
-Kalóz|Kalózhajó|Félszemű kapitány|Kalóztérkép|Kampókéz|Kísértethajó|Elsüllyedt város|Tengeri szörny|Szirén|Palackposta
-Földönkívüli|Repülő csészealj|Űrhajó|Lézerpisztoly|Marslakó|Párhuzamos világ|Űrkalóz|Időgép|Féreglyuk|Robotember
-Minótaurosz|Kentaur|Küklopsz|Griffmadár|Pegazus|Hidra|Mennydörgés istene|Sellőfarok|Aranygyapjú|Labirintus
-Beszélő fa|Táltos paripa|Aranyalma|Üveghegy|Terülj, terülj, asztalkám!|Varázsige|Királyi korona|Varázsgyűrű|Méregkehely|Szerencsepatkó
+Sárkány~Tűz|Tündér~Szárny|Boszorkány~Seprű|Varázsló~Trükk|Manó~Sapka|Óriás~Méret|Törpe~Bánya|Sellő~Óceán|Egyszarvú~Szivárvány|Főnix~Hamu
+Vérfarkas~Hold|Vámpír~Éjszaka|Zombi~Lassúság|Szellem~Köd|Múmia~Pólya|Szörnyeteg~Barlang|Troll~Híd|Kobold~Arany|Démon~Árnyék|Kísértetkastély~Éjfél
+Királylány~Torony|Királyfi~Kaland|Királynő~Trón|Udvari bolond~Nevetés|Lovag~Páncél|Békakirály~Kút|Jótündér~Kívánság|Gonosz mostoha~Irigység|Csodagyerek~Tehetség|Vándor~Út
+Kincsesláda~Zár|Varázspálca~Suhintás|Repülő szőnyeg~Levegő|Láthatatlanná tévő köpeny~Rejtőzködés|Varázsital~Üst|Kristálygömb~Jövő|Bűvös tükör~Hiúság|Óriásbab~Égbolt|Varázskönyv~Recept|Csodalámpa~Dzsinn
+Bűbáj~Igézet|Átok~Balsors|Jóslat~Jövő|Három kívánság~Lehetőség|Időutazás~Múlt|Átváltozás~Pillangó|Halhatatlanság~Idő|Gondolatolvasás~Titok|Láthatatlanság~Eltűnés|Szupererő~Hős
+Elvarázsolt erdő~Ösvény|Mézeskalácsház~Édesség|Felhővár~Magasság|Palota~Pompa|Trónterem~Döntés|Királyi lakoma~Bőség|Tündérország~Álom|Titkos átjáró~Rejtekhely|Sárkánybarlang~Arany|Kalandor~Felfedezés
+Kalóz~Kincs|Kalózhajó~Zászló|Félszemű kapitány~Távcső|Kalóztérkép~Sziget|Kampókéz~Fém|Kísértethajó~Köd|Elsüllyedt város~Mélység|Tengeri szörny~Hullám|Szirén~Dallam|Palackposta~Üzenet
+Földönkívüli~Látogató|Repülő csészealj~Éjszaka|Űrhajó~Indulás|Lézerpisztoly~Fény|Marslakó~Vörös|Párhuzamos világ~Másolat|Űrkalóz~Galaxis|Időgép~Jövő|Féreglyuk~Kapu|Robotember~Fém
+Minótaurosz~Labirintus|Kentaur~Patkó|Küklopsz~Szem|Griffmadár~Oroszlán|Pegazus~Szárny|Hidra~Sokaság|Mennydörgés istene~Vihar|Sellőfarok~Pikkely|Aranygyapjú~Kaland|Labirintus~Útvesztő
+Beszélő fa~Erdő|Táltos paripa~Repülés|Aranyalma~Gyümölcs|Üveghegy~Átlátszó|Terülj, terülj, asztalkám!~Lakoma|Varázsige~Suttogás|Királyi korona~Fej|Varázsgyűrű~Ékszer|Méregkehely~Udvar|Szerencsepatkó~Ló
 `],
   ["Test és egészség", `
-Fej|Homlok|Szem|Orr|Száj|Fül|Áll|Nyak|Váll|Hát
-Könyök|Térd|Boka|Sarok|Tenyér|Talp|Hüvelykujj|Kisujj|Csukló|Lábujj
-Has|Köldök|Mellkas|Borda|Kulcscsont|Lapocka|Gerinc|Csontváz|Koponya|Térdkalács
-Szív|Tüdő|Agy|Gyomor|Vese|Máj|Vér|Izom|Bőr|Nyelv
-Fog|Ajak|Szemöldök|Szempilla|Haj|Köröm|Szakáll|Bajusz|Szeplő|Anyajegy
-Láz|Nátha|Köhögés|Torokfájás|Fejfájás|Fogfájás|Hasfájás|Hányinger|Szédülés|Allergia
-Gipsz|Ragtapasz|Kötszer|Lázmérő|Vérnyomásmérő|Sztetoszkóp|Mankó|Kerekesszék|Hordágy|Fogszabályzó
-Műtét|Vérvétel|Oltás|Röntgen|Ultrahang|Szemvizsgálat|Hallásvizsgálat|Elsősegély|Orvosi recept|Kontrollvizsgálat
-Vitamin|Tabletta|Orrspray|Szemcsepp|Köptető|Sebhely|Hólyag|Zúzódás|Izomgörcs|Csonttörés
-Álom|Rémálom|Pulzus|Szívverés|Légzés|Libabőr|Könnycsepp|Izzadság|Hidegrázás|Szomjúság
+Fej~Kalap|Homlok~Gondolat|Szem~Szín|Orr~Illat|Száj~Mosoly|Fül~Hang|Áll~Borotva|Nyak~Sál|Váll~Táska|Hát~Teher
+Könyök~Asztal|Térd~Guggolás|Boka~Ficam|Sarok~Cipő|Tenyér~Vonal|Talp~Járás|Hüvelykujj~Tetszés|Kisujj~Ígéret|Csukló~Óra|Lábujj~Zokni
+Has~Éhség|Köldök~Kezdet|Mellkas~Légzés|Borda~Csont|Kulcscsont~Törés|Lapocka~Váll|Gerinc~Tartás|Csontváz~Halloween|Koponya~Védelem|Térdkalács~Hajlítás
+Szív~Ritmus|Tüdő~Levegő|Agy~Emlék|Gyomor~Étvágy|Vese~Szűrés|Máj~Belsőség|Vér~Piros|Izom~Erő|Bőr~Tapintás|Nyelv~Íz
+Fog~Mosoly|Ajak~Rúzs|Szemöldök~Meglepetés|Szempilla~Pislogás|Haj~Fésű|Köröm~Lakk|Szakáll~Borotva|Bajusz~Hab|Szeplő~Nap|Anyajegy~Pötty
+Láz~Melegség|Nátha~Zsebkendő|Köhögés~Szirup|Torokfájás~Nyelés|Fejfájás~Zaj|Fogfájás~Édesség|Hasfájás~Étkezés|Hányinger~Utazás|Szédülés~Forgás|Allergia~Tavasz
+Gipsz~Fehér|Ragtapasz~Seb|Kötszer~Géz|Lázmérő~Hónalj|Vérnyomásmérő~Kar|Sztetoszkóp~Hallgatás|Mankó~Támasz|Kerekesszék~Rámpa|Hordágy~Mentő|Fogszabályzó~Mosoly
+Műtét~Altatás|Vérvétel~Tű|Oltás~Védelem|Röntgen~Csont|Ultrahang~Kép|Szemvizsgálat~Betű|Hallásvizsgálat~Hang|Elsősegély~Baleset|Orvosi recept~Patika|Kontrollvizsgálat~Visszatérés
+Vitamin~Gyümölcs|Tabletta~Pohár|Orrspray~Nátha|Szemcsepp~Folyadék|Köptető~Köhögés|Sebhely~Emlék|Hólyag~Cipő|Zúzódás~Ütés|Izomgörcs~Futás|Csonttörés~Gipsz
+Álom~Éjszaka|Rémálom~Félelem|Pulzus~Sport|Szívverés~Ritmus|Légzés~Levegő|Libabőr~Borzongás|Könnycsepp~Érzelem|Izzadság~Meleg|Hidegrázás~Takaró|Szomjúság~Nyár
 `],
   ["Apró tárgyak", `
-Biztosítótű|Varrótű|Cérna|Gombostű|Gyűszű|Mérőszalag|Zsebkendő|Folt|Kitűző|Tépőzár
-Kulcstartó|Lakat|Kerékpárzár|Lánc|Kötél|Mágnes|Pénzérme|Bankjegy|Üveggolyó|Nagyító
-Gyufa|Öngyújtó|Zsebkés|Sörnyitó|Diótörő|Fogpiszkáló|Szívószál|Parafadugó|Kupak|Gumigyűrű
-Tollbetét|Tintapatron|Filctollkupak|Rajzszög|Csipesz|Ragasztóstift|Ragasztószalag|Hibajavító|Könyvjelző|Lyukasztó
-Bélyeg|Matrica|Árcédula|Névkitűző|Sorszám|Karszalag|Nyugta|Kupon|Pontgyűjtő kártya|Olvasójegy
-Hajkefe|Hajcsavaró|Körömreszelő|Fültisztító pálcika|Vattakorong|Szempillaspirál|Rúzs|Körömlakk|Táskatükör|Fogselyem
-Játékautó|Pörgettyű|Jojó|Búgócsiga|Gumilabda|Játékkatona|Ujjbáb|Játékvasút|Hintaló|Plüssmaci
-Távirányítós autó|Dobókocka|Bábu|Zseton|Kártyalap|Dáma|Joker|Kártyapakli|Homokóra|Síp
-Csavar|Szög|Alátét|Facsap|Tipli|Imbuszkulcs|Csiszolópapír|Festőecset|Ceruzaelem|Biztosíték
-Cápafog|Borostyán|Pehelytoll|Csigaház|Hógömb|Gombelem|Kábelkötegelő|Kártyatartó|Tűpárna|Buborékfólia
+Biztosítótű~Rögzítés|Varrótű~Lyuk|Cérna~Szál|Gombostű~Varrás|Gyűszű~Ujj|Mérőszalag~Méret|Zsebkendő~Könny|Folt~Kávé|Kitűző~Jelvény|Tépőzár~Recsegés
+Kulcstartó~Csörgés|Lakat~Kulcs|Kerékpárzár~Lopás|Lánc~Szem|Kötél~Csomó|Mágnes~Vonzás|Pénzérme~Apró|Bankjegy~Papír|Üveggolyó~Gurulás|Nagyító~Részlet
+Gyufa~Doboz|Öngyújtó~Láng|Zsebkés~Kirándulás|Sörnyitó~Kupak|Diótörő~Héj|Fogpiszkáló~Étkezés|Szívószál~Korty|Parafadugó~Bor|Kupak~Palack|Gumigyűrű~Rugalmasság
+Tollbetét~Írás|Tintapatron~Nyomtatás|Filctollkupak~Száradás|Rajzszög~Tábla|Csipesz~Szemöldök|Ragasztóstift~Papír|Ragasztószalag~Csomag|Hibajavító~Fehér|Könyvjelző~Oldal|Lyukasztó~Mappa
+Bélyeg~Posta|Matrica~Ragadás|Árcédula~Bolt|Névkitűző~Konferencia|Sorszám~Várakozás|Karszalag~Fesztivál|Nyugta~Kassza|Kupon~Kedvezmény|Pontgyűjtő kártya~Hűség|Olvasójegy~Kölcsönzés
+Hajkefe~Csomó|Hajcsavaró~Hullám|Körömreszelő~Simítás|Fültisztító pálcika~Higiénia|Vattakorong~Smink|Szempillaspirál~Tekintet|Rúzs~Piros|Körömlakk~Szín|Táskatükör~Ellenőrzés|Fogselyem~Tisztaság
+Játékautó~Gurulás|Pörgettyű~Forgás|Jojó~Zsinór|Búgócsiga~Hang|Gumilabda~Pattogás|Játékkatona~Sereg|Ujjbáb~Mese|Játékvasút~Sín|Hintaló~Ringás|Plüssmaci~Alvás
+Távirányítós autó~Verseny|Dobókocka~Szerencse|Bábu~Lépés|Zseton~Kaszinó|Kártyalap~Osztás|Dáma~Királynő|Joker~Kivétel|Kártyapakli~Keverés|Homokóra~Idő|Síp~Mérkőzés
+Csavar~Menet|Szög~Kalapács|Alátét~Védelem|Facsap~Bútor|Tipli~Fal|Imbuszkulcs~Hatszög|Csiszolópapír~Simítás|Festőecset~Szín|Ceruzaelem~Energia|Biztosíték~Áram
+Cápafog~Tenger|Borostyán~Ékszer|Pehelytoll~Könnyű|Csigaház~Spirál|Hógömb~Tél|Gombelem~Óra|Kábelkötegelő~Rend|Kártyatartó~Tárca|Tűpárna~Varrás|Buborékfólia~Pattogás
 `],
   ["Sütés és főzés", `
-Liszt|Cukor|Só|Bors|Fűszerpaprika|Fahéj|Vanília|Kömény|Kurkuma|Gyömbér
-Oregánó|Bazsalikom|Kakukkfű|Rozmaring|Petrezselyem|Kapor|Babérlevél|Menta|Szegfűszeg|Szerecsendió
-Élesztő|Sütőpor|Szódabikarbóna|Ecet|Étolaj|Olívaolaj|Margarin|Sertészsír|Tojás|Zsemlemorzsa
-Túró|Tejföl|Tejszín|Mascarpone|Mozzarella|Cheddar|Parmezán|Tofu|Kókusztej|Szójaszósz
-Dió|Mák|Mandula|Napraforgómag|Szezámmag|Lenmag|Zabpehely|Búzadara|Keményítő|Porcukor
-Fazék|Lábas|Fedő|Tepsi|Tortaforma|Muffinforma|Rács|Sütőpapír|Alufólia|Konyharuha
-Fakanál|Habverő|Merőkanál|Szűrő|Reszelő|Sodrófa|Krumplinyomó|Krumplihámozó|Húsklopfoló|Mérőpohár
-Botmixer|Turmixgép|Kézi mixer|Konyhai robotgép|Forrólevegős sütő|Gofrisütő|Szendvicssütő|Olajsütő|Konyhamérleg|Húsdaráló
-Dagasztás|Kelesztés|Panírozás|Karamellizálás|Flambírozás|Habverés|Grillezés|Pácolás|Olvasztás|Díszítés
-Recept|Hozzávaló|Pác|Maradék|Köret|Mártás|Töltelék|Feltét|Előétel|Desszert
+Liszt~Malom|Cukor~Édes|Só~Tenger|Bors~Őrlés|Fűszerpaprika~Piros|Fahéj~Karácsony|Vanília~Illat|Kömény~Mag|Kurkuma~Sárga|Gyömbér~Tea
+Oregánó~Pizza|Bazsalikom~Zöld|Kakukkfű~Fűszer|Rozmaring~Mediterrán|Petrezselyem~Leves|Kapor~Savanyúság|Babérlevél~Főzelék|Menta~Frissesség|Szegfűszeg~Tél|Szerecsendió~Püré
+Élesztő~Emelkedés|Sütőpor~Sütemény|Szódabikarbóna~Buborék|Ecet~Savanyú|Étolaj~Serpenyő|Olívaolaj~Mediterrán|Margarin~Kenés|Sertészsír~Sütés|Tojás~Héj|Zsemlemorzsa~Panír
+Túró~Morzsa|Tejföl~Lángos|Tejszín~Hab|Mascarpone~Desszert|Mozzarella~Nyúlós|Cheddar~Narancssárga|Parmezán~Reszelés|Tofu~Növény|Kókusztej~Trópus|Szójaszósz~Sós
+Dió~Héj|Mák~Pötty|Mandula~Marcipán|Napraforgómag~Stadion|Szezámmag~Zsemle|Lenmag~Rost|Zabpehely~Reggeli|Búzadara~Tej|Keményítő~Sűrítés|Porcukor~Szórás
+Fazék~Leves|Lábas~Pörkölt|Fedő~Gőz|Tepsi~Sütő|Tortaforma~Ünnep|Muffinforma~Adag|Rács~Csíkok|Sütőpapír~Ragadás|Alufólia~Ezüst|Konyharuha~Szárítás
+Fakanál~Keverés|Habverő~Levegő|Merőkanál~Tálalás|Szűrő~Csepp|Reszelő~Sajt|Sodrófa~Nyújtás|Krumplinyomó~Püré|Krumplihámozó~Héj|Húsklopfoló~Zaj|Mérőpohár~Beosztás
+Botmixer~Leves|Turmixgép~Gyümölcs|Kézi mixer~Tészta|Konyhai robotgép~Dagasztás|Forrólevegős sütő~Ropogós|Gofrisütő~Rács|Szendvicssütő~Reggeli|Olajsütő~Hasáb|Konyhamérleg~Pontosság|Húsdaráló~Fasírt
+Dagasztás~Kenyér|Kelesztés~Pihenés|Panírozás~Liszt|Karamellizálás~Barna|Flambírozás~Láng|Habverés~Tojás|Grillezés~Parázs|Pácolás~Fűszer|Olvasztás~Csokoládé|Díszítés~Ünnep
+Recept~Utasítás|Hozzávaló~Lista|Pác~Ízesítés|Maradék~Másnap|Köret~Tányér|Mártás~Sűrű|Töltelék~Belső|Feltét~Pizza|Előétel~Kezdet|Desszert~Édesség
 `],
   ["Gamer és internet", `
-Videójáték|Többjátékos mód|Egyjátékos mód|Osztott képernyő|Helyi hálózat|Játékszerver|Játékterem|Árkádgép|Szimulátor|Virtuális valóság
-Kalandjáték|Versenyjáték|Stratégiai játék|Lövöldözős játék|Túlélőjáték|Ritmusjáték|Horrorjáték|Mobiljáték|Ügyességi játék|Nyílt világ
-Karakter|Karakterválasztás|Pálya|Ellenfél|Főellenség|Mellékküldetés|Életerő|Páncél|Tapasztalati pont|Szintlépés
-Újraéledés|Mentési pont|Gyorsutazás|Újratöltés|Célkereszt|Rejtekhely|Csapda|Zsákmány|Tárgylista|Jelvény
-Győzelmi sorozat|Ranglista|Trófea|Bajnokság|Döntetlen|Visszajátszás|Kiesés|Csapattárs|Klán|E-sport
-Egérkattintás|Egérgörgő|Billentyűkombináció|Gamer szék|Kormányvezérlő|Joystick|Mikrofonos fejhallgató|RGB-világítás|Második monitor|Videójáték-lemez
-Lag|Ping|Képkocka|Betöltőképernyő|Hibaüzenet|Lefagyás|Kék halál|Frissítési csomag|Bétateszt|Telepítés
-Profilkép|Felhasználónév|Becenév|Avatár|Követő|Feliratkozó|Hírfolyam|Komment|Megosztás|Privát üzenet
-Videóblog|Influenszer|Streamer|Kicsomagolós videó|Reakcióvideó|Rövid videó|Macskás videó|Kattintásvadász cím|Internetes kihívás|Rajongói oldal
-GIF|Sütik elfogadása|Hirdetés|Hírlevél|Előfizetés|Online kosár|Sötét mód|Automatikus javítás|Képernyőidő|Inkognitómód
+Videójáték~Konzol|Többjátékos mód~Csapat|Egyjátékos mód~Magány|Osztott képernyő~Kanapé|Helyi hálózat~Kapcsolat|Játékszerver~Csatlakozás|Játékterem~Zseton|Árkádgép~Érme|Szimulátor~Valóság|Virtuális valóság~Szemüveg
+Kalandjáték~Felfedezés|Versenyjáték~Rajt|Stratégiai játék~Tervezés|Lövöldözős játék~Célzás|Túlélőjáték~Menedék|Ritmusjáték~Zene|Horrorjáték~Félelem|Mobiljáték~Érintés|Ügyességi játék~Reflex|Nyílt világ~Szabadság
+Karakter~Szerep|Karakterválasztás~Döntés|Pálya~Akadály|Ellenfél~Verseny|Főellenség~Kihívás|Mellékküldetés~Kitérő|Életerő~Tartalék|Páncél~Védelem|Tapasztalati pont~Fejlődés|Szintlépés~Jutalom
+Újraéledés~Visszatérés|Mentési pont~Biztonság|Gyorsutazás~Térkép|Újratöltés~Szünet|Célkereszt~Pontosság|Rejtekhely~Lopakodás|Csapda~Veszély|Zsákmány~Nyeremény|Tárgylista~Hátizsák|Jelvény~Elismerés
+Győzelmi sorozat~Lendület|Ranglista~Helyezés|Trófea~Emlék|Bajnokság~Döntő|Döntetlen~Egyenlőség|Visszajátszás~Lassítás|Kiesés~Búcsú|Csapattárs~Segítség|Klán~Közösség|E-sport~Verseny
+Egérkattintás~Ujj|Egérgörgő~Mozgás|Billentyűkombináció~Parancs|Gamer szék~Kényelem|Kormányvezérlő~Kanyar|Joystick~Kar|Mikrofonos fejhallgató~Beszélgetés|RGB-világítás~Szivárvány|Második monitor~Munka|Videójáték-lemez~Tok
+Lag~Késés|Ping~Kapcsolat|Képkocka~Mozgás|Betöltőképernyő~Várakozás|Hibaüzenet~Felugró|Lefagyás~Megállás|Kék halál~Újraindítás|Frissítési csomag~Javítás|Bétateszt~Próba|Telepítés~Tárhely
+Profilkép~Portré|Felhasználónév~Belépés|Becenév~Barátok|Avatár~Kép|Követő~Közönség|Feliratkozó~Értesítés|Hírfolyam~Görgetés|Komment~Vélemény|Megosztás~Továbbítás|Privát üzenet~Titok
+Videóblog~Napló|Influenszer~Reklám|Streamer~Élő|Kicsomagolós videó~Doboz|Reakcióvideó~Meglepetés|Rövid videó~Görgetés|Macskás videó~Humor|Kattintásvadász cím~Kíváncsiság|Internetes kihívás~Trend|Rajongói oldal~Közösség
+GIF~Ismétlés|Sütik elfogadása~Engedély|Hirdetés~Figyelem|Hírlevél~Postaláda|Előfizetés~Havonta|Online kosár~Rendelés|Sötét mód~Éjszaka|Automatikus javítás~Elírás|Képernyőidő~Korlát|Inkognitómód~Adatvédelem
 `],
   ["Autók és szerelés", `
-Ferrari|Porsche|Lamborghini|BMW|Mercedes|Audi|Volkswagen|Škoda|Opel|Ford
-Toyota|Honda|Suzuki|Mazda|Subaru|Nissan|Mitsubishi|Hyundai|Kia|Lexus
-Peugeot|Renault|Citroën|Fiat|Alfa Romeo|Volvo|Saab|Mini Cooper|Jaguar|Aston Martin
-Tesla|Dacia|Chevrolet|Dodge|Jeep|Land Rover|Trabant|Lada|Wartburg|Bugatti
-Motorháztető|Lökhárító|Sárvédő|Hűtőrács|Szélvédő|Ajtókilincs|Tetőcsomagtartó|Vonóhorog|Felni|Dísztárcsa
-Fényszóró|Irányjelző|Ködlámpa|Tolatólámpa|Féklámpa|Vészvillogó|Tolatókamera|Parkolóradar|Tempomat|Navigáció
-Műszerfal|Sebességmérő|Fordulatszámmérő|Kesztyűtartó|Fejtámla|Kartámasz|Ülésfűtés|Pohártartó|Napfénytető|Autórádió
-Gyújtógyertya|Motorolaj|Hűtőfolyadék|Akkumulátor|Turbó|Lengéscsillapító|Fékbetét|Vezérműszíj|Katalizátor|Légszűrő
-Bikakábel|Autóemelő|Kerékkulcs|Légpumpa|Csavarkulcs|Kombinált fogó|Olajcsere|Műszaki vizsga|Gumicsere|Rozsda
-Raliautó|Forma–1|Bokszkiállás|Versenypálya|Kockás zászló|Rajtrács|Drift|Padlógáz|Kézifékes forduló|Párhuzamos parkolás
+Ferrari~Piros|Porsche~Kanyar|Lamborghini~Ék|BMW~Bajor|Mercedes~Csillag|Audi~Gyűrű|Volkswagen~Német|Škoda~Cseh|Opel~Villám|Ford~Ovális
+Toyota~Hibrid|Honda~Motor|Suzuki~Esztergom|Mazda~Kanyar|Subaru~Rali|Nissan~Japán|Mitsubishi~Gyémánt|Hyundai~Korea|Kia~Garancia|Lexus~Luxus
+Peugeot~Oroszlán|Renault~Rombusz|Citroën~Francia|Fiat~Város|Alfa Romeo~Olasz|Volvo~Biztonság|Saab~Repülés|Mini Cooper~Brit|Jaguar~Ragadozó|Aston Martin~Kém
+Tesla~Áram|Dacia~Román|Chevrolet~Arany|Dodge~Izom|Jeep~Terep|Land Rover~Kaland|Trabant~Retró|Lada~Kelet|Wartburg~Nosztalgia|Bugatti~Rekord
+Motorháztető~Felnyitás|Lökhárító~Ütközés|Sárvédő~Fröccsenés|Hűtőrács~Levegő|Szélvédő~Kavics|Ajtókilincs~Nyitás|Tetőcsomagtartó~Síelés|Vonóhorog~Utánfutó|Felni~Kerék|Dísztárcsa~Burkolat
+Fényszóró~Éjszaka|Irányjelző~Szándék|Ködlámpa~Látótáv|Tolatólámpa~Hátrafelé|Féklámpa~Lassítás|Vészvillogó~Veszély|Tolatókamera~Kép|Parkolóradar~Hang|Tempomat~Autópálya|Navigáció~Útvonal
+Műszerfal~Mutató|Sebességmérő~Tempó|Fordulatszámmérő~Motorhang|Kesztyűtartó~Tárolás|Fejtámla~Nyak|Kartámasz~Kényelem|Ülésfűtés~Tél|Pohártartó~Kávé|Napfénytető~Ég|Autórádió~Zene
+Gyújtógyertya~Szikra|Motorolaj~Kenés|Hűtőfolyadék~Hőség|Akkumulátor~Energia|Turbó~Nyomás|Lengéscsillapító~Kátyú|Fékbetét~Kopás|Vezérműszíj~Időzítés|Katalizátor~Kipufogó|Légszűrő~Por
+Bikakábel~Indítás|Autóemelő~Magasság|Kerékkulcs~Anya|Légpumpa~Nyomás|Csavarkulcs~Szerelés|Kombinált fogó~Szorítás|Olajcsere~Szerviz|Műszaki vizsga~Ellenőrzés|Gumicsere~Évszak|Rozsda~Idő
+Raliautó~Murva|Forma–1~Sebesség|Bokszkiállás~Csapat|Versenypálya~Kanyar|Kockás zászló~Cél|Rajtrács~Sorrend|Drift~Csúszás|Padlógáz~Gyorsulás|Kézifékes forduló~Kanyar|Párhuzamos parkolás~Tükör
 `],
   ["Emberek és érzések", `
-Öröm|Bánat|Harag|Félelem|Undor|Meglepetés|Izgalom|Zavar|Unalom|Boldogság
-Szeretet|Szerelem|Féltékenység|Irigység|Bizalom|Csalódás|Büszkeség|Szégyen|Megkönnyebbülés|Honvágy
-Kíváncsiság|Remény|Hála|Nosztalgia|Bűntudat|Pánik|Türelem|Magány|Lámpaláz|Lelkesedés
-Anya|Apa|Nagymama|Nagypapa|Testvér|Unokatestvér|Nagynéni|Nagybácsi|Unoka|Ikerpár
-Keresztanya|Anyós|Após|Sógor|Menyasszony|Vőlegény|Koszorúslány|Násznagy|Dédnagymama|Nagycsalád
-Szomszéd|Osztálytárs|Munkatárs|Lakótárs|Legjobb barát|Régi ismerős|Levelezőtárs|Példakép|Hódoló|Titkos rajongó
-Kisbaba|Óvodás|Kamasz|Felnőtt|Nyugdíjas|Vendég|Házigazda|Látogató|Idegen|Járókelő
-Pletyka|Titok|Hazugság|Igazság|Ígéret|Bocsánatkérés|Kibékülés|Búcsú|Veszekedés|Bók
-Első szerelem|Első randi|Első csók|Lánykérés|Szakítás|Barátság|Kézfogás|Ölelés|Puszi|Szerelmes levél
-Mosoly|Grimasz|Kacsintás|Fintor|Szemforgatás|Rosszkedv|Dühroham|Bátorítás|Cinkos pillantás|Káröröm
+Öröm~Mosoly|Bánat~Könny|Harag~Forróság|Félelem~Sötétség|Undor~Szag|Meglepetés~Ajándék|Izgalom~Várakozás|Zavar~Pirulás|Unalom~Óra|Boldogság~Nevetés
+Szeretet~Gondoskodás|Szerelem~Pillangó|Féltékenység~Bizalom|Irigység~Vágy|Bizalom~Titok|Csalódás~Elvárás|Büszkeség~Siker|Szégyen~Pirulás|Megkönnyebbülés~Sóhaj|Honvágy~Távolság
+Kíváncsiság~Kérdés|Remény~Jövő|Hála~Köszönet|Nosztalgia~Gyerekkor|Bűntudat~Lelkiismeret|Pánik~Kapkodás|Türelem~Várakozás|Magány~Csend|Lámpaláz~Színpad|Lelkesedés~Energia
+Anya~Ölelés|Apa~Család|Nagymama~Sütemény|Nagypapa~Történet|Testvér~Közös|Unokatestvér~Rokon|Nagynéni~Család|Nagybácsi~Vendégség|Unoka~Generáció|Ikerpár~Hasonlóság
+Keresztanya~Fogadalom|Anyós~Házasság|Após~Esküvő|Sógor~Rokonság|Menyasszony~Csokor|Vőlegény~Öltöny|Koszorúslány~Ruha|Násznagy~Tanú|Dédnagymama~Múlt|Nagycsalád~Nyüzsgés
+Szomszéd~Kerítés|Osztálytárs~Pad|Munkatárs~Iroda|Lakótárs~Albérlet|Legjobb barát~Bizalom|Régi ismerős~Emlék|Levelezőtárs~Boríték|Példakép~Cél|Hódoló~Virág|Titkos rajongó~Névtelen
+Kisbaba~Sírás|Óvodás~Mese|Kamasz~Lázadás|Felnőtt~Felelősség|Nyugdíjas~Pihenés|Vendég~Meghívás|Házigazda~Fogadás|Látogató~Csengő|Idegen~Ismeretlen|Járókelő~Utca
+Pletyka~Suttogás|Titok~Bizalom|Hazugság~Tagadás|Igazság~Bizonyíték|Ígéret~Jövő|Bocsánatkérés~Megbánás|Kibékülés~Ölelés|Búcsú~Indulás|Veszekedés~Hangerő|Bók~Dicséret
+Első szerelem~Pillangó|Első randi~Izgalom|Első csók~Ajkak|Lánykérés~Térd|Szakítás~Búcsú|Barátság~Bizalom|Kézfogás~Üdvözlés|Ölelés~Melegség|Puszi~Arc|Szerelmes levél~Papír
+Mosoly~Derű|Grimasz~Arc|Kacsintás~Jelzés|Fintor~Savanyú|Szemforgatás~Bosszúság|Rosszkedv~Ború|Dühroham~Kiabálás|Bátorítás~Támogatás|Cinkos pillantás~Titok|Káröröm~Nevetés
 `],
   ["Buli és ünnepek", `
-Karácsony|Szenteste|Szilveszter|Újév|Farsang|Valentin-nap|Húsvét|Anyák napja|Apák napja|Gyereknap
-Névnap|Évforduló|Keresztelő|Babaváró buli|Diplomaosztó|Lakásavató|Búcsúbuli|Céges buli|Meglepetésbuli|Pizsamaparti
-Karácsonyfa|Mikulássapka|Csillagszóró|Fényfüzér|Fagyöngy|Adventi koszorú|Adventi naptár|Karácsonyfadísz|Csúcsdísz|Ünnepi asztal
-Nyúlfigura|Tojásfestés|Tojáskeresés|Nyuszifül|Locsolóvers|Kölnivíz|Húsvéti sonka|Fonott kalács|Virágvasárnap|Hímes tojás
-Tökfaragás|Töklámpás|Halloween|Boszorkánykalap|Művér|Álarc|Paróka|Arcfestés|Bohócorr|Szellemvonat
-Lufi|Szerpentin|Konfetti|Papírtrombita|Csákó|Táncverseny|Limbó|Lufihajtogatás|Füstgép|Fényjáték
-Ajándék|Csomagolópapír|Dísztasak|Ajándékutalvány|Képes üdvözlőlap|Virágcsokor|Meghívó|Kívánságlista|Tortaszelet|Gyertyafújás
-Jegygyűrű|Fátyol|Menyasszonyi csokor|Csokordobás|Első tánc|Tortavágás|Lagzi|Koccintás|Pohárköszöntő|Lakodalmas zene
-Házibuli utáni takarítás|Hajnali hazaséta|Éjféli visszaszámlálás|Partifotó|Diszkófény|Tombola|Sörpong|Szívószálas szemüveg|Táncpárbaj|Léggitár
-Falunap|Majális|Karácsonyi vásár|Felvonulás|Karnevál|Lampion|Szüreti bál|Búcsúvásár|Utcabál|Szabadtéri koncert
+Karácsony~Család|Szenteste~Vacsora|Szilveszter~Éjfél|Újév~Fogadalom|Farsang~Maszk|Valentin-nap~Rózsa|Húsvét~Tavasz|Anyák napja~Virág|Apák napja~Köszöntés|Gyereknap~Játék
+Névnap~Naptár|Évforduló~Emlék|Keresztelő~Templom|Babaváró buli~Pelenka|Diplomaosztó~Talár|Lakásavató~Költözés|Búcsúbuli~Elköszönés|Céges buli~Kolléga|Meglepetésbuli~Titok|Pizsamaparti~Alvás
+Karácsonyfa~Dísz|Mikulássapka~Piros|Csillagszóró~Szikra|Fényfüzér~Villogás|Fagyöngy~Csók|Adventi koszorú~Gyertya|Adventi naptár~Ablak|Karácsonyfadísz~Törékeny|Csúcsdísz~Csillag|Ünnepi asztal~Terítő
+Nyúlfigura~Csokoládé|Tojásfestés~Ecset|Tojáskeresés~Kert|Nyuszifül~Jelmez|Locsolóvers~Rím|Kölnivíz~Illat|Húsvéti sonka~Reggeli|Fonott kalács~Pékség|Virágvasárnap~Barka|Hímes tojás~Minta
+Tökfaragás~Kés|Töklámpás~Fény|Halloween~Ijesztő|Boszorkánykalap~Hegyes|Művér~Jelmez|Álarc~Rejtély|Paróka~Haj|Arcfestés~Színek|Bohócorr~Piros|Szellemvonat~Sikoly
+Lufi~Lebegés|Szerpentin~Tekercs|Konfetti~Eső|Papírtrombita~Zaj|Csákó~Fej|Táncverseny~Ritmus|Limbó~Hajlékonyság|Lufihajtogatás~Kutya|Füstgép~Köd|Fényjáték~Színpad
+Ajándék~Szalag|Csomagolópapír~Szakadás|Dísztasak~Meglepetés|Ajándékutalvány~Vásárlás|Képes üdvözlőlap~Posta|Virágcsokor~Illat|Meghívó~Dátum|Kívánságlista~Vágyakozás|Tortaszelet~Krém|Gyertyafújás~Levegő
+Jegygyűrű~Ujj|Fátyol~Áttetsző|Menyasszonyi csokor~Virág|Csokordobás~Elkapás|Első tánc~Izgalom|Tortavágás~Szelet|Lagzi~Mulatság|Koccintás~Pohár|Pohárköszöntő~Beszéd|Lakodalmas zene~Hajnal
+Házibuli utáni takarítás~Másnap|Hajnali hazaséta~Napkelte|Éjféli visszaszámlálás~Pezsgő|Partifotó~Emlék|Diszkófény~Színek|Tombola~Sorsolás|Sörpong~Célzás|Szívószálas szemüveg~Korty|Táncpárbaj~Ritmus|Léggitár~Utánzás
+Falunap~Közösség|Majális~Tavasz|Karácsonyi vásár~Fahéj|Felvonulás~Tömeg|Karnevál~Jelmez|Lampion~Fény|Szüreti bál~Ősz|Búcsúvásár~Körhinta|Utcabál~Zene|Szabadtéri koncert~Égbolt
 `],
   ["Mozdulatok", `
-Futás|Séta|Ugrás|Lopakodás|Kúszás|Mászás|Bukfenc|Kézenállás|Cigánykerék|Szökdelés
-Nyújtózkodás|Hajolás|Lábujjhegyre állás|Egyensúlyozás|Forgás|Billegés|Botladozás|Esés|Gurulás|Csúszás
-Bólogatás|Fejrázás|Vállvonás|Pislogás|Bambulás|Vigyorgás|Sírás|Nevetés|Duzzogás|Ásítás
-Integetés|Tapsolás|Csettintés|Fütyülés|Kopogás|Ujjongás|Pacsi|Tisztelgés|Mutogatás|Malmozás
-Suttogás|Kiabálás|Dúdolás|Éneklés|Szavalás|Mesélés|Utánzás|Tátogás|Dünnyögés|Sziszegés
-Tüsszentés|Orrfújás|Csuklás|Köhintés|Horkolás|Fújtatás|Sóhajtás|Lihegés|Nyelés|Szimatolás
-Harapás|Rágás|Szürcsölés|Kortyolás|Falatozás|Kóstolás|Nyalogatás|Szeletelés|Hámozás|Keverés
-Öltözködés|Fésülködés|Fogmosás|Zuhanyzás|Borotválkozás|Sminkelés|Hajmosás|Körömvágás|Cipőkötés|Gombolkozás
-Söprés|Porszívózás|Felmosás|Mosogatás|Vasalás|Teregetés|Portörlés|Ablakmosás|Ágyazás|Locsolás
-Hajítás|Elkapás|Rúgás|Lökés|Húzás|Emelés|Cipelés|Ásás|Fűrészelés|Kalapálás
+Futás~Iram|Séta~Park|Ugrás~Lendület|Lopakodás~Csend|Kúszás~Talaj|Mászás~Magasság|Bukfenc~Forgás|Kézenállás~Egyensúly|Cigánykerék~Oldal|Szökdelés~Ritmus
+Nyújtózkodás~Reggel|Hajolás~Derék|Lábujjhegyre állás~Magasság|Egyensúlyozás~Kötél|Forgás~Szédülés|Billegés~Ingás|Botladozás~Akadály|Esés~Gravitáció|Gurulás~Labda|Csúszás~Jég
+Bólogatás~Egyetértés|Fejrázás~Tagadás|Vállvonás~Tanácstalan|Pislogás~Szem|Bambulás~Távolság|Vigyorgás~Fogak|Sírás~Könny|Nevetés~Humor|Duzzogás~Sértődés|Ásítás~Fáradtság
+Integetés~Búcsú|Tapsolás~Közönség|Csettintés~Ujj|Fütyülés~Dallam|Kopogás~Ajtó|Ujjongás~Győzelem|Pacsi~Tenyér|Tisztelgés~Katona|Mutogatás~Irány|Malmozás~Unalom
+Suttogás~Titok|Kiabálás~Távolság|Dúdolás~Dallam|Éneklés~Színpad|Szavalás~Vers|Mesélés~Történet|Utánzás~Tükör|Tátogás~Csend|Dünnyögés~Motyogás|Sziszegés~Kígyó
+Tüsszentés~Bors|Orrfújás~Zsebkendő|Csuklás~Rekeszizom|Köhintés~Figyelem|Horkolás~Éjszaka|Fújtatás~Erőfeszítés|Sóhajtás~Levegő|Lihegés~Futás|Nyelés~Torok|Szimatolás~Illat
+Harapás~Alma|Rágás~Fogak|Szürcsölés~Leves|Kortyolás~Pohár|Falatozás~Éhség|Kóstolás~Íz|Nyalogatás~Fagyi|Szeletelés~Kés|Hámozás~Zöldség|Keverés~Kanál
+Öltözködés~Reggel|Fésülködés~Csomó|Fogmosás~Hab|Zuhanyzás~Víz|Borotválkozás~Tükör|Sminkelés~Ecset|Hajmosás~Sampon|Körömvágás~Olló|Cipőkötés~Masni|Gombolkozás~Ing
+Söprés~Por|Porszívózás~Zaj|Felmosás~Vödör|Mosogatás~Hab|Vasalás~Gyűrődés|Teregetés~Csipesz|Portörlés~Polc|Ablakmosás~Csík|Ágyazás~Párna|Locsolás~Kert
+Hajítás~Távolság|Elkapás~Labda|Rúgás~Láb|Lökés~Erő|Húzás~Kötél|Emelés~Súly|Cipelés~Teher|Ásás~Föld|Fűrészelés~Fa|Kalapálás~Szög
 `],
   ["Őrült helyzetek", `
-Repülő malac|Beszélő kutya|Táncoló robot|Éneklő hűtő|Szerelmes vámpír|Vegetáriánus cápa|Súlytalanság a buszon|Félős szellem|Alvajáró őr|Allergiás virágárus
-Sivatagi síelés|Víz alatti esküvő|Strand a Holdon|Piknik a Marson|Hógolyózás nyáron|Korcsolyázás homokon|Űrséta papucsban|Medence a nappaliban|Tengerpart az irodában|Kalózhajó a Balatonon
-Csokiból épült ház|Leveses szökőkút|Pizzaeső|Fagylalthegy|Sajtillatú parfüm|Ketchup a kávéban|Forró fagyi|Láthatatlan szendvics|Spagettiből készült haj|Ehető cipő
-Fordított gravitáció|Megállt idő|Végtelen hétfő|Eltűnt árnyék|Visszafelé folyó patak|Két nap az égen|Négyzet alakú Hold|Nappali csillaghullás|Fejjel lefelé álló ház|Szivárványszínű hó
-Egy nap macskaként|Óriási hörcsög|Elefánt a fürdőkádban|Pingvin a sivatagban|Kenguru a metrón|Bálna a medencében|Zsiráf a liftben|Pók a sisakban|Kacsa az iskolában|Tehén a tetőn
-Kísértet a padláson|Ufó a kertben|Szörny az ágy alatt|Dzsinn a termoszban|Dinoszaurusz a garázsban|Sárkány a kéményben|Manó a mosógépben|Zombi a pékségben|Sellő a kádban|Lovag a villamoson
-Táncoló cipő|Szökött pénztárca|Szelfiző tükör|Okosvécé|Kerekes kanapé|Repülő ágy|Időutazó lift|Gondolatolvasó sapka|Teleportáló ajtó|Varázsernyő
-Kávézó a felhőkben|Bevásárlás álomban|Reggeli vacsorára|Autóvezetés hátrafelé|Pizsamás állásinterjú|Búvárkodás a kádban|Edzés öltönyben|Kemping a konyhában|Néma karaoke|Futóverseny békatalpban
-Versenycsiga|Bokszoló paradicsom|Bűvészkedő nyúl|Festő elefánt|Nyomozó galamb|Gördeszkás teknős|Gitározó medve|Pilóta majom|Jógázó flamingó|Szörföző tacskó
-Súgó a randin|Csomag a jövőből|Kézfogás saját magaddal|Randi egy robottal|Szülinap minden nap|Világbajnoki alvás|Beszéd csak rímekben|Nyaralás a múltban|Égig érő létra|Kijárat nélküli labirintus
+Repülő malac~Szárny|Beszélő kutya~Ugatás|Táncoló robot~Ritmus|Éneklő hűtő~Konyha|Szerelmes vámpír~Rózsa|Vegetáriánus cápa~Saláta|Súlytalanság a buszon~Lebegés|Félős szellem~Ijedtség|Alvajáró őr~Éjszaka|Allergiás virágárus~Pollen
+Sivatagi síelés~Homok|Víz alatti esküvő~Buborék|Strand a Holdon~Kráter|Piknik a Marson~Vörös|Hógolyózás nyáron~Olvadás|Korcsolyázás homokon~Penge|Űrséta papucsban~Talp|Medence a nappaliban~Fröccsenés|Tengerpart az irodában~Szabadság|Kalózhajó a Balatonon~Vitorla
+Csokiból épült ház~Olvadás|Leveses szökőkút~Kanál|Pizzaeső~Szelet|Fagylalthegy~Hideg|Sajtillatú parfüm~Orr|Ketchup a kávéban~Paradicsom|Forró fagyi~Tölcsér|Láthatatlan szendvics~Éhség|Spagettiből készült haj~Fésű|Ehető cipő~Talp
+Fordított gravitáció~Mennyezet|Megállt idő~Óra|Végtelen hétfő~Munka|Eltűnt árnyék~Fény|Visszafelé folyó patak~Forrás|Két nap az égen~Kánikula|Négyzet alakú Hold~Sarkok|Nappali csillaghullás~Kívánság|Fejjel lefelé álló ház~Plafon|Szivárványszínű hó~Festék
+Egy nap macskaként~Dorombolás|Óriási hörcsög~Kerék|Elefánt a fürdőkádban~Hab|Pingvin a sivatagban~Hőség|Kenguru a metrón~Ugrás|Bálna a medencében~Hullám|Zsiráf a liftben~Magasság|Pók a sisakban~Ijedtség|Kacsa az iskolában~Tábla|Tehén a tetőn~Cserép
+Kísértet a padláson~Zörgés|Ufó a kertben~Leszállás|Szörny az ágy alatt~Éjszaka|Dzsinn a termoszban~Kívánság|Dinoszaurusz a garázsban~Helyhiány|Sárkány a kéményben~Füst|Manó a mosógépben~Mosás|Zombi a pékségben~Kenyér|Sellő a kádban~Hab|Lovag a villamoson~Páncél
+Táncoló cipő~Ritmus|Szökött pénztárca~Üresség|Szelfiző tükör~Fénykép|Okosvécé~Mosdó|Kerekes kanapé~Gurulás|Repülő ágy~Álom|Időutazó lift~Emelet|Gondolatolvasó sapka~Titok|Teleportáló ajtó~Átjáró|Varázsernyő~Eső
+Kávézó a felhőkben~Magasság|Bevásárlás álomban~Kosár|Reggeli vacsorára~Pirítós|Autóvezetés hátrafelé~Tükör|Pizsamás állásinterjú~Munka|Búvárkodás a kádban~Buborék|Edzés öltönyben~Izzadás|Kemping a konyhában~Sátor|Néma karaoke~Tátogás|Futóverseny békatalpban~Lépés
+Versenycsiga~Lassú|Bokszoló paradicsom~Piros|Bűvészkedő nyúl~Kalap|Festő elefánt~Ecset|Nyomozó galamb~Rejtély|Gördeszkás teknős~Egyensúly|Gitározó medve~Koncert|Pilóta majom~Felhő|Jógázó flamingó~Egyensúly|Szörföző tacskó~Hullám
+Súgó a randin~Suttogás|Csomag a jövőből~Meglepetés|Kézfogás saját magaddal~Tükör|Randi egy robottal~Fém|Szülinap minden nap~Torta|Világbajnoki alvás~Párna|Beszéd csak rímekben~Vers|Nyaralás a múltban~Történelem|Égig érő létra~Magasság|Kijárat nélküli labirintus~Eltévedés
 `],
   ["Retro és történelem", `
-Ősember|Kőkorszak|Barlangrajz|Kőbalta|Mamut|Kardfogú tigris|Dinoszaurusz|Csontlelet|Tűzgyújtás|Vaskor
-Fáraó|Piramis|Szfinx|Hieroglifa|Papirusz|Gladiátor|Császár|Légió|Római fürdő|Tóga
-Középkor|Várárok|Felvonóhíd|Várbörtön|Bástya|Király|Trón|Jogar|Lovagi torna|Címer
-Viking|Hajóskapitány|Felfedező|Hódító|Népvándorlás|Ostrom|Párbaj|Pajzs|Kard|Ágyú
-Pergamen|Lúdtoll|Tintatartó|Pecsétgyűrű|Viaszpecsét|Kódex|Páncéling|Fáklya|Fáklyás menet|Napóra
-Vadnyugat|Seriff|Cowboy|Lasszó|Szekér|Postakocsi|Aranyláz|Párbajhős|Bankrablás|Gőzhajó
-Távíró|Morzekód|Írógép|Gramofon|Zsebóra|Gázlámpa|Petróleumlámpa|Csigalépcső|Lóvasút|Hintó
-Vezetékes telefon|Telefonfülke|Telefonkönyv|Flopi|Videókazetta|Magnó|Diavetítő|Polaroidkép|Fekete-fehér tévé|Kazettás lejátszó
-Golyós egér|Nyomógombos telefon|Csengőhang|SMS|Kígyós játék|Tárcsázós internet|CD-lemez|DVD|Videótéka|Játéktermi zseton
-Dauer|Trapéznadrág|Neon melegítő|Nejlonotthonka|Szódásüveg|Tejes zacskó|Vattacukorgép|Színes diakép|Levelezőlap|Vásári céllövölde
+Ősember~Tűz|Kőkorszak~Vadászat|Barlangrajz~Fal|Kőbalta~Vágás|Mamut~Hideg|Kardfogú tigris~Jégkorszak|Dinoszaurusz~Kihalás|Csontlelet~Ásatás|Tűzgyújtás~Szikra|Vaskor~Fém
+Fáraó~Korona|Piramis~Homok|Szfinx~Rejtély|Hieroglifa~Írás|Papirusz~Tekercs|Gladiátor~Aréna|Császár~Birodalom|Légió~Katona|Római fürdő~Medence|Tóga~Ruha
+Középkor~Vár|Várárok~Védelem|Felvonóhíd~Lánc|Várbörtön~Rács|Bástya~Fal|Király~Uralkodó|Trón~Ülés|Jogar~Hatalom|Lovagi torna~Küzdelem|Címer~Jelkép
+Viking~Észak|Hajóskapitány~Fedélzet|Felfedező~Térkép|Hódító~Terület|Népvándorlás~Utazás|Ostrom~Fal|Párbaj~Becsület|Pajzs~Védelem|Kard~Penge|Ágyú~Dördülés
+Pergamen~Tekercs|Lúdtoll~Írás|Tintatartó~Folt|Pecsétgyűrű~Hitelesítés|Viaszpecsét~Levél|Kódex~Kézirat|Páncéling~Védelem|Fáklya~Éjszaka|Fáklyás menet~Emlékezés|Napóra~Árnyék
+Vadnyugat~Por|Seriff~Csillag|Cowboy~Nyereg|Lasszó~Kötél|Szekér~Rakomány|Postakocsi~Utazás|Aranyláz~Szerencse|Párbajhős~Bátorság|Bankrablás~Széf|Gőzhajó~Füst
+Távíró~Üzenet|Morzekód~Ritmus|Írógép~Billentyű|Gramofon~Tölcsér|Zsebóra~Lánc|Gázlámpa~Utca|Petróleumlámpa~Kanóc|Csigalépcső~Forgás|Lóvasút~Sín|Hintó~Bál
+Vezetékes telefon~Tárcsa|Telefonfülke~Aprópénz|Telefonkönyv~Név|Flopi~Mentés|Videókazetta~Film|Magnó~Szalag|Diavetítő~Mese|Polaroidkép~Azonnali|Fekete-fehér tévé~Adás|Kazettás lejátszó~Zene
+Golyós egér~Tisztítás|Nyomógombos telefon~Zseb|Csengőhang~Dallam|SMS~Üzenet|Kígyós játék~Hosszúság|Tárcsázós internet~Modem|CD-lemez~Karcolás|DVD~Film|Videótéka~Kölcsönzés|Játéktermi zseton~Érme
+Dauer~Hullám|Trapéznadrág~Divat|Neon melegítő~Színes|Nejlonotthonka~Háztartás|Szódásüveg~Buborék|Tejes zacskó~Hűtő|Vattacukorgép~Vásár|Színes diakép~Mese|Levelezőlap~Bélyeg|Vásári céllövölde~Nyeremény
 `],
   ["Városi élet", `
-Utcatábla|Házszám|Térkő|Macskakő|Csatornafedél|Járdaszegély|Lámpaoszlop|Közvilágítás|Tűzcsap|Parkolóóra
-Pad|Szökőkút|Szobor|Emlékmű|Virágágyás|Köztéri óra|Kutyaitató|Ivókút|Kerékpártároló|Köztéri szemetes
-Felhőkarcoló|Panelház|Társasház|Sorház|Családi ház|Bérház|Irodaház|Toronyház|Víztorony|Tévétorony
-Kirakat|Reklámtábla|Óriásplakát|Neonfelirat|Falfestmény|Falfirka|Kapualj|Udvar|Tűzlépcső|Sorompós parkoló
-Forgalom|Csúcsidő|Útlezárás|Útépítés|Gödör|Kátyú|Terelés|Fekvőrendőr|Kerékpársáv|Útkereszteződés
-Jegyautomata|Mozgólépcső|Peron|Megállótábla|Jegyellenőr|Villamosvezető|Jegykezelő|Éjszakai busz|Átszállás|Havi bérlet
-Sorban állás|Váróterem|Ügyfélszolgálat|Önkiszolgáló kassza|Csomagautomata|Újságosbódé|Pénzváltó|Zálogház|Mosoda|Bevásárlókocsi
-Utcazenész|Utcai árus|Biciklis futár|Gördeszkás|Gyalogos|Autós|Turista|Utcai előadó|Közteres|Galambraj
-Rakpart|Sétálóutca|Körút|Sugárút|Sikátor|Zsákutca|Sétány|Főtér|Belváros|Külváros
-Építési terület|Daru|Állványzat|Építkezési kerítés|Sittes konténer|Betonkeverő|Dömper|Légkalapács|Sárga mellény|Útjelző bója
+Utcatábla~Tájékozódás|Házszám~Posta|Térkő~Járda|Macskakő~Zötykölődés|Csatornafedél~Kerek|Járdaszegély~Lépés|Lámpaoszlop~Magasság|Közvilágítás~Este|Tűzcsap~Víz|Parkolóóra~Aprópénz
+Pad~Pihenés|Szökőkút~Csobogás|Szobor~Bronz|Emlékmű~Történelem|Virágágyás~Színek|Köztéri óra~Találkozó|Kutyaitató~Póráz|Ivókút~Szomj|Kerékpártároló~Lakat|Köztéri szemetes~Hulladék
+Felhőkarcoló~Lift|Panelház~Beton|Társasház~Szomszéd|Sorház~Egyforma|Családi ház~Kert|Bérház~Udvar|Irodaház~Munka|Toronyház~Emelet|Víztorony~Nyomás|Tévétorony~Kilátás
+Kirakat~Üveg|Reklámtábla~Figyelem|Óriásplakát~Kampány|Neonfelirat~Éjszaka|Falfestmény~Művészet|Falfirka~Festék|Kapualj~Menedék|Udvar~Belső|Tűzlépcső~Menekülés|Sorompós parkoló~Belépés
+Forgalom~Dugó|Csúcsidő~Reggel|Útlezárás~Kerülő|Útépítés~Aszfalt|Gödör~Mély|Kátyú~Zökkenés|Terelés~Irány|Fekvőrendőr~Lassítás|Kerékpársáv~Felfestés|Útkereszteződés~Elsőbbség
+Jegyautomata~Apró|Mozgólépcső~Kapaszkodó|Peron~Indulás|Megállótábla~Menetrend|Jegyellenőr~Bérlet|Villamosvezető~Sín|Jegykezelő~Lyukasztás|Éjszakai busz~Hajnal|Átszállás~Kapcsolat|Havi bérlet~Érvényesség
+Sorban állás~Türelem|Váróterem~Unalom|Ügyfélszolgálat~Telefon|Önkiszolgáló kassza~Vonalkód|Csomagautomata~Rekesz|Újságosbódé~Magazin|Pénzváltó~Árfolyam|Zálogház~Ékszer|Mosoda~Szárítás|Bevásárlókocsi~Érme
+Utcazenész~Aprópénz|Utcai árus~Stand|Biciklis futár~Rendelés|Gördeszkás~Trükk|Gyalogos~Járda|Autós~Parkolás|Turista~Térkép|Utcai előadó~Taps|Közteres~Szabály|Galambraj~Szárny
+Rakpart~Folyó|Sétálóutca~Kirakat|Körút~Villamos|Sugárút~Fasor|Sikátor~Szűk|Zsákutca~Fordulás|Sétány~Park|Főtér~Találkozó|Belváros~Nyüzsgés|Külváros~Csend
+Építési terület~Sisak|Daru~Emelés|Állványzat~Magasság|Építkezési kerítés~Lezárás|Sittes konténer~Törmelék|Betonkeverő~Forgás|Dömper~Rakomány|Légkalapács~Zaj|Sárga mellény~Láthatóság|Útjelző bója~Terelés
 `],
   ["Ismert márkák", `
-Adidas|Nike|Puma|Reebok|Vans|Converse|New Balance|Under Armour|Fila|Decathlon
-Zara|H&M|Gucci|Prada|Louis Vuitton|Levi’s|Chanel|Dior|Rolex|IKEA
-Apple|Samsung|Xiaomi|Nokia|Sony|LG|Huawei|Lenovo|Asus|Acer
-Microsoft|Google|Intel|AMD|Nvidia|Logitech|Razer|JBL|Panasonic|Philips
-YouTube|Facebook|Instagram|TikTok|Snapchat|Reddit|Discord|WhatsApp|Messenger|Pinterest
-Spotify|Netflix|HBO|Amazon|Twitch|Steam|PlayStation|Xbox|Nintendo|GoPro
-McDonald’s|Burger King|KFC|Starbucks|Pizza Hut|Subway|Fornetti|Wolt|Foodora|Lipton
-Coca-Cola|Pepsi|Fanta|Sprite|Red Bull|Hell|Monster|Sió|Márka üdítő|Bravo
-Milka|Kinder|Nutella|Oreo|Twix|Snickers|Toblerone|Haribo|Chio|Pringles
-Tesco|Lidl|Aldi|Spar|Penny|Auchan|Rossmann|MediaMarkt|LEGO|Bosch
+Adidas~Csíkok|Nike~Futás|Puma~Macska|Reebok~Edzés|Vans~Deszka|Converse~Vászon|New Balance~Kényelem|Under Armour~Teljesítmény|Fila~Táska|Decathlon~Sport
+Zara~Divat|H&M~Ruha|Gucci~Luxus|Prada~Táska|Louis Vuitton~Utazás|Levi’s~Farmer|Chanel~Illat|Dior~Elegancia|Rolex~Idő|IKEA~Bútor
+Apple~Harapás|Samsung~Kijelző|Xiaomi~Narancssárga|Nokia~Strapabírás|Sony~Konzol|LG~Tévé|Huawei~Telefon|Lenovo~Laptop|Asus~Alaplap|Acer~Számítógép
+Microsoft~Ablak|Google~Kérdés|Intel~Processzor|AMD~Piros|Nvidia~Zöld|Logitech~Egér|Razer~Kígyó|JBL~Basszus|Panasonic~Japán|Philips~Fény
+YouTube~Lejátszás|Facebook~Ismerős|Instagram~Fotó|TikTok~Görgetés|Snapchat~Szűrő|Reddit~Fórum|Discord~Hang|WhatsApp~Zöld|Messenger~Buborék|Pinterest~Ötlet
+Spotify~Zene|Netflix~Sorozat|HBO~Film|Amazon~Csomag|Twitch~Közvetítés|Steam~Könyvtár|PlayStation~Háromszög|Xbox~Zöld|Nintendo~Család|GoPro~Kaland
+McDonald’s~Sárga|Burger King~Korona|KFC~Kosár|Starbucks~Név|Pizza Hut~Doboz|Subway~Szendvics|Fornetti~Pékség|Wolt~Kék|Foodora~Rózsaszín|Lipton~Tea
+Coca-Cola~Ünnep|Pepsi~Kék|Fanta~Narancs|Sprite~Citrom|Red Bull~Szárny|Hell~Doboz|Monster~Karom|Sió~Gyümölcs|Márka üdítő~Szőlő|Bravo~Reggeli
+Milka~Lila|Kinder~Meglepetés|Nutella~Kenyér|Oreo~Tej|Twix~Páros|Snickers~Mogyoró|Toblerone~Hegy|Haribo~Medve|Chio~Zacskó|Pringles~Henger
+Tesco~Bevásárlás|Lidl~Sárga|Aldi~Akció|Spar~Zöld|Penny~Piros|Auchan~Madár|Rossmann~Sampon|MediaMarkt~Elektronika|LEGO~Építés|Bosch~Szerszám
 `]
 ].map(([title, list]) => ({
-  title, words: list.trim().split(/[|\n]/).map(word => word.trim())
+  title, words: list.trim().split(/[|\n]/).map(pair => {
+    const [word, hint] = pair.split('~');
+    return {word, hint};
+  })
 }));
 
 const minPlayers = 3;
 const maxPlayers = 20;
 const maxLength = 24;
-const wordPool = packs.flatMap(({words}, group) => words.map(word => ({word, group})));
+const wordPool = packs.flatMap(({words}, group) =>
+  words.map(({word,hint}) => ({word, hint, group})));
 const wordIndex = new Set(wordPool.map(item => item.word));
 const allGroups = packs.map((_, i) => i);
 
@@ -965,11 +977,12 @@ function deal(names, picked, number, random = Math.random) {
   const drawPlayer = () => Math.floor(random() * names.length);
   return {
     number, names, spy: drawPlayer(), first: drawPlayer(),
-    word: picked.word, hand: 0, seen: false
+    word: picked.word, hint: picked.hint, hand: 0, seen: false
   };
 }
 function cardFor(round) {
-  if (round.hand === round.spy) return {spy:true, text:'Imposztor'};
+  // Az aktuális kártyához kizárólag a tulajdonosának szánt szöveg kerül.
+  if (round.hand === round.spy) return {spy:true, text:round.hint};
   return {spy:false, text:round.word};
 }
 
@@ -1170,8 +1183,8 @@ function rules() {
   const rows = [
     ['players','Írjátok be a neveket!', 'Haladjatok ülésrendben. Elég egy telefon 3–20 játékosnak. A teljes névsort egyszerre is beilleszthetitek, vesszőkkel vagy soronként elválasztva.'],
     ['cards','Adjátok körbe a telefont!', 'Ha a neved látszik, tartsd nyomva a kártyát. Engedd el, hogy eltűnjön a titok, aztán koppints a tovább gombra.'],
-    ['spy','Valaki blöfföl','Egyvalaki az imposztor. Ő nem ismeri a titkos szót, a többiek mind ugyanazt látják. Ha te vagy az, próbálj beolvadni!'],
-    ['clue','Tegyétek le a telefont!', 'Mondjatok sorban egy-egy utalást. Ha a szó „mozi”, jó utalás lehet a „sötét”. A szót ne mondjátok ki! Beszéljétek meg, ki gyanús, és szavazzatok szóban.']
+    ['spy','Valaki blöfföl','Egy játékos az imposztor. Ő egy segédszót kap, a többiek ugyanazt a titkos szót látják. Ha a titkos szó „mozi”, az imposztor segédszava lehet például „sötét”.'],
+    ['clue','Tegyétek le a telefont!', 'Mondjatok sorban egy-egy utalást. A saját kártyádon lévő szót ne mondd ki! Beszéljétek meg, ki gyanús, és szavazzatok szóban.']
   ];
   showModal('Játékszabály',rows.map(([img,h,p])=>`<section class="rule">${art(img,42)}<div><h3>${h}</h3><p>${p}</p></div></section>`).join(''), action('close','Értem!','check'));
 }
@@ -1265,14 +1278,17 @@ function startPress(el,id) {
   held.delay = setTimeout(()=>{
     if (press!==held || document.hidden || modal.open) return;
     const {spy,text}=cardFor(round);
+    const header = spy
+      ? `<span class="spy-label">${art('spy',36)}Imposztor</span><small>Segédszó</small>`
+      : `${art('cards',54)}<small>A titkos szó</small>`;
     el.querySelector('.face').innerHTML = `
-      ${art(spy?'spy':'cards',54)}<small>${spy?'A te szereped':'A titkos szó'}</small>
+      ${header}
       <strong class="${text.length>16?'long':''}">${safe(text)}</strong>
-      <small>${spy?'Figyelj és blöffölj!':'Ne mondd ki!'}</small>`;
+      <small>Ne mondd ki!</small>`;
     el.classList.add('visible');
     el.querySelector('.hold-zone span').textContent = 'Engedd el az elrejtéshez';
     el.setAttribute('aria-pressed','true');
-    el.setAttribute('aria-label',(spy?'A szereped ':'A titkos szó ')+text+'. Elrejtéshez engedd el a kártyát.');
+    el.setAttribute('aria-label',(spy?'Te vagy az imposztor. A segédszavad ':'A titkos szó ')+text+'. Elrejtéshez engedd el a kártyát.');
     round.seen = true;
     stage.querySelector('[data-act="pass"]').disabled = true;
   },180);
