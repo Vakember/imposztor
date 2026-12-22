@@ -973,8 +973,21 @@ function drawWord(groups, used, random = Math.random) {
   return {...picked, used: [...history]};
 }
 
-function deal(names, picked, number, random = Math.random) {
-  const drawPlayer = () => Math.floor(random() * names.length);
+function randomByte() {
+  return crypto.getRandomValues(new Uint8Array(1))[0];
+}
+
+function deal(names, picked, number, nextByte = randomByte) {
+  const count = names.length;
+  if (count < minPlayers || count > maxPlayers) throw new RangeError('Hibás játékosszám');
+  // Csak teljes, egyenlő méretű csoportokat használunk. Pl. 3 főnél a 255-öt újrahúzzuk.
+  const limit = 256 - (256 % count);
+  function drawPlayer() {
+    let value;
+    do { value = nextByte(); } while (value >= limit);
+    return value % count;
+  }
+  // Két független húzás a teljes névsorból, az előző köröktől függetlenül.
   return {
     number, names, spy: drawPlayer(), first: drawPlayer(),
     word: picked.word, hint: picked.hint, hand: 0, seen: false
@@ -1183,7 +1196,7 @@ function rules() {
   const rows = [
     ['players','Írjátok be a neveket!', 'Haladjatok ülésrendben. Elég egy telefon 3–20 játékosnak. A teljes névsort egyszerre is beilleszthetitek, vesszőkkel vagy soronként elválasztva.'],
     ['cards','Adjátok körbe a telefont!', 'Ha a neved látszik, tartsd nyomva a kártyát. Engedd el, hogy eltűnjön a titok, aztán koppints a tovább gombra.'],
-    ['spy','Valaki blöfföl','Egy játékos az imposztor. Ő egy segédszót kap, a többiek ugyanazt a titkos szót látják. Ha a titkos szó „mozi”, az imposztor segédszava lehet például „sötét”.'],
+    ['spy','Valaki blöfföl','Minden körben egyenlő eséllyel sorsoljuk ki az imposztort. Akár többször egymás után is lehetsz te! Az imposztor egy segédszót kap (például „sötét”), a többiek ugyanazt a titkos szót látják (például „mozi”).'],
     ['clue','Tegyétek le a telefont!', 'Mondjatok sorban egy-egy utalást. A saját kártyádon lévő szót ne mondd ki! Beszéljétek meg, ki gyanús, és szavazzatok szóban.']
   ];
   showModal('Játékszabály',rows.map(([img,h,p])=>`<section class="rule">${art(img,42)}<div><h3>${h}</h3><p>${p}</p></div></section>`).join(''), action('close','Értem!','check'));
