@@ -2,6 +2,8 @@
 
 Magyar, egy telefonon játszható szereposztó 3–20 főnek. A játékban 30 témakör és 3000 különböző feladvány van.
 
+Minden körben mindenkinek ugyanannyi esélye van az imposztor szerepére. Ugyanaz a játékos többször egymás után is lehet imposztor. A játék külön sorsolja ki, ki mondja az első utalást. A telefont végig a beírt névsor szerint adjátok körbe.
+
 ## Egy kör menete
 
 1. Írjátok be a neveket abban a sorrendben, ahogy körbeadjátok a telefont. A névsort egyszerre is beilleszthetitek, sorokkal vagy vesszőkkel tagolva.
