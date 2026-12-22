@@ -2,6 +2,8 @@
 
 Magyar, egy telefonon játszható szereposztó 3–20 főnek. A játékban 30 témakör és 3000 különböző feladvány van.
 
+A feladvány egyetlen szó vagy egy tulajdonnév. A személynevek, helynevek és márkanevek több szóból is állhatnak, például „Petőfi Sándor”, „Rio de Janeiro” vagy „Red Bull”. Az imposztor segédszava mindig egyetlen szó. A **Kategóriák** menüben külön kiválaszthatjátok a **Híres emberek** 100 nevét is.
+
 Minden körben mindenkinek ugyanannyi esélye van az imposztor szerepére. Ugyanaz a játékos többször egymás után is lehet imposztor. A játék külön sorsolja ki, ki mondja az első utalást. A telefont végig a beírt névsor szerint adjátok körbe.
 
 ## Egy kör menete
