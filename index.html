@@ -509,6 +509,85 @@ dialog::backdrop {background:#19152278;backdrop-filter:blur(4px)}
   .finished p {margin-block:9px;font-size:15px}
   .finished .strip {font-size:22px}
 }
+/* Két azonos magasságú művelet a szerkeszthető névsor alatt. */
+.roster-actions {display:flex;gap:10px;margin-top:12px}
+.roster-actions .add {margin-top:0;flex:1.28;min-width:0}
+.team-button {background:#ffe895;border:2px solid var(--ink);border-radius:13px;font-size:16px;flex:1;letter-spacing:-.02em;gap:6px;min-height:44px}
+.name-field .avatar-choice {width:46px;height:44px;position:relative;border-radius:50%;margin-left:-3px}
+.avatar-choice>span {position:absolute;bottom:0;right:-2px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--sheet);border:1.6px solid var(--ink);pointer-events:none}
+.avatar-choice>span svg {stroke-width:3}
+.avatar-choice:focus-visible {outline-offset:0}
+.name-field:has(.avatar-choice:focus-visible) {background:#fff7d9}
+.scroll .odds {font-size:14px;margin:12px 4px;line-height:1.35}
+.portraits-modal .choosing {font-size:18px;text-align:center;overflow-wrap:anywhere;color:var(--ink);line-height:1.2}
+.portraits-modal .choosing strong {background:linear-gradient(transparent 62%,#ffe47a 62%);padding-inline:6px}
+.portraits {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;padding:17px 5px 8px}
+.portrait {position:relative;border:2px solid transparent;background:#fff2d6;aspect-ratio:1;border-radius:16px;transition:background .16s}
+.portrait .avatar {width:92%;height:auto}
+.portrait[aria-pressed=true] {border-color:var(--ink);background:var(--yellow);box-shadow:2px 3px 0 var(--ink)}
+.portrait span {position:absolute;right:-4px;bottom:-4px;background:var(--sheet);font-size:11px;width:19px;height:19px;border-radius:50%;border:1.6px solid var(--ink);display:grid;place-items:center}
+.portrait[aria-pressed=true] span {background:var(--green)}
+.mini-note,.scroll .mini-note {font-size:14px;color:var(--muted);line-height:1.4;margin:0 auto}
+.teams .mini-note {margin-top:10px}
+.teams h3,.confirm-team h3 {margin:2px 0 7px;font-size:18px;overflow-wrap:anywhere}
+.teams .foot {border-top:2px dashed var(--rule);margin-top:10px}
+.teams label {font-size:15px;display:block;font-weight:bold;margin-bottom:8px}
+.team-save {display:flex;gap:9px;min-height:49px;align-items:stretch}
+.team-save input {flex:1;min-width:0;width:100%;font-size:16px;letter-spacing:-.02em;background:white;border:2px solid var(--ink);border-radius:13px;padding:8px 11px;font-weight:700}
+.team-save .btn {width:auto;min-height:47px;font-size:17px;gap:6px;padding:8px 15px;border-radius:13px;border-width:2px;box-shadow:2px 3px var(--ink)}
+.teams .foot>.btn {margin-top:12px;font-size:17px;min-height:48px}
+.first-team {display:flex;align-items:center;gap:14px;padding-block:10px 4px}
+.first-team svg {flex:none}
+.first-team p {font-size:16px;line-height:1.4}
+.team-list {display:grid;gap:10px;margin:10px 1px}
+.saved-row {display:flex;border:2px solid var(--ink);background:#fff9e6;border-radius:15px;align-items:stretch;min-width:0;overflow:hidden}
+.load-team {text-align:left;justify-content:flex-start;min-width:0;flex:1;gap:10px;padding:10px;border-radius:13px 0 0 13px}
+.load-team .faces {display:flex;flex:none}
+.load-team .avatar+.avatar {margin-left:-14px}
+.team-details {display:grid;gap:3px;flex:1;min-width:0}
+.team-details b {font-size:17px;letter-spacing:-.03em;overflow-wrap:anywhere;line-height:1.1}
+.team-details small {font-size:13px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.delete-team {color:#963d27;border-left:1.5px dashed var(--rule);width:45px}
+.saved-row button:focus-visible {outline-offset:-4px}
+#team-message {font-size:15px;font-weight:bold;line-height:1.3;margin:0 auto 13px;background:#ffe999;border-radius:10px;padding:9px 10px}
+.confirm-team .scroll p {margin:6px auto 10px;overflow-wrap:anywhere}
+@media (hover:hover) {
+  .name-field .avatar-choice:hover,.portrait:hover,.load-team:hover,.team-button:hover {background:#ffde72}
+  .portrait:hover .avatar {animation:wiggle .4s ease-in-out}
+  .delete-team:hover {background:#ffdfcd}
+}
+@media (max-width:1099px) and (min-width:861px), (max-width:485px) {
+  .wide-copy {display:none}
+  .roster-actions .add {flex:1}
+  .team-button {flex:1.16}
+}
+@media (max-width:540px) {
+  .team-button {font-size:15px;gap:4px;border-radius:11px}
+  .roster-actions {margin-top:10px;gap:8px}
+  .name-field .avatar-choice {width:39px}
+  .avatar-choice>span {bottom:2px;width:16px;height:16px}
+  .portraits {grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .portrait {max-width:72px;width:100%;justify-self:center}
+  .teams .foot {padding-top:12px}
+}
+@media (max-width:365px) {
+  .team-button,.roster-actions .add {font-size:14px;gap:3px}
+  .name-field .avatar-choice {width:37px}
+  .team-button svg {width:22px}
+  .teams label {font-size:14px}
+  .team-save .btn {padding:6px 9px;font-size:16px}
+  .team-save .btn svg,.load-team .avatar:nth-child(3) {display:none}
+  .load-team {gap:6px;padding:9px 6px}
+  .team-details b {font-size:16px}
+  .portraits {gap:7px}
+}
+@media (max-height:520px) {
+  .teams .foot {flex:0 1 auto;min-height:0;overflow-y:auto;margin-top:4px;padding-block:9px}
+  .teams .scroll {flex:1 1 auto;min-height:80px}
+  .teams .mini-note,.portraits-modal .mini-note {font-size:12px}
+  .teams .modal-head,.portraits-modal .modal-head {padding-block:10px}
+  .portraits-modal .foot {padding-block:8px}
+}
 </style>
 </head>
 <body>
@@ -1141,6 +1220,19 @@ Billentyűsapka~Gomb|Gyorsbillentyű~Kombináció|Egérgomb~Kattintás|Mechanika
 Kontraszt~Fekete|Fényhatás~Monitor|Háttér~Kép|Képarány~Szélesség|Képszám~Sebesség|Grafika~Látvány|Textúra~Felület|Tükröződés~Monitor|Késleltetés~Idő|Akadás~Lassulás
 Szaggatás~Akadás|Töltőképernyő~Várakozás|Teljesítmény~Sebesség|Tárhely~Adat|Hűtőborda~Meleg|Túlmelegedés~Ventilátor|Vészleállás~Hiba|Hanghatás~Zaj|Hangeffekt~Stúdió|Mikrofonállvány~Ének
 Fejhallgatópánt~Zene|Játékvezérlő~Gomb|Pedálsor~Szimulátor|Vibráció~Rezgés
+Loot~Zsákmány|Frag~Pont|Kill~Találat|Assist~Segítség|Killstreak~Sorozat|Respawn~Visszatérés|Spawn~Kezdet|Hitbox~Találat|Headshot~Fej|Rush~Roham
+Camper~Búvóhely|Campezés~Várakozás|Clutch~Fordítás|Nerf~Gyengítés|Buff~Erősítés|Debuff~Gyengeség|Patch~Javítás|Update~Frissítés|Hotfix~Hiba|Ranked~Ranglista
+Unranked~Gyakorlás|Matchmaking~Csapat|Queue~Várakozás|Lobby~Kezdés|Smurf~Fiók|Noob~Kezdő|Pro~Verseny|Carry~Csapat|Support~Segítség|Healer~Élet
+Damage~Sebzés|Combo~Sorozat|Cooldown~Várakozás|Ultizás~Képesség|Minion~Sereg|Farmolás~Gyűjtés|Gank~Meglepetés|Lane~Ösvény|Jungle~Erdő|Mid~Közép
+Toplane~Felső|Botlane~Alsó|Build~Felszerelés|Meta~Divat|Ward~Látás|Push~Támadás|Defend~Védelem|Siege~Ostrom|Kiting~Távolság|Item~Tárgy
+Slot~Hely|Craftolás~Alapanyag|Crafting~Készítés|Inventory~Táska|Quest~Küldetés|Dungeon~Labirintus|Raid~Csapat|Boss~Kihívás|Checkpoint~Mentés|Speedrun~Rekord
+Parkour~Ugrás|Sandbox~Szabadság|Modolás~Kiegészítés|Addon~Kiegészítő|Skill~Tudás|Level~Szint|Grind~Ismétlés|Achievement~Cél|Trophy~Díj|Season~Idény
+Replay~Visszajátszás|Spectator~Néző|Ragequit~Düh|Tryhard~Igyekezet|Toxic~Veszekedés|Tilt~Idegeskedés|Win~Győzelem|Lose~Vereség|Draw~Döntetlen|Comeback~Fordítás
+Rematch~Visszavágó|Ban~Tiltás|Mute~Csend|Report~Jelentés|Glitch~Hiba|Bug~Program|Crash~Összeomlás|Freeze~Akadás|Laggolás~Késés|Disconnect~Kapcsolat
+Reconnect~Visszatérés|Crosshair~Célzás|Aim~Pontosság|Recoil~Fegyver|Sniper~Távolság|Scope~Nagyítás|Spray~Sorozat|Armor~Páncél|Shield~Védelem|Loadout~Felszerelés
+Drop~Ejtőernyő|Squad~Csapat|Duo~Páros|Solo~Egyedül|Scrim~Gyakorlás|Clip~Videó|Emote~Hangulat|Sub~Feliratkozás|Donate~Adomány|Follow~Követés
+Thumbnail~Kép|Streamelés~Kamera|Konfiguráció~Gép|Esport~Verseny|Képernyőmegosztás~Hívás|Görgetőkerék~Egér|Haptika~Rezgés|Versenyszék~Kényelem|Fejlesztőcsapat~Kód|Látótávolság~Köd
+Gyűjtögetés~Kincs|Csapdaállítás~Várakozás
 `],
   ["Autók és szerelés", `
 Motorháztető~Felnyitás|Lökhárító~Ütközés|Sárvédő~Fröccsenés|Hűtőrács~Levegő|Szélvédő~Kavics|Ajtókilincs~Nyitás|Tetőcsomagtartó~Síelés|Vonóhorog~Utánfutó|Felni~Kerék|Dísztárcsa~Burkolat
@@ -1163,6 +1255,13 @@ Tanksapka~Utastér|Benzintank~Sofőr|Kipufogócső~Utastér|Benzin~Pálya|Gázol
 Nyomaték~Aszfalt|Gyorsítás~Pálya|Lassítás~Aszfalt|Fékezés~Pálya|Fékút~Aszfalt|Úttartás~Pálya|Tapadás~Aszfalt|Szükségpótkerék~Pálya|Kipörgés~Aszfalt|Driftelés~Pálya
 Szlalom~Aszfalt|Versenyrajt~Pálya|Futam~Aszfalt|Bokszutca~Pálya|Depó~Aszfalt|Időmérő~Pálya|Köridő~Aszfalt|Lekörözés~Pálya|Etap~Aszfalt|Rajtszám~Pálya
 Versenymotor~Aszfalt|Pályanap~Aszfalt|Bukókeret~Aszfalt|Légterelő~Pálya|Spoiler~Aszfalt|Leszorítóerő~Pálya|Szélcsatorna~Aszfalt
+Feszítőgörgő~Motor|Hengerfejtömítés~Motor|Szelepfedél~Motor|Kipufogószelep~Motor|Szívószelep~Motor|Csapágyház~Motor|Indítómotor~Gyújtás|Olajpumpa~Motor|Olajteknő~Motor|Olajnyomás~Motor
+Nívópálca~Olaj|Turbófeltöltő~Nyomás|Befecskendező~Motor|Befecskendezés~Motor|Üzemanyagpumpa~Motor|Olajhűtő~Motor|Légbeömlő~Motor|Karter~Motor|Izzítógyertya~Motor|Porlasztócsúcs~Motor
+Leömlő~Motor|Kipufogódob~Hang|Szívócsonk~Motor|Légszűrőház~Motor|Pillangószelep~Motor|Kiegyenlítőtartály~Motor|Kuplungpedál~Váltás|Gázfröccs~Fordulat|Alapjárat~Motor|Fordulatszám~Motor
+Lefulladás~Indulás|Hibakódolvasó~Szerviz|Hibajelzés~Szerviz|Szakszerviz~Márka|Fényszórómosó~Szerviz|Ablaktörlőlapát~Szerviz|Ablaktörlőkar~Szerviz|Ablaktekerő~Szerviz|Hűtőcső~Szerviz|Pótféklámpa~Szerviz
+Spirálrugó~Szerviz|Rugóstag~Szerviz|Gömbfej~Szerviz|Kézifékkar~Szerviz|Csomagtérfedél~Szerviz|Alufelni~Kerék|Acélfelni~Szerviz|Vontatószem~Kötél|Krokodilemelő~Szerviz|Szerelőakna~Szerviz
+Gumiminta~Szerviz|Gumiköpeny~Szerviz|Emelőbak~Magasság|Durrdefekt~Gumi|Guminyomásmérő~Szerviz|Sportkipufogó~Tuning|Sportkormány~Tuning|Kagylóülés~Pálya|Karbonszál~Tuning|Karbonfólia~Tuning
+Fóliázás~Szín|Versenygumi~Tapadás|Slick~Aszfalt|Chiptuning~Lóerő|Turbónyomás~Tuning|Nyomásmérő~Tuning|Rajtprogram~Tuning|Rajtautomatika~Tuning
 `],
   ["Emberek és érzések", `
 Öröm~Mosoly|Bánat~Könny|Harag~Forróság|Félelem~Sötétség|Undor~Szag|Meglepetés~Ajándék|Izgalom~Várakozás|Zavar~Pirulás|Unalom~Óra|Boldogság~Nevetés
@@ -1748,6 +1847,214 @@ Birodalom~Császár|Vár~Középkor|Hatalom~Jogar|Jelkép~Címer|Dördülés~Ág
 Csobogás~Szökőkút|Bronz~Szobor|Szomj~Ivókút|Kerülő~Útlezárás|Zökkenés~Kátyú|Kapaszkodó~Mozgólépcső|Lyukasztás~Jegykezelő|Sietség~Buszsáv|Magazin~Újságosbódé|Árfolyam~Pénzváltó
 Taps~Mutatványos|Fasor~Sugárút|Fordulás~Zsákutca|Lezárás~Kerítés|Törmelék~Konténer|Ötlet~Pinterest|Rózsaszín~Foodora|Akció~Aldi|Madár~Auchan|Építés~LEGO
 `],
+  ["Szleng és diákszavak", `
+Kaja~Ebéd|Suli~Tábla|Gimi~Ballagás|Koli~Szobatárs|Zéhá~Dolgozat|Gálya~Munka|Meló~Műszak|Lóvé~Fizetés|Zsé~Apró|Steksz~Pénztárca
+Suska~Fizetés|Dohány~Pénz|Span~Haver|Cimbora~Barátság|Cimbi~Pajtás|Tesó~Család|Bátyó~Idősebb|Öcsi~Kisebb|Hugi~Lány|Bratyó~Testvér
+Csávó~Srác|Pasi~Randi|Csaj~Barátnő|Csajszi~Lány|Csóró~Üres|Csapatás~Buli|Banda~Társaság|Duma~Beszéd|Rizsa~Magyarázat|Sztori~Történet
+Kamuzás~Blöff|Kamu~Hazugság|Para~Félelem|Parázás~Aggódás|Ciki~Kellemetlen|Gázos~Kínos|Béna~Ügyetlen|Bénázás~Hiba|Lúzer~Vesztes|Menő~Stílus
+Laza~Nyugodt|Vagány~Bátor|Pöpec~Tökéletes|Zseni~Okos|Brutál~Durva|Királyság~Szuper|Fain~Jó|Pörgős~Tempó|Lapos~Unalmas|Káosz~Zűrzavar
+Zúzás~Koncert|Húzós~Nehéz|Lógás~Hiányzás|Doga~Papír|Röpdoga~Meglepetés|Magolás~Vizsga|Stréber~Tanulás|Nyomi~Béna|Zsibongó~Folyosó|Oszi~Osztály
+Matek~Szám|Tesi~Torna|Töri~Múlt|Feleltetés~Tábla|Canga~Pedál|Verda~Garázs|Kocsi~Motor|Járgány~Sebesség|Tragacs~Rozsda|Buszozás~Bérlet
+Jogsi~Vezetés|Száguldás~Tempó|Teló~Hívás|Mobilozás~Képernyő|Üzi~Chat|Szabi~Pihenés|Pihi~Alvás|Szunya~Ágy|Dögönyözés~Simogatás|Lófrálás~Séta
+Lazulás~Pihenés|Lazsálás~Munka|Surranó~Cipő|Szerkó~Divat|Cucc~Tárgy|Motyó~Csomag|Kütyü~Gomb|Kecó~Kulcs|Kuckó~Otthon|Haverkodás~Ismerkedés
+Dumálás~Beszélgetés|Dumagép~Beszéd|Pletykafészek~Titok|Csekkolás~Ellenőrzés|Láttamozás~Üzenet|Posztolás~Kép|Trollkodás~Ugratás|Flexelés~Dicsekvés|Hype~Izgalom|Cringe~Kínos
+Vibe~Hangulat|Chill~Pihenés|Bro~Barát|Crush~Tetszés|Random~Véletlen|Epic~Hatalmas|Fail~Baki|Szelfizés~Kamera|Baki~Hiba|Szaftos~Pletyka
+Poénkodás~Nevetés|Beszólogatás~Gúny|Beégés~Szégyen|Beugratás~Tréfa|Cukkolás~Vicc|Etetés~Blöff|Mázli~Szerencse|Máker~Szerencse|Peches~Balszerencse|Krapek~Férfi
+Szaki~Javítás|Zsaru~Egyenruha|Doki~Recept|Bömös~Bajor|Szendó~Sonka|Szuri~Tű|Nyugi~Lélegzet|Budi~Vécé
+`, {fresh:true}],
+  ["Filmek és sorozatok", `
+Titanic~Jéghegy|Avatar~Kék|A keresztapa~Család|Ponyvaregény~Táska|Eredet~Álom|Csillagok között~Idő|Mátrix~Kapszula|A remény rabjai~Börtön|Harcosok klubja~Szappan|A tökéletes trükk~Színpad
+A tégla~Beépülés|A nagy dobás~Bank|A Wall Street farkasa~Tőzsde|Becstelen brigantyk~Mozi|Aljas nyolcas~Hóvihar|Volt egyszer egy Hollywood~Kaszkadőr|Viharsziget~Világítótorony|A visszatérő~Medve|Kapj el, ha tudsz~Csekk|Farkasokkal táncoló~Préri
+Az utolsó szamuráj~Kard|A rettenthetetlen~Skócia|Ryan közlegény megmentése~Partraszállás|A zongorista~Billentyű|A hazafi~Szabadság|Fegyvertelen katona~Mentés|Hét év Tibetben~Hegyek|A király beszéde~Mikrofon|Holt költők társasága~Pad|Az élet szép~Játék
+Életrevalók~Kerekesszék|A boldogság nyomában~Apa|Millió dolláros bébi~Boksz|Esőember~Számolás|Számkivetett~Labda|Mentőexpedíció~Krumpli|Az ötödik elem~Taxi|Én, a robot~Gép|A holnap határa~Ismétlés|A függetlenség napja~Űrhajó
+Világok harca~Invázió|Armageddon~Aszteroida|Holnapután~Jég|Tűzhányó~Láva|Jurassic Park~Őskor|Vissza a jövőbe~Óratorony|Szárnyas fejvadász~Eső|Top Gun~Pilóta|Halálos iramban~Család|A szállító~Csomag
+Tolvajtempó~Autó|A sebesség megszállottja~Motor|Hajsza a győzelemért~Verseny|Aszfalt királyai~Versenypálya|Tőrbe ejtve~Nyomozás|Üveghagyma~Sziget|Hetedik~Bűn|A bárányok hallgatnak~Csend|A hatodik érzék~Szellem|Ragyogás~Szálloda
+Psycho~Zuhany|Horrorra akadva~Paródia|Démonok között~Ház|Hang nélkül~Zaj|A kör~Videókazetta|Tűnj el~Hipnózis|A világítótorony~Tenger|Parajelenségek~Kamera|A cápa~Strand|Jurassic World~Park
+Reszkessetek, betörők!~Karácsony|Másnaposok~Vegas|Amerikai pite~Sütemény|Családi üzelmek~Lakóautó|Nászajánlat~Főnök|Nászok ásza~Ének|Nagyfiúk~Barátok|Apádra ütök~Vacsora|Ünneprontók ünnepe~Esküvő|Koszorúslányok~Esküvő
+Bajos csajok~Rózsaszín|Doktor Szöszi~Jog|Mamma Mia!~Sziget|Központi hírszerzés~Osztálytalálkozó|Rendőrakadémia~Egyenruha|A maszk~Arc|Az igenember~Kaland|A minden6ó~Hatalom|Dumb és Dumber~Barátság|Idétlen időkig~Mormota
+Távkapcs~Idő|Vejedre ütök~Nagyszülők|A bakancslista~Kaland|A kezdő~Gyakornok|Az ördög Pradát visel~Divat|Szex és New York~Cipő|Igazából szerelem~Karácsony|Holiday~Házcsere|Szerelmünk lapjai~Levél|Sztárom a párom~Könyvesbolt
+Micsoda nő!~Szálloda|Grease~Tánc|Dirty Dancing~Emelés|Kaliforniai álom~Jazz|Bohém rapszódia~Mikrofon|A legnagyobb showman~Cirkusz|A muzsika hangja~Hegyek|Jóbarátok~Kanapé|Agymenők~Fizika|Így jártam anyátokkal~Esernyő
+Két pasi meg egy kicsi~Malibu|A hivatal~Papír|Modern család~Kamera|Szívek szállodája~Kávé|Született feleségek~Kertváros|Rém rendes család~Kanapé|Vészhelyzet~Kórház|A Grace klinika~Sebészet|A nagy pénzrablás~Maszk|A szökés~Tetoválás
+Lost~Sziget|Trónok harca~Sárkány|Sárkányok háza~Tűz|A vaják~Kard|Stranger Things~Bicikli|Fekete tükör~Technológia|Breaking Bad~Kémia|Better Call Saul~Ügyvéd|Narcos~Kolumbia|A korona~Palota
+A vezércsel~Sakk|Squid Game~Verseny|A fehér lótusz~Nyaralás|A mackó~Konyha|Utódlás~Birodalom|Vikingek~Hajó|Birmingham bandája~Sapka|Csernobil~Erőmű|The Walking Dead~Zombi|Twin Peaks~Kávé
+Elit~Gimnázium|A Bridgerton család~Bál|A szolgálólány meséje~Piros|Szomszédok~Panel|Barátok közt~Udvar|A mi kis falunk~Polgármester|A tanár~Iskola|Aranyélet~Titok|Üvegtigris~Büfé|Valami Amerika~Testvérek
+A tanú~Narancs|Indul a bakterház~Vasút|A Pál utcai fiúk~Grund|A Viszkis~Bank|Kincsem~Ló|A miniszter félrelép~Szálloda|A tizedes meg a többiek~Háború|Kojot~Falu|A besúgó~Kollégium|A király~Zene
+Família Kft.~Család|Drága örökösök~Falu
+`, {fresh:true}],
+  ["Márkák és termékek", `
+Asics~Sport|Umbro~Sport|Joma~Sport|Kappa~Sport|Mizuno~Sport|Lotto~Sport|Hummel~Sport|Diadora~Sport|Skechers~Sport|Salomon~Sport
+Speedo~Sport|Arena~Sport|Intersport~Üzlet|Hervis~Sport|Birkenstock~Cipő|Crocs~Cipő|Timberland~Cipő|Dr. Martens~Cipő|Deichmann~Cipő|Ecco~Cipő
+Geox~Cipő|Bata~Cipő|CCC~Cipő|Mango~Ruha|Bershka~Divat|Stradivarius~Divat|Pull&Bear~Divat|Massimo Dutti~Divat|Reserved~Divat|Cropp~Divat
+Sinsay~Divat|House~Divat|Orsay~Divat|New Yorker~Divat|C&A~Divat|Primark~Divat|Gap~Divat|Tommy Hilfiger~Divat|Ralph Lauren~Divat|Calvin Klein~Divat
+Hollister~Divat|Lacoste~Divat|Diesel~Farmer|Gant~Divat|Levi's~Divat|Guess~Divat|Tommy Jeans~Divat|Mustang~Farmer|Superdry~Divat|Champion~Divat
+Jack & Jones~Divat|Hugo Boss~Divat|Hermès~Luxus|Armani~Luxus|Versace~Luxus|Balenciaga~Luxus|Yves Saint Laurent~Luxus|Valentino~Luxus|Burberry~Luxus|Miu Miu~Luxus
+Fendi~Luxus|Givenchy~Luxus|Dolce & Gabbana~Luxus|Bvlgari~Luxus|Cartier~Luxus|Swarovski~Kristály|Pandora~Karkötő|Swatch~Óra|Casio~Óra|G-Shock~Óra
+Tissot~Óra|Seiko~Óra|Fossil~Óra|Garmin~Óra|Breitling~Óra|Tag Heuer~Óra|Patek Philippe~Óra|The North Face~Túra|Columbia~Túra|Patagonia~Túra
+Quechua~Túra|Jack Wolfskin~Túra|Helly Hansen~Túra|Dove~Szappan|Nivea~Krém|Old Spice~Illat|Axe~Illat|Rexona~Illat|Garnier~Illat|L'Oréal~Illat
+Palmolive~Illat|Avon~Illat|Oriflame~Illat|Balea~Illat|Isana~Illat|Gillette~Borotva|Wilkinson Sword~Fürdőszoba|Colgate~Fürdőszoba|Signal~Fogkefe|Elmex~Fürdőszoba
+Sensodyne~Fürdőszoba|Oral-B~Fogkefe|Aquafresh~Fürdőszoba|Head & Shoulders~Haj|Pantene~Fürdőszoba|Syoss~Fürdőszoba|Gliss Kur~Fürdőszoba|Schwarzkopf~Fürdőszoba|Always~Fürdőszoba|Libresse~Higiénia
+Pampers~Baba|Domestos~Tisztaság|Cif~Tisztaság|Frosch~Tisztaság|Ariel~Tisztaság|Persil~Tisztaság|Lenor~Tisztaság|Coccolino~Tisztaság|Vanish~Folt|Jar~Tisztaság
+Finish~Tisztaság|Somat~Tisztaság|Sanytol~Tisztaság|Zewa~Tisztaság|Vileda~Felmosás|Clin~Ablak|Ajax~Tisztaság|Interspar~Bolt|CBA~Bolt|Príma~Bolt
+Coop~Bolt|Reál~Bolt|Metro~Bolt|Müller~Bolt|DM~Bolt|Pepco~Bolt|Kik~Bolt|JYSK~Bútor|Mömax~Bolt|Möbelix~Bolt
+Praktiker~Bolt|OBI~Bolt|Bauhaus~Bolt|Euronics~Bolt|Alza~Bolt|eMAG~Bolt|Temu~Bolt|AliExpress~Bolt|Shein~Bolt|About You~Bolt
+Zalando~Bolt|Vinted~Használt|Kinder Bueno~Csoki|Kinder Pingui~Tej|Kinder Country~Csoki|Kinder Maxi King~Csoki|Kinder Surprise~Tojás|Kinder Delice~Csoki|Kinder Schoko-Bons~Csoki|Boci~Csoki
+Tibi~Csoki|Balaton szelet~Csoki|Sport szelet~Csoki|Kapucíner~Csoki|Lottó szelet~Csoki|Piros Mogyorós~Csoki|Nestlé~Csoki|Nesquik~Kakaó|Lindt~Csoki|Ferrero Rocher~Arany
+Raffaello~Kókusz|Bounty~Kókusz|KitKat~Szünet|Lion~Csoki|M&M's~Csoki|Smarties~Csoki|After Eight~Csoki|Ritter Sport~Csoki|Chupa Chups~Édesség|PEZ~Édesség
+Negro~Édesség|Mentos~Édesség|Tic Tac~Édesség|Skittles~Édesség|Orbit~Rágás|Airwaves~Menta|Halls~Édesség|Maoam~Édesség|Győri Édes~Édesség|Dörmi~Édesség
+Jó Reggelt!~Édesség|Albert keksz~Édesség|Detki~Édesség|Manner~Ostya|Lay's~Ropogós|Cheetos~Ropogós|Doritos~Ropogós|Nógrádi Ropogós~Pálcika|Bake Rolls~Ropogós|Tuc~Ropogós
+Pom-Bär~Ropogós|Mogyi~Ropogós|Magnum~Fagyi|Cornetto~Fagyi|Carte d'Or~Fagyi|Algida~Fagyi|Ben & Jerry's~Fagyi|Häagen-Dazs~Fagyi|Viennetta~Fagyi|Mirinda~Narancs
+Mountain Dew~Ital|Dr Pepper~Ital|7Up~Ital|Canada Dry~Ital|Schweppes~Ital|Kinley~Ital|Traubisoda~Ital|Topjoy~Ital|Rauch~Ital|Cappy~Ital
+Nestea~Ital|Fuze Tea~Ital|Hey-Ho~Ital|Kubu~Ital|Happy Day~Ital|Monster Energy~Ital|Burn~Ital|Bomba!~Ital|XIXO~Ital|Powerade~Ital
+Gatorade~Ital|Szentkirályi~Víz|Theodora~Víz|Mizse~Víz|Naturaqua~Víz|Visegrádi~Víz|Balfi~Víz|Evian~Víz|Perrier~Víz|San Pellegrino~Víz
+Mizo~Tej|Pöttyös~Hűtő|Milli~Hűtő|Danone~Hűtő|Activia~Hűtő|Actimel~Hűtő|Zott~Hűtő|Monte~Hűtő|Tolle~Sajt|Karaván~Hűtő
+Hajdú~Hűtő|Rama~Kenyér|Delma~Hűtő|Pick~Szalámi|Herz~Hűtő|Sága~Hűtő|Gyulai~Hűtő|Kométa~Hűtő|Globus~Mustár|Univer~Konyha
+Heinz~Konyha|Knorr~Konyha|Maggi~Konyha|Vegeta~Konyha|Horváth Rozi~Konyha|Dr. Oetker~Konyha|Kotányi~Konyha|Barilla~Konyha|Gyermelyi~Tészta|Tefal~Serpenyő
+De'Longhi~Konyha|Nespresso~Kapszula|Dolce Gusto~Konyha|Jacobs~Konyha|Omnia~Konyha|Tchibo~Kávé|Lavazza~Konyha|Segafredo~Konyha|DHL~Futár|GLS~Futár
+Foxpost~Futár|Packeta~Futár|Makita~Barkács|Hilti~Barkács|Stanley~Barkács|DeWalt~Barkács|Parkside~Barkács|Black+Decker~Barkács|Wizz Air~Repülés|Ryanair~Utazás
+Lufthansa~Utazás|Emirates~Utazás|Qatar Airways~Utazás|KLM~Utazás|British Airways~Utazás|Turkish Airlines~Utazás|RegioJet~Utazás|FlixBus~Utazás|Volánbusz~Utazás|BKK~Jegy
+MÁV~Sín|GYSEV~Utazás
+`, {fresh:true}],
+  ["Magyaros finomságok", `
+Bográcsgulyás~Kondér|Orjaleves~Kondér|Palócleves~Kondér|Lebbencsleves~Kondér|Slambuc~Kondér|Birkapörkölt~Kondér|Nyúlpörkölt~Kondér|Csirkepörkölt~Kondér|Kakaspörkölt~Kondér|Vaddisznópörkölt~Kondér
+Szarvaspörkölt~Kondér|Gombapörkölt~Kondér|Pincepörkölt~Kondér|Csülökpörkölt~Kondér|Sertéspaprikás~Kondér|Májgombóc~Merőkanál|Zsemlegombóc~Merőkanál|Daragaluska~Merőkanál|Grízgaluska~Merőkanál|Kiskocka~Merőkanál
+Lebbencs~Merőkanál|Lúdgége~Merőkanál|Csontlé~Merőkanál|Libaleves~Merőkanál|Becsináltleves~Merőkanál|Kelkáposztaleves~Merőkanál|Sóskaleves~Merőkanál|Karalábéleves~Merőkanál|Ribizlileves~Merőkanál|Halleves~Merőkanál
+Káposztaleves~Merőkanál|Almapaprika~Savanyú|Gyöngyhagyma~Savanyú|Céklasaláta~Savanyú|Káposztasaláta~Savanyú|Uborkalé~Savanyú|Káposztalé~Savanyú|Lapcsánka~Tejföl|Nudli~Krumpli|Langalló~Kemence
+Prósza~Tejföl|Grillkolbász~Disznótor|Lecsókolbász~Disznótor|Parasztkolbász~Disznótor|Téliszalámi~Disznótor|Vastagkolbász~Disznótor|Tokaszalonna~Disznótor|Szalonnabőr~Disznótor|Tepertőkrém~Disznótor|Libatepertő~Ropogós
+Kacsatepertő~Zsír|Disznózsír~Disznótor|Sonkalé~Disznótor|Pecsenyezsír~Disznótor|Fasírozott~Vasárnap|Vagdalt~Vasárnap|Karaj~Vasárnap|Sertésborda~Vasárnap|Kacsamáj~Hagyma|Csirkezúza~Pörkölt
+Pulykacomb~Vasárnap|Sertésvelő~Vasárnap|Libacomb~Márton|Velőscsont~Vasárnap|Marhanyelv~Vasárnap|Csirkefarhát~Leves|Borjúpörkölt~Vasárnap|Parasztkenyér~Kemence|Vekni~Kemence|Kiflivég~Kemence
+Csörögefánk~Farsang|Csöröge~Olaj|Szilvalekvár~Nagymama|Baracklekvár~Nagymama|Barackszörp~Nagymama|Szilvabefőtt~Nagymama|Körtekompót~Nagymama|Szilvakompót~Nagymama|Guba~Mák|Smarni~Nagymama
+Derelye~Nagymama|Barátfüle~Lekvár|Császárzsemle~Pékség|Gesztenyetorta~Cukrászda|Puncsminyon~Cukrászda|Kókuszcsók~Cukrászda|Hatlapos~Cukrászda|Lúdláb~Cukrászda|Zserbószelet~Cukrászda|Hókifli~Cukrászda
+Krumplicukor~Retró|Dunakavics~Mogyoró|Franciadrazsé~Színes|Lángostészta~Strand|Fokhagymalé~Lángos|Halsütő~Strand|Kukoricacső~Strand|Palacsintasütő~Serpenyő|Kalácstészta~Kelt|Kenyértészta~Kelt
+Fánktészta~Kelt|Kenyérsütés~Kelt|Kiflicsücsök~Kelt|Molnárka~Kelt|Savanyítás~Kamra|Dunsztolás~Kamra|Befőzőcukor~Kamra|Meggybefőtt~Kamra|Cseresznyebefőtt~Kamra|Eperdzsem~Kamra
+Szilvaíz~Kamra|Kajszilekvár~Kamra|Málnalekvár~Kamra|Meggylekvár~Kamra|Csipkelekvár~Bogyó|Birsalmasajt~Ősz|Szőlőmust~Szüret|Szilvaszósz~Kamra|Málnaszósz~Kamra|Almaszósz~Kamra
+Túrókrém~Tej|Szilvatöltelék~Gombóc|Diótöltelék~Bejgli|Máktöltelék~Karácsony|Gríz~Gombóc|Vaníliasodó~Aranygaluska|Prézli~Gombóc|Pörköltalap~Fűszer|Paprikakrém~Fűszer|Gulyáskrém~Fűszer
+Szalonnazsír~Serpenyő|Pirospaprika~Fűszer|Cseresznyepaprika~Erős|Pritamin~Piros|Paprikafüzér~Fűszer
+`, {fresh:true}],
+  ["Zene és tánc", `
+Szólógitár~Pengetés|Ritmusgitár~Pengetés|Mandolin~Pengetés|Bendzsó~Pengetés|Citera~Pengetés|Balalajka~Pengetés|Cimbalom~Ütő|Brácsa~Zenekar|Nagybőgő~Dzsessz|Mélyhegedű~Zenekar
+Hegedűtok~Hangszer|Vonósnégyes~Zenekar|Vonószenekar~Hegedű|Brácsás~Zenekar|Nagybőgős~Zenekar|Pikoló~Fuvola|Fagott~Levegő|Oboa~Nád|Tárogató~Levegő|Harsona~Csúszka
+Vadászkürt~Erdő|Kürt~Réz|Tuba~Levegő|Pánsíp~Nád|Okarina~Agyag|Tilinkó~Levegő|Szárnykürt~Levegő|Szaxofonos~Levegő|Trombitás~Levegő|Klarinétos~Levegő
+Pianínó~Billentyű|Csembaló~Zene|Tangóharmonika~Zene|Melodika~Levegő|Zongoraszék~Pedál|Orgonasíp~Templom|Billentyűs~Zene|Harmónium~Zene|Dob~Ütem|Dobszóló~Ütem
+Pergődob~Ütem|Nagydob~Ütem|Kisdob~Ütem|Lábdob~Ütem|Üstdob~Zenekar|Cintányér~Csattanás|Tamburin~Ütem|Csörgődob~Ütem|Xilofon~Ütő|Marimba~Ütem
+Bongó~Ütem|Dobogás~Ütem|Ütemérzék~Dob|Ritmusérzék~Taps|Dobolás~Ütem|Kasztanyetta~Ütem|Tamtam~Dob|Pengető~Hangszer|Hangolókulcs~Hangszer|Hangolás~Hangszer
+Hamisság~Hangszer|Húrozás~Hangszer|Hangvilla~Rezgés|Hangoló~Hangszer|Gitártok~Hangszer|Gitárnyak~Hangszer|Gitárhúr~Hangszer|Gitárerősítő~Hangszer|Gitárpengető~Hangszer|Akusztika~Hangszer
+Kottaállvány~Lap|Kottatartó~Zene|Kottasor~Zene|Violinkulcs~Zene|Basszuskulcs~Zene|Hangjegy~Vonal|Hangnem~Zene|Hangsor~Zene|Skála~Zene|Oktáv~Zene
+Félhang~Zene|Hangköz~Zene|Dúr~Vidám|Moll~Szomorú|Szólam~Zene|Kánon~Zene|Dallamív~Zene|Hangmagasság~Zene|Hangzás~Zene|Hangszín~Zene
+Intonáció~Zene|Dallamvilág~Zene|Szoprán~Magas|Mezzoszoprán~Hang|Alt~Hang|Tenor~Opera|Bariton~Hang|Énekkar~Hang|Szóló~Hang|Trió~Hang
+Kvartett~Négyes|Kvintett~Hang|Szólista~Hang|Vokál~Hang|Vokalista~Hang|Énekhang~Dallam|Hangterjedelem~Ének|Énektanár~Hang|Énekesnő~Hang|Énekverseny~Zsűri
+Áriázás~Hang|Kántor~Templom|Énekpróba~Hang|Kórustag~Együtt|Karnagy~Koncert|Karmesterpálca~Irányítás|Filharmónia~Koncert|Kamarazene~Vonós|Zeneiskola~Koncert|Zongoraverseny~Koncert
+Hegedűverseny~Koncert|Hangverseny~Koncert|Zenemű~Koncert|Muzsikus~Koncert|Zeneszerzés~Koncert|Hangszerelés~Koncert|Partitúra~Kotta|Zenepavilon~Park|Fúvószenekar~Koncert|Térzene~Koncert
+Bakelit~Korong|Hanglemez~Zene|Lemezborító~Grafika|Kislemez~Zene|Slágerlista~Rádió|Toplista~Zene|Zenegép~Érme|Magnószalag~Kazetta|Remix~Tánc|Feldolgozás~Zene
+Hangfelvétel~Zene|Próbaterem~Banda|Lemezkiadó~Zene|Hangstúdió~Zene|Stúdiófelvétel~Mikrofon|Zenehallgatás~Fülhallgató|Hangszigetelés~Csend|Erősítő~Hangerő|Torzító~Zene|Főcímdal~Sorozat
+Dalszövegíró~Rím|Techno~Elektronika|Trance~Elektronika|Dubstep~Fesztivál|Elektropop~Fesztivál|Punk~Taraj|Rock~Gitár|Reggae~Jamaica|Ska~Fesztivál|Indie~Fesztivál
+Pop~Fesztivál|Operett~Színpad|Sanzon~Párizs|Blues~Gitár|Swing~Tánc|Soul~Fesztivál|Funk~Fesztivál|Beatbox~Száj|Hiphop~Fesztivál|Folklór~Hagyomány
+Népzene~Hegedű|Világzene~Fesztivál|Mulatós~Fesztivál|Lakodalmas~Fesztivál|Gregorián~Templom|Klasszikus~Fesztivál|Polka~Lépések|Foxtrott~Lépések|Csacsacsa~Ritmus|Szamba~Brazília
+Rumba~Lépések|Mambó~Lépések|Breaktánc~Lépések|Hastánc~Lépések|Sztepp~Lépések|Verbunk~Lépések|Körtánc~Lépések|Társastánc~Lépések|Szalagtűző~Iskola|Tánciskola~Lépések
+Táncpartner~Páros|Koreográfia~Lépések|Tánclépés~Lépések|Piruett~Forgás|Spicc~Lábujj|Balettcipő~Lépések|Tütü~Balett|Táncpróba~Lépések|Táncművész~Lépések|Tánccsoport~Lépések
+Ugrabugrálás~Öröm|Ringatózás~Bölcső
+`, {fresh:true}],
+  ["Hangok és zajok", `
+Ugatás~Kutya|Vonyítás~Kutya|Vakkantás~Kutya|Csaholás~Kutya|Morgás~Kutya|Szűkölés~Kutya|Nyüszítés~Kutya|Nyávogás~Macska|Dorombolás~Macska|Fújás~Macska
+Kukorékolás~Hajnal|Kotkodácsolás~Tojás|Gágogás~Liba|Hápogás~Kacsa|Nyerítés~Patkó|Bégetés~Gyapjú|Mekegés~Kecske|Röfögés~Malac|Visítás~Ijedtség|Nyihogás~Ló
+Bőgés~Tehén|Prüszkölés~Orr|Iázás~Szamár|Kolompolás~Tanya|Csicsergés~Madár|Csivitelés~Madár|Csipogás~Madár|Károgás~Fekete|Turbékolás~Madár|Huhogás~Éjszaka
+Vijjogás~Madár|Rikácsolás~Madár|Kelepelés~Gólya|Kopácsolás~Fatörzs|Burukkolás~Madár|Csiripelés~Madár|Lombsusogás~Erdő|Suhogás~Erdő|Neszezés~Erdő|Ropogtatás~Erdő
+Reccsenés~Ág|Zizegés~Erdő|Tücsökciripelés~Erdő|Kuruttyolás~Mocsár|Zsongás~Erdő|Cincogás~Sajt|Brummogás~Medve|Üvöltés~Erdő|Bömbölés~Erdő|Loccsanás~Víz
+Csepegés~Víz|Csurgás~Víz|Bugyogás~Víz|Csordogálás~Víz|Csörgedezés~Víz|Zubogás~Víz|Morajlás~Víz|Hullámverés~Part|Sistergés~Serpenyő|Pezsgés~Buborék
+Fortyogás~Víz|Dörgés~Vihar|Dübörgés~Vihar|Moraj~Vihar|Süvítés~Vihar|Szélzúgás~Vihar|Zakatolás~Vonat|Égzengés~Vihar|Zuhogás~Vihar|Szitálás~Eső
+Ordítás~Hang|Kiáltás~Segítség|Kurjantás~Hang|Kuncogás~Nevetés|Vihogás~Vicces|Kacagás~Hang|Nevetgélés~Hang|Röhögés~Hang|Hahotázás~Poén|Hüppögés~Könny
+Zokogás~Zsebkendő|Sírdogálás~Hang|Pityergés~Hang|Nyafogás~Panasz|Nyöszörgés~Hang|Jajgatás~Hang|Sóhajtozás~Hang|Krákogás~Torok|Köhécselés~Hang|Szuszogás~Alvás
+Szörcsögés~Szívószál|Cuppogás~Puszi|Fogvacogás~Hideg|Pusmogás~Beszéd|Mormogás~Beszéd|Dadogás~Beszéd|Gügyögés~Baba|Gagyogás~Gyerek|Hebegés~Beszéd|Makogás~Beszéd
+Szóbeszéd~Pletyka|Zsivaj~Beszéd|Nyüzsgés~Beszéd|Duruzsolás~Beszéd|Csörömpölés~Edény|Koppanás~Fém|Koccanás~Fém|Csilingelés~Fém|Csengetés~Ajtó|Zörgés~Fém
+Zörrenés~Fém|Csikorgás~Fém|Kattogás~Fém|Nyikorgás~Zsanér|Pendülés~Fém|Kongás~Üresség|Harangozás~Dél|Csattogás~Fém|Kattanás~Fém|Berregés~Gép
+Pittyegés~Gép|Búgás~Gép|Durrogás~Gép|Robogás~Gép|Pöfögés~Gép|Tülkölés~Dugó|Dudálás~Autó|Szirénázás~Gép|Kerepelés~Gép|Topogás~Lépés
+Kopogtatás~Ajtó|Csoszogás~Lépés|Trappolás~Lépés|Csörtetés~Lépés|Dobbanás~Lépés|Suhanás~Lépés|Lábdobogás~Lépés|Sercegés~Olaj|Nesz~Csend
+`, {fresh:true}],
+  ["Rejtély és nyomozás", `
+Nyomozás~Detektív|Bűnügy~Detektív|Bűntény~Detektív|Bűneset~Detektív|Bűntett~Detektív|Tettes~Detektív|Tettestárs~Detektív|Elkövető~Detektív|Szemtanú~Emlék|Tanúvallomás~Detektív
+Szembesítés~Detektív|Rendőrőrs~Detektív|Főfelügyelő~Detektív|Ügynök~Detektív|Felügyelő~Detektív|Járőr~Egyenruha|Helyszínelés~Detektív|Helyszínelő~Detektív|Körözés~Detektív|Gyanúsított~Detektív
+Ártatlanság~Alibi|Bűnrészes~Detektív|Besúgó~Detektív|Bűnbak~Detektív|Áldozat~Detektív|Kihallgatás~Detektív|Kérdezősködés~Detektív|Indíték~Detektív|Bűnjel~Detektív|Igazolás~Detektív
+Felderítés~Detektív|Megfigyelés~Detektív|Utánajárás~Detektív|Razzia~Rendőrség|Tettenérés~Detektív|Nyomravezető~Detektív|Lábnyom~Sár|Cipőtalp~Helyszín|Vérfolt~Helyszín|Papírfecni~Helyszín
+Mintavétel~Helyszín|Mintadarab~Helyszín|Keréknyom~Gumi|Féknyom~Aszfalt|Tenyérlenyomat~Kéz|Cetli~Üzenet|Feljegyzés~Füzet|Rejtekút~Helyszín|Véletlen~Helyszín|Félrevezetés~Helyszín
+Házkutatás~Rendőr|Keresőkutya~Szimat|Álruha~Titok|Álca~Titok|Álcázás~Titok|Álbajusz~Jelmez|Fedőnév~Kém|Kódnév~Titok|Kémkedés~Titok|Titkosszolgálat~Ügynök
+Akta~Irat|Dosszié~Papír|Irattár~Titok|Kémlelőnyílás~Ajtó|Látcső~Távolság|Adóvevő~Rádió|Lehallgatás~Titok|Mikrofilm~Titok|Kódszó~Titok|Titkosírás~Titok
+Rejtjel~Titok|Megfejtés~Titok|Dekódolás~Titok|Üzenetváltás~Titok|Cselszövés~Titok|Összeesküvés~Titok|Összejátszás~Titok|Beépülés~Titok|Figyelés~Titok|Áruló~Titok
+Hírszerzés~Titok|Informátor~Titok|Megvesztegetés~Titok|Titokzatos~Rejtély|Rablás~Széf|Zárfeltörés~Széf|Zárnyitás~Kulcs|Tolvaj~Zseb|Betörő~Széf|Rabló~Széf
+Bankrabló~Maszk|Zsebtolvaj~Tömeg|Tolvajlás~Széf|Értéktárgy~Széf|Páncélterem~Széf|Bankjegyköteg~Széf|Széfajtó~Zár|Menekülőút~Széf|Üldözött~Menekülés|Búvóhely~Széf
+Szellőzőakna~Levegő|Pincelejáró~Lépcső|Csapóajtó~Csapda|Rejtekajtó~Széf|Tárgyalás~Bíróság|Ügyészség~Bíróság|Védőügyvéd~Bíróság|Esküdtszék~Bíróság|Tanúpad~Bíróság|Vádlott~Bíróság
+Vádló~Bíróság|Vádirat~Bíróság|Bűnösség~Bíróság|Bűnöző~Bíróság|Fellebbezés~Bíróság|Felmentés~Bíróság|Elítélt~Bíróság|Börtönudvar~Bíróság|Fogda~Rács|Rab~Bíróság
+Rabruha~Csíkos|Cella~Bíróság|Rabság~Bíróság|Szökés~Bíróság|Szökevény~Üldözés|Óvadék~Pénz|Szabadulás~Börtön|Kincskereső~Kaland|Kincsvadász~Kaland|Kincstár~Kaland
+Kalózkapitány~Hajó|Hajóroncs~Tenger|Hajónapló~Kaland|Térképdarab~Útvonal|Ezüstpénz~Érme|Aranyrúd~Kaland|Igazgyöngy~Kagyló|Expedíció~Kaland|Sziklabarlang~Sötét|Katakomba~Kaland
+Alagútrendszer~Kaland|Kódzár~Számok|Lakatkulcs~Kaland
+`, {fresh:true}],
+  ["Tanya és vidék", `
+Faluvég~Vidéki|Parasztház~Vidéki|Tanya~Vidéki|Tanyaudvar~Vidéki|Vályogház~Vidéki|Nádtető~Balaton|Pitvar~Vidéki|Csűr~Széna|Pajta~Vidéki|Ól~Vidéki
+Baromfiudvar~Vidéki|Karám~Vidéki|Csikóistálló~Vidéki|Ólajtó~Vidéki|Tyúkól~Tojás|Kutyaház~Csont|Disznóól~Sár|Méhes~Vidéki|Fészer~Vidéki|Szerszámoskamra~Vidéki
+Lóistálló~Patkó|Kútkáva~Vödör|Vizesvödör~Vidéki|Itatóvályú~Vidéki|Vályú~Víz|Vályog~Vidéki|Nádfedél~Vidéki|Drótkerítés~Vidéki|Kapufélfa~Vidéki|Léckerítés~Vidéki
+Kiskapu~Vidéki|Kerítésléc~Vidéki|Kocsiszín~Vidéki|Farakás~Vidéki|Tűzifa~Kandalló|Fahordó~Vidéki|Szekérkerék~Vidéki|Gazdálkodó~Szántóföld|Gazdaság~Szántóföld|Birtok~Szántóföld
+Földbirtok~Szántóföld|Vetés~Szántóföld|Kaszálás~Fű|Gyomirtás~Szántóföld|Szántó~Eke|Barázda~Szántóföld|Vetőgép~Szántóföld|Cséplés~Szántóföld|Cséplőgép~Szántóföld|Eke~Barázda
+Borona~Traktor|Gereblyézés~Szántóföld|Szalmabála~Szántóföld|Szénakazal~Szántóföld|Kazal~Szántóföld|Bála~Szántóföld|Csutka~Szántóföld|Kukoricagóré~Szántóföld|Kukoricaföld~Szántóföld|Búzaföld~Szántóföld
+Búzakalász~Szántóföld|Gabona~Szántóföld|Gabonaszem~Szántóföld|Korpa~Szántóföld|Abrak~Szántóföld|Siló~Szántóföld|Lucerna~Szántóföld|Rozsföld~Szántóföld|Kendermag~Szántóföld|Bojtár~Pásztor
+Kondás~Pásztor|Kanász~Pásztor|Tehenész~Pásztor|Gazdasszony~Pásztor|Fejés~Tej|Fejőgép~Pásztor|Fejőszék~Pásztor|Tejcsarnok~Pásztor|Tejeskanna~Pásztor|Nyáj~Pásztor
+Gulya~Pásztor|Konda~Malac|Csorda~Pásztor|Ménes~Patkó|Legeltetés~Pásztor|Őrzőkutya~Pásztor|Terelőkutya~Pásztor|Kolomp~Pásztor|Ostor~Pásztor|Karikásostor~Pásztor
+Pásztorbot~Nyáj|Szalmakalap~Pásztor|Cifraszűr~Pásztor|Csikónyereg~Pásztor|Lószerszám~Pásztor|Patkolás~Pásztor|Lópatkó~Pásztor|Hám~Pásztor|Kantár~Pásztor|Zabla~Pásztor
+Lóitató~Pásztor|Lovaskocsi~Pásztor|Fiáker~Pásztor|Kocsis~Pásztor|Kordé~Pásztor|Ostorcsapás~Pásztor|Szélmalom~Hollandia|Vízimalom~Liszt|Malomkerék~Liszt|Malomkő~Liszt
+Őrlemény~Liszt|Liszteszsák~Molnár|Gabonatároló~Liszt|Magtár~Liszt|Vízikerék~Liszt|Faluház~Közösség|Templomkert~Falu|Templomtorony~Falu|Harangtorony~Falu|Harangláb~Falu
+Harangszó~Falu|Piacnap~Falu|Népünnepély~Falu|Búcsúfia~Falu|Disznóvágás~Falu|Lakodalom~Falu|Vőfély~Falu|Népművészet~Falu|Fazekasság~Falu|Csipkeverés~Falu
+Kosárfonás~Falu|Korongozás~Falu|Kézművesvásár~Falu|Vásártér~Falu|Tájház~Falu|Skanzen~Falu|Hagyományőrzés~Falu|Szőlőhegy~Ősz|Szőlőfürt~Ősz|Szőlőszem~Fürt
+Lugas~Ősz|Szüretelés~Ősz|Szőlőprés~Ősz|Puttony~Ősz|Présház~Ősz|Must~Ősz|Pinceajtó~Ősz|Pincesor~Ősz|Lekvárfőzés~Ősz|Diótörés~Ősz
+Almaszüret~Ősz|Almakosár~Ősz|Almáskert~Ősz|Gyümölcsöskert~Ősz
+`, {fresh:true}],
+  ["Nosztalgia és retró", `
+Szalvétagyűjtemény~Gyerekkor|Bélyeggyűjtemény~Gyerekkor|Radírgyűjtemény~Gyerekkor|Emlékkönyv~Gyerekkor|Papírcsákó~Hajtogatás|Kavicsfestés~Gyerekkor|Békanyál~Tó|Dagonyázás~Gyerekkor|Bunkerépítés~Gyerekkor|Matricaalbum~Gyerekkor
+Fociskártya~Gyerekkor|Kártyanaptár~Gyerekkor|Takarékbélyeg~Gyerekkor|Persely~Apró|Malacpersely~Gyerekkor|Osztályfotó~Szünet|Ellenőrzőfüzet~Szünet|Olvasónapló~Szünet|Tanulópár~Szünet|Napközi~Szünet
+Uzsonnásdoboz~Szünet|Iskolaköpeny~Szünet|Váltócipő~Iskola|Hegyezőgép~Szünet|Írólap~Szünet|Körzőkészlet~Szünet|Számegyenes~Szünet|Osztályterem~Szünet|Büfés~Szünet|Tornasor~Magasság
+Tornapad~Szünet|Ugrószekrény~Szünet|Kötélmászás~Szünet|Krétadarab~Szünet|Csöngetés~Szünet|Tanítás~Szünet|Kikérő~Szünet|Évkönyv~Osztály|Ballagótarisznya~Búcsú|Magnókazetta~Analóg
+Lemezmosó~Analóg|Orsó~Analóg|Diktafon~Analóg|Rádiómagnó~Analóg|Zsebrádió~Analóg|Világvevő~Analóg|Antennakábel~Analóg|Parabolaantenna~Analóg|Tévéantenna~Analóg|Tévéújság~Analóg
+Tévéműsor~Este|Adásszünet~Analóg|Monoszkóp~Analóg|Tesztábra~Analóg|Műsorújság~Analóg|Videómagnó~Analóg|Videotéka~Analóg|Filmtekercs~Analóg|Fényképelőhívás~Analóg|Negatív~Analóg
+Fotópapír~Analóg|Filmesdoboz~Analóg|Diavetítés~Analóg|Mesedia~Analóg|Diafilm~Analóg|Vakuvillanás~Analóg|Vaku~Analóg|Polaroid~Analóg|Telefonzsinór~Csavar|Fülke~Telefon
+Távirat~Telefon|Faxgép~Telefon|Táviratozás~Telefon|Személyhívó~Csipogás|Üzenetrögzítő~Telefon|Feltöltőkártya~Telefon|Számkijelzés~Telefon|Vonalhang~Telefon|Csevegőszoba~Internet|Fórumozás~Internet
+Betárcsázás~Internet|Floppy~Internet|Lemezmeghajtó~Internet|Egérgolyó~Internet|Játékgép~Internet|Pénzbedobás~Automata|Pixelgrafika~Játék|Tévéjáték~Internet|Kézikonzol~Internet|Játékautomata~Internet
+Kvarcjáték~Internet|Kvarcóra~Kijelző|Diszkólámpa~Buli|Sezlon~Nagyi|Fotelágy~Alvás|Falvédő~Nagyi|Faliszőnyeg~Nagyi|Vitrinszekrény~Nagyi|Porcelánfigura~Nagyi|Porcelánkészlet~Nagyi
+Befőttesgumi~Nagyi|Zománcedény~Konyha|Sparhelt~Tűz|Lavór~Nagyi|Mosóteknő~Nagyi|Sámli~Nagyi|Tejeszacskó~Nagyi|Fagyikehely~Nagyi|Csokipapír~Nagyi
+`, {fresh:true}],
+  ["Kreatív hobbik", `
+Vázlatfüzet~Ceruza|Skicc~Színek|Önarckép~Tükör|Arckép~Színek|Csendélet~Gyümölcs|Tájkép~Színek|Látkép~Színek|Árnyékolás~Színek|Satírozás~Színek|Vonalrajz~Színek
+Krétarajz~Színek|Szénrajz~Fekete|Tusrajz~Színek|Ceruzarajz~Színek|Ceruzabél~Színek|Grafitceruza~Írás|Szénceruza~Színek|Pasztellkréta~Színek|Táblakréta~Iskola|Tustoll~Színek
+Ecsetfilc~Színek|Tűfilc~Vonal|Hegyezés~Színek|Rajztömb~Színek|Művész~Színek|Műterem~Színek|Vázlat~Színek|Akvarell~Ecset|Vízfestés~Ecset|Olajfesték~Ecset
+Olajfestmény~Ecset|Akrilfesték~Ecset|Ujjfesték~Ecset|Festővászon~Ecset|Festőállvány~Ecset|Képkeretezés~Ecset|Keretezés~Kép|Paletta~Ecset|Pigment~Ecset|Festékkeverés~Ecset
+Festékfolt~Ecset|Ecsettartó~Műterem|Stencilezés~Ecset|Festékszóró~Ecset|Falfestés~Ecset|Graffitizés~Ecset|Színkeverés~Ecset|Színskála~Ecset|Árnyalat~Ecset|Alapszín~Ecset
+Színátmenet~Ecset|Tónus~Ecset|Fényárnyék~Ecset|Varrókészlet~Cérna|Varródoboz~Cérna|Varrócérna~Tű|Varrógéptű~Cérna|Öltés~Cérna|Hímzőráma~Cérna|Hímzőtű~Cérna
+Anyagminta~Cérna|Textil~Cérna|Szövet~Cérna|Nemez~Cérna|Nemezelés~Cérna|Horgolótű~Cérna|Kötőtű~Cérna|Kötögetés~Cérna|Fonalgombolyag~Cérna|Fonás~Cérna
+Szövés~Cérna|Szövőszék~Cérna|Makramé~Cérna|Gombfelvarrás~Cérna|Foltozás~Cérna|Foltvarrás~Cérna|Fércelés~Cérna|Stoppolás~Cérna|Szegés~Cérna|Fonalvég~Cérna
+Papírmasé~Ragasztó|Papírvirág~Ragasztó|Papírhajtogatás~Ragasztó|Papírvágás~Ragasztó|Kartonlap~Ragasztó|Kartondoboz~Ragasztó|Kartonpapír~Ragasztó|Krepppapír~Ragasztó|Selyempapír~Ragasztó|Szalvétatechnika~Ragasztó
+Üdvözlőkártya~Ragasztó|Képeskönyv~Ragasztó|Könyvkötés~Ragasztó|Fényképtartó~Ragasztó|Matricázás~Ragasztó|Nyírás~Ragasztó|Mintázás~Ragasztó|Díszcsomagolás~Ragasztó|Cellux~Ragasztó|Matricacsomag~Ragasztó
+Kollázs~Ragasztó|Makettezés~Ragasztó|Modellezés~Ragasztó|Modellvasút~Ragasztó|Modellépítés~Ragasztó|Terepasztal~Ragasztó|Építőkészlet~Ragasztó|Üveggyöngy~Kézműves|Gyöngykarkötő~Kézműves|Karkötőfonás~Kézműves
+Ékszerkészítés~Kézműves|Fafaragás~Kézműves|Faragókés~Kézműves|Vésés~Kézműves|Gyertyaöntés~Kézműves|Gyertyaviasz~Kézműves|Szappankészítés~Kézműves|Gyurmázás~Kézműves|Fazekaskorong~Kézműves|Agyagedény~Kézműves
+Agyagfigura~Kézműves|Máz~Kézműves|Égetés~Kézműves|Kerámiázás~Kézműves|Szobrászat~Kézműves|Szoboröntés~Kézműves|Mozaikkép~Kézműves|Virágkötés~Kézműves|Koszorúkészítés~Kézműves|Koszorúfonás~Kézműves
+Préselés~Kézműves|Virágprés~Kézműves|Szalmakoszorú~Kézműves|Asztaldísz~Kézműves|Ajtókoszorú~Kézműves|Ablakdísz~Kézműves|Mécsestartó~Kézműves|Természetfotózás~Objektív|Fotósorozat~Objektív|Portréfotó~Objektív
+Tájfotó~Objektív|Fényképezőállvány~Objektív|Önkioldó~Objektív|Záridő~Objektív|Rekesz~Objektív|Fókusz~Objektív|Látószög~Objektív|Expozíció~Objektív|Élesség~Objektív|Makrófotó~Objektív
+Fényviszony~Objektív|Ellenfény~Objektív|Fotómodell~Objektív|Képszerkesztés~Objektív|Retusálás~Objektív|Drónfelvétel~Objektív
+`, {fresh:true}],
+  ["Vásárlás és pénz", `
+Bevásárlólista~Pénztár|Bevásárlókosár~Pénztár|Kosárfül~Pénztár|Papírtáska~Pénztár|Nejlonszatyor~Pénztár|Pénztárgép~Blokk|Kasszaszalag~Pénztár|Futószalag~Pénztár|Blokk~Pénztár|Számla~Pénztár
+Visszajáró~Pénztár|Váltópénz~Pénztár|Árucikk~Pénztár|Vásárló~Pénztár|Vonalkódolvasó~Pénztár|Leolvasó~Pénztár|Bankkártya~Pénztár|Kártyaolvasó~Pénztár|Kártyaterminál~Pénztár|Fizetés~Pénztár
+Kerekítés~Pénztár|Végösszeg~Pénztár|Részösszeg~Pénztár|Bizonylat~Pénztár|Papírtekercs~Pénztár|Visszaváltás~Pénztár|Üvegvisszaváltó~Pénztár|Butik~Kirakat|Üzletközpont~Kirakat|Üzletsor~Kirakat
+Árkád~Kirakat|Pláza~Kirakat|Áruház~Kirakat|Nagyáruház~Kirakat|Hipermarket~Kirakat|Kisbolt~Kirakat|Közért~Kirakat|Zöldséges~Kirakat|Pékáru~Reggeli|Cukrászat~Kirakat
+Delikát~Kirakat|Csemegepult~Kirakat|Élelmiszerbolt~Kirakat|Drogéria~Kirakat|Ruhabolt~Kirakat|Cipőbolt~Kirakat|Divatüzlet~Kirakat|Ékszerbolt~Kirakat|Játéküzlet~Kirakat|Papírbolt~Kirakat
+Bútorbolt~Kirakat|Gazdabolt~Kirakat|Barkácsáruház~Kirakat|Trafik~Kirakat|Szépségszalon~Kirakat|Autószalon~Kirakat|Turkáló~Kirakat|Kirakatbaba~Ruha|Próbababa~Kirakat|Ruhapróba~Tükör
+Mérettáblázat~Centiméter|Cipőméret~Kirakat|Ruhaméret~Kirakat|Üzlethelyiség~Kirakat|Automata~Kirakat|Tolóajtó~Nyitás|Csomagmegőrző~Kirakat|Üzletlánc~Kirakat|Ártábla~Akció|Árlista~Akció
+Árcsökkentés~Akció|Árengedmény~Akció|Kuponkód~Akció|Szórólap~Akció|Hirdetőtábla~Akció|Törzsvásárló~Akció|Hűségkártya~Akció|Pontgyűjtés~Akció|Utalvány~Akció|Ajándékkártya~Születésnap
+Kiárusítás~Akció|Leértékelés~Akció|Végkiárusítás~Akció|Árleszállítás~Akció|Készlethiány~Üres|Boltzár~Akció|Záróra~Idő|Nyitvatartás~Akció|Jótállás~Garancia|Reklamáció~Akció
+Vevőszolgálat~Akció|Visszavétel~Akció|Visszatérítés~Akció|Termékcsere~Akció|Árkülönbség~Akció|Zsibvásár~Piac|Árusítás~Piac|Árusítóhely~Piac|Ponyva~Piac|Portéka~Piac
+Kofa~Zöldség|Kiló~Mérleg|Gramm~Súly|Deka~Piac|Darabár~Piac|Kilóár~Piac|Kóstoló~Piac|Termékminta~Piac|Licit~Emelés|Licitálás~Piac
+Árverés~Kalapács|Aukció~Piac|Vevő~Piac|Kereskedő~Piac|Viszonteladó~Piac|Nagykereskedő~Piac|Kiskereskedő~Piac|Webshop~Futár|Kosárérték~Futár|Megrendelés~Futár
+Csomagküldés~Futár|Kiszállítás~Futár|Szállítódoboz~Futár|Csomagpont~Futár|Postaköltség~Futár|Utánvét~Futár|Átvétel~Futár|Nyomkövetés~Futár|Csomagszám~Futár|Raktárkészlet~Futár
+Címke~Futár|Kézbesítés~Futár|Visszaküldés~Futár|Bankszámla~Egyenleg|Számlaszám~Utalás|Átutalás~Bank|Bankfiók~Sorszám|Apró~Bank|Fillér~Bank|Euró~Brüsszel
+Dollár~Amerika|Font~Bank|Jen~Japán|Frank~Bank|Cent~Bank|Címlet~Bank|Fémérme~Bank|Tízes~Bank|Húszas~Bank|Ötvenes~Bank
+Százas~Érme|Ezres~Bank|Kétezres~Bank|Tízezres~Bank|Húszezres~Bankjegy|Hitelkártya~Bank|Hitel~Bank|Lakáshitel~Bank|Kölcsön~Bank|Törlesztés~Bank
+Törlesztőrészlet~Bank|Tartozás~Bank|Adósság~Bank|Kamatláb~Bank|Jelzálog~Bank|Megtakarítás~Bank|Spórolás~Persely|Zsebpénz~Gyerek|Prémium~Bank|Lakbér~Bank
+Rezsi~Számla|Költségvetés~Bank|Kiadás~Bank|Bevétel~Bank|Nyereség~Bank|Veszteség~Bank|Vagyon~Bank|Gazdagság~Bank|Szegénység~Bank|Takarékosság~Bank
+`, {fresh:true}],
 ].map(([title, list, options]) => ({
   ...options, title, words: list.trim().split(/[|\n]/).map(pair => {
     const [word,hint] = pair.split('~');
@@ -1766,11 +2073,12 @@ const adultGroup = packs.findIndex(p => p.adult);
 const standardGroups = allGroups.filter(g => g !== adultGroup);
 const adultWords = new Set(packs[adultGroup]?.words.map(item=>item.word));
 
-// Az első kiadásban 30 csomag volt. A „mindet” beállítás kövesse a bővítéseket.
+// A „mindet” beállítás kövesse a bővítéseket, a kézi válogatás maradjon meg.
 // A 18+ csomag csak az adott betöltéskor, kézi kiválasztással kapcsolható be.
 function restoreGroups(saved) {
   const selected = standardGroups.filter(g=>Array.isArray(saved?.groups) && saved.groups.includes(g));
-  if (!selected.length || (!saved?.edition && selected.length===30 && selected[29]===29)) return [...standardGroups];
+  const previous = saved?.edition===3 ? 50 : !saved?.edition ? 30 : 0;
+  if (!selected.length || (previous && standardGroups.every(g=>g>=previous||selected.includes(g)))) return [...standardGroups];
   return selected;
 }
 
@@ -1779,37 +2087,41 @@ function cleanName(value) {
     .trim().replace(/\s+/gu,' ').slice(0,maxLength);
 }
 function getPlayers(values) {
-  const names = [], known = new Set();
+  const names = [], indices = [], known = new Set();
   for (const [i,value] of values.entries()) {
     const name = cleanName(value);
     if (!name) continue;
     const folded = name.toLocaleLowerCase('hu');
     if (known.has(folded)) return {error:'Két azonos név van. Használjatok külön becenevet!', index:i};
     names.push(name);
+    indices.push(i);
     known.add(folded);
   }
   if (names.length < minPlayers) return {
     error:'Legalább három nevet adj meg!',
     index:values.findIndex(v=>!cleanName(v))
   };
-  return {names};
+  return {names,indices};
 }
 
-// A már kihúzott szavak elkerülése váltogatott témaköröknél is.
-// Ha elfogy egy válogatás, csak annak az előzményeit töröljük.
+// A kategória esélye nem függhet sem a méretétől, sem a hátralévő szavak számától.
 function drawWord(groups, used, random = Math.random) {
-  const active = new Set(groups);
-  const pool = wordPool.filter(item => active.has(item.group));
+  const group = groups[Math.floor(random() * groups.length)];
+  const pool = packs[group].words;
   const history = new Set(used);
   let available = pool.filter(item => !history.has(item.word));
   if (!available.length) {
-    const last = used[used.length - 1];
-    pool.forEach(item => history.delete(item.word));
+    // A legutóbbi saját feladványt a következő sorozat elején is kerüljük.
+    const reset = new Set(pool.map(item => item.word));
+    let i = used.length - 1;
+    while (i >= 0 && !reset.has(used[i])) i--;
+    const last = used[i];
+    reset.forEach(word => history.delete(word));
     available = pool.length === 1 ? pool : pool.filter(item => item.word !== last);
   }
   const picked = available[Math.floor(random() * available.length)];
   history.add(picked.word);
-  return {...picked, used: [...history]};
+  return {...picked, group, used: [...history]};
 }
 
 function randomByte() {
@@ -1840,6 +2152,9 @@ function cardFor(round) {
 }
 
 const shapes = {
+  pencil: '<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1Zm10-10 4 4"/>',
+  bin: '<path d="M3 6h18M9 6V3h6v3m-9 0 1 15h10l1-15M10 10v7m4-7v7"/>',
+  save: '<path d="M4 3h12l5 5v13H3V3h1ZM8 3v6h7V3M7 21v-7h10v7"/>',
   help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 0 1 5.6.1c0 2.3-2.9 2.3-2.9 4.3M12 16.8h.01"/>',
   x: '<path d="m6 6 12 12M6 18 18 6"/>',
   play: '<path d="M6 4.5q0-2 2-1l12 7q2 1.5 0 3l-12 7q-2 1-2-1Z" fill="currentColor"/>',
@@ -1871,9 +2186,14 @@ const drawings = {
 function art(name, size = 51) {
   return `<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 56 56" stroke="currentColor" stroke-width="3.15" stroke-linejoin="round" stroke-linecap="round">${drawings[name]}</svg>`;
 }
-// Színek és arckifejezések a játékosok sorrendjében.
+// A számok a mentett társaságokban is azonos avatárt jelölnek.
+const avatarLabels = ['Sapkás','Napszemüveges','Göndör','Kacsintós','Király','Cica',
+  'Kalóz','Szakács','Űrlény','Nyuszi','Rocker','Virágos','Búvár','Nindzsa',
+  'Robot','Béka','Cowboy','Mackó','Zenész','Tudós','Unikornis','Kiskutya','Méhecske','Viking'];
 function avatar(i, size=42) {
-  const colors = ['#ffcc39','#79c5ff','#ff8065','#80d7ae','#c5adff','#ffa0c0','#f6a054','#89d9e3'];
+  const colors = ['#ffcc39','#79c5ff','#ff8065','#80d7ae','#c5adff','#ffb47c',
+    '#ffa170','#ffc0ca','#a2e36d','#fff4eb','#96dbff','#ffcd57','#ff9e7a','#7f6ce5',
+    '#83d7dd','#8eda92','#ffcf59','#d99966','#ff90bb','#acf1dc','#f9b9ff','#fed990','#ffcf3b','#8bcaff'];
   const faces = [
     '<path d="M22 30v4m13-4v4M23 39q6 6 11-1M15 27l5-3"/>',
     '<path d="M10 28q18-4 36 0M14 28q0 11 7 11 6 0 6-12m3 0q1 12 7 12t6-11" fill="currentColor"/><path d="M25 42h6"/>',
@@ -1887,12 +2207,205 @@ function avatar(i, size=42) {
     '<path d="M12 26Q3 25 7 17q-3-7 6-9 4-7 11-3 9-6 13 1 11-4 11 7 6 7-5 9-4-6-10-4-4 5-11 1-3 4-10 7Z" fill="#43313c"/>',
     '<path d="M9 21Q12 4 28 4t19 17Z" fill="#caafff"/><path d="M9 18Q27 14 46 18l1 7q-20-4-38 0Z" fill="#a089df"/>'
   ];
+  // Az arckifejezéseket és a kiegészítőket ugyanarra az alapformára rajzoljuk.
+  const eyes = '<path d="M20 29v4m16-4v4"/>';
+  const smile = '<path d="M23 39q5 5 10 0"/>';
+  const nose = '<path d="M25 35h6l-3 3Z" fill="currentColor"/><path d="M28 38q-3 6-7 2m7 2q3 4 7 0" stroke-width="2.2"/>';
+  const dots = '<path d="M15 37h2m22 0h2" stroke="#f25554" stroke-width="4"/>';
+  const hat = [
+    hats[0],hats[1],hats[2],hats[3],
+    '<path d="m10 22-4-16 13 7 9-11 9 11 13-7-4 16Z" fill="#ffca35"/><path d="m27 11-2 4 3 3 3-3-3-4" fill="#e55440" stroke-width="2"/>',
+    '<path d="M10 26 9 6l12 9m14 0L47 6l-1 20" fill="#ffb47c"/><path d="M5 34l9 2M5 42l9-2m37-6-9 2m9 6-9-2" stroke-width="2.2"/>',
+    '<path d="M10 23Q12 4 28 5t17 11l7 1-3 5 3 8-8-5-3-7Z" fill="#ff634a"/><path d="m21 19 25 14m-18-6q15-4 15 3t-7 7q-7 0-8-10Z" fill="currentColor"/><path d="M19 11h2m7-1h2" stroke="#fff"/>',
+    '<path d="M13 21v-4Q2 14 8 7q4-5 11-2 9-7 17 0 13-4 14 6 0 6-8 7v5l-29 1Z" fill="#fffdf3"/><path d="m20 21-1-5m13 6 2-6" stroke-width="2.2"/>',
+    '<path d="M28 16V7"/><circle cx="28" cy="6" r="4" fill="#ff7459"/><path d="M14 28q0 11 10 7-1-10-10-11Zm27-2q0 11-9 9 0-10 9-11Z" fill="currentColor"/>',
+    '<path d="M14 21Q4 3 14 3q8-1 10 15m8-1q6-19 13-13 6 5-4 17" fill="#fff4eb"/><path d="m16 10 3 7m21-6-3 6" stroke="#fa989e"/>',
+    '<path d="M10 22 5 11l13 3 1-11 11 9 9-9-1 10h11l-6 10-13-5Z" fill="#ff6549"/><path d="m16 25 4-2 4 3m8 0 4-3 4 2" stroke-width="2.4"/>',
+    '<path d="M11 24q-2-17 19-16t15 16Q30 10 11 24Z" fill="#5b353b"/><path d="M39 7q6-9 9 0 10 0 3 7 3 8-6 6-6 6-8-2-9-1-5-7 0-5 7-4Z" fill="#ff8bc1"/><circle cx="42" cy="12" r="3" fill="#ffda54" stroke-width="2"/>',
+    '<path d="M44 40q9 0 8-14V8h-5" stroke-width="5"/><rect x="11" y="21" width="34" height="16" rx="6" fill="#86e4fc"/><path d="m15 29 4-4m17 5 4-4" stroke="#fff"/>',
+    '<path d="M11 20q13-19 33 0l8-5-1 8 3 5-10-2Z" fill="#ff765b"/><rect x="12" y="23" width="32" height="13" rx="5" fill="#fff8d8"/><path d="m17 27 6 3m15-3-6 3"/>',
+    '<path d="M28 16V6"/><circle cx="28" cy="6" r="4" fill="#ff674e"/><rect x="7" y="14" width="42" height="34" rx="9" fill="#94d5e0"/><rect x="13" y="21" width="30" height="14" rx="5" fill="#342e42"/><path d="M20 27v3m15-3v3" stroke="#ffda54" stroke-width="4"/><path d="M23 41h10"/>',
+    '<g fill="#98e384"><circle cx="17" cy="18" r="10"/><circle cx="38" cy="18" r="10"/></g><path d="M17 17v3m21-3v3" stroke-width="5"/>',
+    '<path d="M14 20 17 6q4-3 11 1 7-5 11-1l4 14Z" fill="#db915c"/><path d="M5 15q22 11 46-1 2 11-21 11T5 15Z" fill="#fcbb6b"/><path d="M17 15h23" stroke="#ea5848"/>',
+    '<circle cx="12" cy="16" r="8" fill="#bc7f54"/><circle cx="43" cy="16" r="8" fill="#bc7f54"/><ellipse cx="28" cy="39" rx="11" ry="8" fill="#ffe1a7" stroke-width="1.8"/>',
+    '<path d="M9 28Q5 7 28 7t19 21" stroke-width="5"/><rect x="4" y="22" width="9" height="18" rx="4" fill="#846ce0"/><rect x="43" y="22" width="9" height="18" rx="4" fill="#846ce0"/><path d="M21 21q7 2 13-4" stroke="#fff"/>',
+    '<path d="M10 23 5 11l10 3L13 5l11 6 5-9 4 10 12-7-3 10 10-1-7 9Z" fill="#fffdf5"/><g fill="#eaf9ff"><circle cx="19" cy="31" r="7"/><circle cx="37" cy="31" r="7"/></g><path d="M26 30h4"/>',
+    '<path d="M10 26 9 9l10 5q9-8 17-1l11-6-2 16q-7-6-12-5-9 6-16 1Z" fill="#9dddfa"/><path d="M21 17 28 2l6 15Z" fill="#ffe154"/>',
+    '<path d="M16 15Q6 10 4 27q1 14 8 7Zm23 0q12-7 13 12 0 13-7 8Z" fill="#945a42"/><path d="M25 41v3q4 6 7 0v-3" fill="#ff827f"/>',
+    '<path d="M18 14 13 5m24 10 6-9"/><circle cx="13" cy="6" r="3" fill="currentColor"/><circle cx="43" cy="6" r="3" fill="currentColor"/><path d="M15 19q13-6 26 0" stroke-width="6"/>',
+    '<path d="M12 14Q6 15 3 5q-3 13 9 16m31-7q8 0 10-9 2 13-9 17" fill="#fff0bd"/><path d="M9 23Q13 7 28 7t19 16Z" fill="#95a7be"/><path d="M28 8v14M11 21h34" stroke-width="5"/>'
+  ][i];
+  const face = [faces[0],faces[1],faces[2],faces[3],eyes+smile,eyes+nose,
+    '<path d="M19 28v4m4 8q5 4 11-2"/>',eyes+smile,smile,eyes+dots+nose,eyes+smile,
+    eyes+dots+smile,smile,'','','<path d="M17 34q11 13 22 0"/>'+dots,faces[3],eyes+nose,
+    faces[2],'<path d="M20 31h.01M37 31h.01M24 42h7"/>',eyes+dots+smile,eyes+nose,faces[3]+dots,eyes+smile][i];
   return `<svg width="${size}" height="${size}" class="avatar" aria-hidden="true" focusable="false" viewBox="0 0 56 56" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g transform="rotate(${i%2?7:-6} 28 28)">
-      <path d="M10 30Q8 10 28 10q19 0 19 20 6 5-2 10-4 11-17 11T11 40Q2 36 10 30Z" fill="${colors[i%colors.length]}"/>
-      ${faces[i%faces.length]}${hats[i%hats.length]}
+    <g transform="rotate(${i%2?6:-5} 28 28)">
+      <path d="M10 30Q8 10 28 10q19 0 19 20 6 5-2 10-4 11-17 11T11 40Q2 36 10 30Z" fill="${colors[i]}"/>
+      ${hat}${face}
     </g>
   </svg>`;
+}
+
+// A névsor csak kifejezett mentéskor kerül át a tartós helyi tárhelyre.
+const teamKey = 'imposztor-tarsasagok-v1';
+let teams = [];
+let editingPlayer = -1;
+let currentTeam = '';
+let pendingTeam = null;
+let teamSnapshot = null;
+
+function fillLooks(list, length) {
+  const valid = new Set();
+  const result = Array.from({length}, (_,i)=>{
+    const id = list?.[i];
+    if (!Number.isInteger(id) || id<0 || id>=avatarLabels.length || valid.has(id)) return null;
+    valid.add(id);
+    return id;
+  });
+  return result.map(id=>{
+    if (id!==null) return id;
+    const free=avatarLabels.findIndex((_,n)=>!valid.has(n));
+    valid.add(free);
+    return free;
+  });
+}
+function syncPlayers() {
+  while (names.length<minPlayers) names.push('');
+  looks=fillLooks(looks,names.length);
+}
+function picker(index) {
+  editingPlayer=index;
+  const player=cleanName(names[index])||((index+1)+'. játékos');
+  const choices=avatarLabels.map((label,id)=>{
+    const other=looks.indexOf(id);
+    const used=other>=0 && other!==index;
+    const who=used ? cleanName(names[other])||((other+1)+'. játékos') : '';
+    return `<button type="button" class="portrait" data-act="pick" data-index="${id}" aria-pressed="${looks[index]===id}"
+      aria-label="${safe(used ? label+' · Csere vele – '+who : label)}" title="${safe(used?label+' · '+who:label)}">
+      ${avatar(id,54)}${used?'<span>'+(other+1)+'</span>':looks[index]===id?'<span>'+icon('check',13)+'</span>':''}
+    </button>`;
+  }).join('');
+  showModal('Avatárválasztás',`<p class="choosing"><strong>${safe(player)}</strong></p>
+    <div class="portraits">${choices}</div>`,
+    '<p class="mini-note">Koppints egy figurára! A számozott avatárt egy másik játékos használja. Ha azt választod, elcserélitek a figuráitokat.</p>', 'portraits-modal');
+}
+function pickLook(id) {
+  const other=looks.indexOf(id);
+  if (other>=0) looks[other]=looks[editingPlayer];
+  looks[editingPlayer]=id;
+  saveNames();
+  dismiss();
+  renderNames();
+  stage.querySelector('[data-act="avatar"][data-index="'+editingPlayer+'"]').focus({preventScroll:true});
+}
+function teamFrom(title,lineup) {
+  const selected=getPlayers(lineup.names);
+  if (!title || selected.error) return null;
+  const ids = selected.indices.map(i=>lineup.looks?.[i]);
+  return {title, names:selected.names, looks:fillLooks(ids,selected.names.length)};
+}
+function readTeams() {
+  teamSnapshot=localStorage.getItem(teamKey);
+  const items = teamSnapshot===null?[]:JSON.parse(teamSnapshot);
+  if (!Array.isArray(items)) throw Error('Sérült névsor');
+  return items.map(t=>{
+    if (!t || typeof t.title!=='string' || !Array.isArray(t.names) || t.names.length>maxPlayers ||
+        !t.names.every(n=>typeof n==='string')) throw Error('Sérült társaság');
+    const team=teamFrom(cleanName(t.title),t);
+    if(!team) throw Error('Érvénytelen névsor');
+    return team;
+  });
+}
+function teamMessage(message) {
+  const notice=modal.querySelector('#team-message');
+  notice.textContent=message;
+  notice.hidden=false;
+}
+function teamsDialog(message='') {
+  pendingTeam=null;
+  try {teams=readTeams()} catch {
+    return showModal('Társaságok','<p>A mentett társaságok nem olvashatók ebben a böngészőben. A játék mentés nélkül is működik.</p>',action('close','Vissza','back'));
+  }
+  const check=getPlayers(names);
+  const existing=teams.map(({title,names,looks},i)=>`<div class="saved-row">
+    <button class="load-team" data-act="load-team" data-index="${i}" aria-label="${safe(title)} betöltése, ${names.length} fő">
+      <span class="faces">${looks.slice(0,3).map(id=>avatar(id,36)).join('')}</span>
+      <span class="team-details"><b>${safe(title)}</b><small>${names.length} fő · ${safe(names.join(', '))}</small></span>${icon('arrow',18)}
+    </button>
+    <button class="delete-team" data-act="delete-team" data-index="${i}" aria-label="${safe(title)} törlése">${icon('bin',18)}</button>
+  </div>`).join('');
+  const body=existing?`<h3>Mentett névsorok</h3><div class="team-list">${existing}</div>`:
+    `<div class="first-team">${art('players',60)}<p>Mentsd el a csapatotokat, hogy legközelebb egy koppintással betölthesd!</p></div>`;
+  const input=check.error?`<p class="mini-note">${safe(check.error)} Ezután elmentheted a névsort.</p>${action('close','Vissza a nevekhez','back','secondary')}`:
+    `<label for="team-title">Jelenlegi névsor mentése · ${check.names.length} fő</label>
+    <div class="team-save">
+      <input id="team-title" maxlength="${maxLength}" placeholder="Pl. Haverok" autocomplete="off" enterkeyhint="done" value="${safe(currentTeam)}">
+      <button class="btn secondary" data-act="save-team">${icon('save',19)}Mentés</button>
+    </div>`;
+  showModal('Társaságok',body,`<p id="team-message" role="status" hidden></p>${input}
+    <p class="mini-note">A nevek, a sorrend és az avatárok csak ebben a böngészőben maradnak meg.</p>`,'teams');
+  if (message) teamMessage(message);
+}
+function writeTeams(next,success) {
+  try {
+    if(localStorage.getItem(teamKey)!==teamSnapshot){
+      teamsDialog('A lista egy másik lapon megváltozott. Ellenőrizd az új névsort!');
+      return;
+    }
+    localStorage.setItem(teamKey,JSON.stringify(next));
+  } catch {
+    teamMessage('Nem sikerült menteni. Ellenőrizd a böngésző helyi tárhelyét!');
+    return;
+  }
+  success();
+}
+function loadTeam(index) {
+  const t=teams[index];
+  names=[...t.names];
+  looks=[...t.looks];
+  currentTeam=t.title;
+  saveNames();
+  dismiss();
+  renderNames();
+  stage.querySelector('.namelist').scrollTop=0;
+}
+function confirmTeam(index,team=null) {
+  pendingTeam={index,team};
+  const old=teams[index];
+  const msg=team?'A korábban mentett névsort és az avatárokat lecseréled a mostaniakra.':'A mentett névsor törlődik erről az eszközről. Az aktuális névsor megmarad.';
+  showModal(team?'Névsor frissítése?':'Törlöd a társaságot?',
+    `<h3>${safe(old.title)}</h3><p>${safe(old.names.join(', '))}</p><p>${msg}</p>`,
+    '<p id="team-message" role="alert" hidden></p>'+action('confirm-team',team?'Frissítés':'Törlés',team?'save':'bin',team?'secondary':'primary')+
+      action('teams','Mégse','','text'),'confirm-team');
+}
+function saveTeam() {
+  const input=modal.querySelector('#team-title');
+  const title=cleanName(input.value);
+  if (!title) {
+    input.focus();
+    return teamMessage('Adj nevet a társaságnak!');
+  }
+  const team=teamFrom(title,{names,looks});
+  if (!team) return teamMessage('Ellenőrizd a játékosok neveit!');
+  const existing=teams.findIndex(t=>t.title.toLocaleLowerCase('hu')===title.toLocaleLowerCase('hu'));
+  if(existing>=0) return confirmTeam(existing,team);
+  writeTeams([team,...teams],()=>{
+    currentTeam=title;
+    teamsDialog('A társaságot elmentettük.');
+  });
+}
+function applyTeamChange() {
+  if(!pendingTeam) return;
+  const {index,team}=pendingTeam;
+  const next=teams.slice();
+  if (team) next[index]=team;
+  else next.splice(index,1);
+  writeTeams(next,()=>{
+    if (team) currentTeam=team.title;
+    else if(currentTeam===teams[index].title) currentTeam='';
+    teamsDialog(team?'A névsort frissítettük.':'A társaságot töröltük.');
+  });
 }
 
 const stage = document.querySelector('#stage');
@@ -1908,19 +2421,22 @@ try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
 try { groupNames = JSON.parse(sessionStorage.getItem(key)); } catch {}
 let groups = restoreGroups(saved);
 let used = Array.isArray(saved?.used) ? saved.used.filter(w => wordIndex.has(w) && !adultWords.has(w)) : [];
-let names = Array.isArray(groupNames) ? groupNames.filter(n=>typeof n==='string').slice(0,maxPlayers).map(cleanName) : [];
+// A régi verzió a böngészőlapon egyszerű névlistát tárolt.
+const previousNames = Array.isArray(groupNames) ? groupNames : groupNames?.names;
+let names = Array.isArray(previousNames) ? previousNames.filter(n=>typeof n==='string').slice(0,maxPlayers).map(cleanName) : [];
+let looks = fillLooks(groupNames?.looks, names.length);
 let round = null;
 let view = 'home';
 let draft = null;
 let press = null;
 let dealtAt = -Infinity;
 
-// A nevek csak az aktuális böngészőlapon maradnak meg. A szerepek nem kerülnek tárhelyre.
+// A játékállapotban nincsenek szerepek, és a felnőtt témát sem mentjük.
 function save() {
-  try { localStorage.setItem(key, JSON.stringify({edition:3,groups:groups.filter(g=>g!==adultGroup),used:used.filter(w=>!adultWords.has(w))})); } catch {}
+  try { localStorage.setItem(key, JSON.stringify({edition:4,groups:groups.filter(g=>g!==adultGroup),used:used.filter(w=>!adultWords.has(w))})); } catch {}
 }
 function saveNames() {
-  try { sessionStorage.setItem(key,JSON.stringify(names)); } catch {}
+  try { sessionStorage.setItem(key,JSON.stringify({names,looks})); } catch {}
 }
 function topbar() {
   guide.dataset.act = view === 'home' ? 'help' : 'quit';
@@ -1942,7 +2458,7 @@ function action(act, label, glyph = '', variant = 'primary', extra = '') {
 
 function home() {
   round = null;
-  while (names.length<minPlayers) names.push('');
+  syncPlayers();
   mount('home', `
     <div class="brand">
       <h1><span class="sr">Imposztor</span><button class="mascot" type="button" aria-label="Kalapemelés" data-act="tip">${hero}</button></h1>
@@ -1951,7 +2467,10 @@ function home() {
     <section class="sheet setup" aria-labelledby="team">
       <div class="title-row"><h2 id="team">Kik játszanak?</h2><span class="number">3–20 fő</span></div>
       <div class="namelist"></div>
-      <button class="add" data-act="add">${icon('plus',20)}Játékos hozzáadása</button>
+      <div class="roster-actions">
+        <button class="add" data-act="add" aria-label="Játékos hozzáadása">${icon('plus',19)}<span>Játékos<span class="wide-copy"> hozzáadása</span></span></button>
+        <button class="team-button" data-act="teams">${art('players',26)}Társaságok</button>
+      </div>
       <p id="error" role="alert" hidden></p>
       ${action('start','Szerepek kiosztása','play')}
     </section>`);
@@ -1961,7 +2480,9 @@ function renderNames(focus = -1) {
   const box = stage.querySelector('.namelist');
   const top = box.scrollTop;
   box.innerHTML = names.map((value,i)=>`<div class="name-field" style="--n:${Math.min(i,4)}">
-      ${avatar(i)}
+      <button class="avatar-choice" data-act="avatar" data-index="${i}" aria-label="${i+1}. játékos avatárja · ${avatarLabels[looks[i]]}" title="Avatár választása">
+        ${avatar(looks[i])}<span>${icon('pencil',11)}</span>
+      </button>
       <input type="text" data-name="${i}" value="${safe(value)}" placeholder="${i+1}. játékos neve"
         aria-label="${i+1}. játékos neve" maxlength="${maxLength}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next">
       ${names.length>minPlayers?`<button data-act="remove" data-index="${i}" aria-label="${i+1}. játékos törlése">${icon('x',20)}</button>`:''}
@@ -1981,6 +2502,7 @@ function focusName(i) {
 function addName() {
   if (names.length===maxPlayers) return;
   names.push('');
+  syncPlayers();
   renderNames(names.length-1);
 }
 function warn(msg) {
@@ -2013,8 +2535,13 @@ stage.addEventListener('paste', event => {
   const i = +event.target.dataset.name;
   const pending = [...names.slice(0,i),...lines,...names.slice(i+1).filter(v=>v.trim())];
   if (pending.length>maxPlayers) return warn('Legfeljebb 20 nevet adhatsz meg.');
+  // A névvel együtt mozogjon a kép is, amikor középre illesztünk be.
+  const tail=looks.slice(i+1).filter((_,j)=>names[i+1+j].trim());
+  const extra=looks.slice(i+1).filter((_,j)=>!names[i+1+j].trim());
+  const inserted=Array.from({length:lines.length-1},(_,j)=>extra[j]);
+  looks=[...looks.slice(0,i+1),...inserted,...tail];
   names=pending;
-  while (names.length<minPlayers) names.push('');
+  syncPlayers();
   saveNames();
   renderNames(i+lines.length-1);
 });
@@ -2023,17 +2550,20 @@ function showModal(title, body, foot, kind = '') {
   modal.className = 'sheet ' + kind;
   modal.innerHTML = `<div class="modal-head"><h2 id="modal-title">${title}</h2><button class="tool square close" data-act="close" aria-label="Bezárás">${icon('x')}</button></div>
     <div class="scroll">${body}</div><div class="foot">${foot}</div>`;
-  modal.showModal();
+  if (!modal.open) modal.showModal();
+  else modal.querySelector('.close').focus({preventScroll:true});
   modal.querySelector('.scroll').scrollTop = 0;
 }
 function dismiss() {
   modal.close();
   modal.replaceChildren();
   draft = null;
+  pendingTeam = null;
 }
 function rules() {
   const rows = [
     ['players','Írjátok be a neveket!', 'Haladjatok ülésrendben. Elég egy telefon 3–20 játékosnak. A teljes névsort egyszerre is beilleszthetitek, vesszőkkel vagy soronként elválasztva.'],
+    ['players','Válasszatok avatárt!', 'Koppints a név melletti arcra. A Társaságok gombbal a névsort és az avatárokat is elmentheted ezen az eszközön.'],
     ['cards','Adjátok körbe a telefont!', 'Ha a nevedet látod, tartsd nyomva a kártyát. Engedd el, hogy eltűnjön a titok, aztán koppints a kártya alatti piros gombra.'],
     ['spy','Valaki blöfföl','Minden körben egyenlő eséllyel sorsoljuk ki az imposztort. Akár többször egymás után is lehetsz te! A feladvány egyetlen szó vagy egy tulajdonnév. Ha a többiek a „mozi” szót látják, az imposztor csak a „sötét” segédszót kapja.'],
     ['cards','Ismeretlen a szó?', 'A kártya elengedése után jelöld be a névtelen szócserét, majd add tovább a telefont. A kérésed csak a kiosztás végén lép életbe. Új szót és új szerepeket kaptok, a kérő neve titokban marad.'],
@@ -2049,10 +2579,13 @@ function groupOption(i) {
 function groupsDialog() {
   draft = new Set(groups);
   const featured=standardGroups.filter(i=>packs[i].featured);
-  const rest=standardGroups.filter(i=>!packs[i].featured);
+  const fresh=standardGroups.filter(i=>packs[i].fresh);
+  const rest=standardGroups.filter(i=>!packs[i].featured&&!packs[i].fresh);
   showModal('Kategóriák',`<div class="batch"><button data-act="all">Mind (18+ nélkül)</button><button data-act="none">Kijelölés törlése</button></div>
     <div class="groups">
-      <h3>Új témák</h3>${featured.map(groupOption).join('')}${groupOption(adultGroup)}
+      <p class="odds">Minden kijelölt témát ugyanakkora eséllyel húztok.</p>
+      <h3>Új témák</h3>${fresh.map(groupOption).join('')}
+      <h3>Kiemelt témák</h3>${featured.map(groupOption).join('')}${groupOption(adultGroup)}
       <h3>További témák</h3>${rest.map(groupOption).join('')}
     </div>`,
     action('save-groups','Mentés','check'), 'chooser');
@@ -2062,7 +2595,8 @@ function refreshGroups() {
   modal.querySelectorAll('[data-act="group"]').forEach(btn => btn.setAttribute('aria-pressed',draft.has(+btn.dataset.index)));
   const apply = modal.querySelector('[data-act="save-groups"]');
   apply.disabled = !draft.size;
-  apply.textContent = draft.size ? 'Mentés · ' + [...draft].reduce((n,i)=>n+packs[i].words.length,0) + ' feladvány' : 'Válassz kategóriát!';
+  const count=[...draft].reduce((n,i)=>n+packs[i].words.length,0);
+  apply.textContent = draft.size ? 'Mentés · ' + count.toLocaleString('hu-HU') + ' feladvány' : 'Válassz kategóriát!';
 }
 function newRound(redeal=false) {
   const num = round ? round.number + (redeal?0:1) : 1;
@@ -2072,6 +2606,7 @@ function newRound(redeal=false) {
     focusName(checked.index);
     return;
   }
+  looks = checked.indices.map(i=>looks[i]);
   names = checked.names;
   saveNames();
   const picked = drawWord(groups, used);
@@ -2089,7 +2624,7 @@ function handover() {
   mount('cards',`<section class="sheet board">
     <div class="overline"><span>${round.number}. kör</span><span>${i+1} / ${names.length} játékos</span></div>
     ${progress(i)}
-    <div class="your-turn"><small>A telefont most ő kapja</small><h2>${avatar(i,48)}<span>${safe(names[i])}</span></h2></div>
+    <div class="your-turn"><small>A telefont most ő kapja</small><h2>${avatar(looks[i],48)}<span>${safe(names[i])}</span></h2></div>
     <button class="secret" id="secret" aria-label="Kártya felfedése nyomva tartással" type="button" aria-pressed="false">
       <span class="cover">${art('lock',68)}<strong>Titkos kártya</strong><small>Csak te nézd!</small></span>
       <span class="face" aria-live="polite"></span>
@@ -2199,7 +2734,7 @@ function done() {
     ${art('players',90)}
     <h2>Mindenki megvan!</h2>
     <p>Az első utalást ő mondja</p>
-    <b class="strip">${avatar(first,40)}<span>${safe(names[first])}</span></b>
+    <b class="strip">${avatar(looks[first],40)}<span>${safe(names[first])}</span></b>
     <div class="direction ${right?'right':'left'}">${icon(right?'arrow':'back',27)}${right?'Jobbra':'Balra'} haladjatok!</div>
     <p>Tegyétek le a telefont, és mondjatok sorban egy-egy utalást. Szavazzatok szóban!</p>
     ${action('again','Új kör','repeat')}
@@ -2211,6 +2746,12 @@ document.addEventListener('visibilitychange', () => {if (document.hidden) hideSe
 window.addEventListener('pagehide',hideSecret);
 window.addEventListener('blur',hideSecret);
 document.addEventListener('keydown',e=>{ if (e.key==='Escape') hideSecret(); });
+modal.addEventListener('keydown',e=>{
+  if(e.target.id==='team-title' && e.key==='Enter' && !e.isComposing && !e.repeat){
+    e.preventDefault();
+    saveTeam();
+  }
+});
 modal.addEventListener('cancel', event => {event.preventDefault(); dismiss();});
 modal.addEventListener('click', event => {
   if (event.target !== modal) return;
@@ -2234,8 +2775,15 @@ document.addEventListener('click', event => {
       break;
     case 'home': if (modal.open) dismiss(); home(); break;
     case 'add': addName(); break;
+    case 'avatar': picker(idx); break;
+    case 'pick': pickLook(idx); break;
+    case 'teams': teamsDialog(); break;
+    case 'load-team': loadTeam(idx); break;
+    case 'save-team': saveTeam(); break;
+    case 'delete-team': confirmTeam(idx); break;
+    case 'confirm-team': applyTeamChange(); break;
     case 'remove':
-      if (names.length>minPlayers) {names.splice(idx,1); saveNames(); renderNames();}
+      if (names.length>minPlayers) {names.splice(idx,1); looks.splice(idx,1); saveNames(); renderNames();}
       break;
     case 'groups': groupsDialog(); break;
     case 'none': draft.clear(); refreshGroups(); break;
