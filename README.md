@@ -20,13 +20,21 @@ A kártya elengedése után válaszd a **Névtelen szócserét kérek** lehetős
 
 Egy vagy több kérés esetén a kiosztás végén koppintsatok az **Újraosztás** gombra. A kör száma és a névsor megmarad, a feladvány megváltozik, és új sorsolás dönti el a szerepeket, a kezdőt és az irányt.
 
-## 50 kategória és 10 000 feladvány
+## Avatárok és mentett társaságok
 
-Alapból 9800 feladvány közül húztok. A **Kategóriák** menüben választhattok többek között magyar mémeket és netes arcokat, magyar és külföldi zenészeket, rappereket, focistákat, más sportolókat, autómárkákat és modelleket.
+A név melletti arcra koppintva 24 rajzolt figura közül választhatsz. A számozott képek már más játékosokhoz tartoznak. Ha ilyenre koppintasz, a két játékos avatárt cserél. A kép a privát kártyán és a kezdőjátékos neve mellett is megjelenik.
+
+A **Társaságok** menüben adj nevet a kitöltött névsornak, majd koppints a **Mentés** gombra. A nevek, a sorrend és az avatárok így együtt maradnak. Legközelebb elég a mentett társaság nevére koppintani. Ugyanazzal a névvel újra mentve frissítheted a listát. A módosítás és a törlés előtt a játék megerősítést kér.
+
+## 61 kategória és 12 000 feladvány
+
+Alapból 11 800 feladvány közül húztok. A **Kategóriák** menüben többek között szlengszavakat, filmeket és sorozatokat, zenei témákat, retró emlékeket, magyar ételeket, focistákat vagy autómárkákat is választhattok.
+
+Minden kiválasztott témának ugyanakkora az esélye. Ha például csak a **Hangok és zajok** és az **Autómárkák és modellek** van kijelölve, a játék 50–50 százalékos eséllyel választ közülük. Ezután a kisorsolt kategóriából húz egy még nem látott feladványt. Ha elfogy egy kategória, csak abban kezdődik új sorozat. Két egymást követő húzáskor nem jön ugyanaz a szó.
 
 A **18+ · Pikáns poénok** kategória további 200 feladványt tartalmaz. Ezt külön kapcsolhatjátok be. A **Mind (18+ nélkül)** gomb és az oldal újratöltése kikapcsolja.
 
-A feladvány egyetlen szó vagy egy tulajdonnév. A nevek több szóból is állhatnak, például „Petőfi Sándor”, „Rio de Janeiro” vagy „Toyota Supra”. A segédszó mindig egyetlen szó. A kiválasztott témákon belül addig nem tér vissza egy feladvány, amíg az összes többit nem láttátok.
+A feladvány egyetlen szó vagy egy tulajdonnév. A nevek és a címek több szóból is állhatnak, például „Petőfi Sándor”, „Rio de Janeiro” vagy „Vissza a jövőbe”. A segédszó mindig egyetlen szó.
 
 A kezdőképernyőn a kalapos figura pislog és az érintés irányába néz. Koppints rá, hogy megemelje a kalapját! A készülék csökkentett mozgás beállításával az animációk kikapcsolnak.
 
@@ -34,6 +42,6 @@ A kezdőképernyőn a kalapos figura pislog és az érintés irányába néz. Ko
 
 A teljes játék az `index.html` fájlban van, a betűtípusokkal és az animációkkal együtt. Letöltés után közvetlenül megnyitható egy modern böngészőben.
 
-A nevek az aktuális böngészőlapon maradnak. A normál témák kiválasztását és a már kihúzott szavaikat a játék a böngésző helyi tárhelyén őrzi, ha ezt engedélyezed. A felnőtt kategória beállítása és előzményei csak az oldal újratöltéséig élnek. A játék a neveket, a kártyákat és a cserekéréseket nem küldi szerverre. A kör frissítéskor megszakad. A kártyák elrejtése a véletlen betekintés ellen véd.
+A névsor alapból csak az aktuális böngészőlapon marad meg. A külön elmentett társaságokat ugyanebben a böngészőben más is be tudja tölteni, aki használja a készüléket. A böngésző webhelyadatainak törlésével a mentések is elvesznek. A normál témák kiválasztását és a már kihúzott szavaikat a játék a böngésző helyi tárhelyén őrzi, ha ezt engedélyezed. A felnőtt kategória beállítása és előzményei csak az oldal újratöltéséig élnek. A játék a neveket, a kártyákat és a cserekéréseket nem küldi szerverre. A kör frissítéskor megszakad. A kártyák elrejtése a véletlen betekintés ellen véd.
 
 A beágyazott DM Sans betűtípus SIL Open Font License 1.1 licencét a HTML tartalmazza.
