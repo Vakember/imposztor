@@ -8,15 +8,21 @@ Magyar társasjáték 3–20 főnek, egyetlen telefonon. Elég beírni a neveket
 
 1. Írjátok be a neveket ülésrendben, majd nyomjátok meg a **Játék indítása** gombot. A névsort egyszerre is beilleszthetitek, sorokkal vagy vesszőkkel tagolva.
 2. Adjátok körbe a telefont. Ha te jössz, tartsd nyomva a kártyát. Amint elengeded, a szó eltűnik. Koppints az **Add tovább** gombra. Az utolsó játékos a **Kész** gombot látja.
-3. Egyikőtök az imposztor. Ha a többiek szava „mozi”, ő csak a „sötét” segédszót kapja. Úgy kell tennie, mintha tudná a titkos szót.
+3. Egyikőtök az imposztor. Ha a többiek szava „mozi”, ő például a „hétvége” segédszót kaphatja. Úgy kell tennie, mintha tudná a titkos szót.
 4. A telefon megmutatja, ki kezd, és merre haladjatok. Mondjatok sorban egy-egy kapcsolódó szót, például „jegy”. A saját szavatokat tartsátok titokban! Beszéljétek meg, ki gyanús, és szavazzatok szóban. Nincs időkorlát.
 5. Az **Új kör** gombbal ugyanazzal a névsorral játszhattok tovább.
 
 A játék minden körben egymástól függetlenül sorsolja ki az imposztort, a kezdőt és a haladási irányt. Mindenkinek azonos az esélye, így ugyanaz a játékos akár többször egymás után is lehet imposztor.
 
+## Mennyit tud az imposztor?
+
+Az imposztor egyetlen laza utalást lát. A „hétvége” például a mozi, az állatkert és a strand mellett is előfordulhat. Így a többiek utalásaiból kell rájönnie, miről beszélnek.
+
+Mindkét szótárban minden feladványhoz legalább három segédszó tartozik, és az adott témán belül mindegyik legalább hat feladványnál előfordulhat. A játék osztáskor választ közülük egyet. Ha újra megnézed a kártyát, ugyanazt látod. Az előző kör tippjét a játék kihagyja az új sorsolásból.
+
 ## Témák
 
-- A **Könnyű** válogatásban minden feladvány és minden segédszó egyetlen szó. Ilyen pár például az „alma” és a „piros”, a „pizza” és a „sajt” vagy a „strand” és a „nyár”. A frissítés után korábbi játékosként is ezzel kezdtek.
+- A **Könnyű** válogatásban minden feladvány és minden segédszó egyetlen szó. A könnyítés a titkos szavakra vonatkozik. Az imposztor itt is csak egy laza utalást kap.
 - A **Témák → Teljes szótár** menüben elérhető a bővebb kínálat is. Összesen 61 kategória és 12 026 feladvány van, köztük a könnyű válogatás összes szava. A nevek és a címek több szóból is állhatnak. A segédszó mindig egyszavas.
 - A teljes szótár 11 826 normál feladványt és 200 külön bekapcsolható, felnőtteknek szóló feladványt tartalmaz. A **Mind (18+ nélkül)** gomb és az oldal újratöltése kikapcsolja a felnőtt témát.
 
