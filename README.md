@@ -2,13 +2,13 @@
 
 [**Játék indítása**](https://vakember.github.io/imposztor/)
 
-Magyar társasjáték 3–20 főnek, egyetlen telefonon. Elég beírni a neveket. A játék **1000 könnyű szóval** indul, 15 hétköznapi témában.
+Magyar társasjáték 3–20 főnek, egyetlen telefonon. Elég beírni a neveket. A játék **1032 könnyű szóval** indul, 15 hétköznapi témában.
 
 ## Hogyan játsszatok?
 
 1. Írjátok be a neveket ülésrendben, majd nyomjátok meg a **Játék indítása** gombot. A névsort egyszerre is beilleszthetitek, sorokkal vagy vesszőkkel tagolva.
 2. Adjátok körbe a telefont. Ha te jössz, tartsd nyomva a kártyát. Amint elengeded, a szó eltűnik. Koppints az **Add tovább** gombra. Az utolsó játékos a **Kész** gombot látja.
-3. Egyikőtök az imposztor. Ha a többiek szava „mozi”, ő például a „hétvége” segédszót kaphatja. Úgy kell tennie, mintha tudná a titkos szót.
+3. Egyikőtök az imposztor. Ha a többiek szava „mozi”, ő például a „épület” segédszót kaphatja. Úgy kell tennie, mintha tudná a titkos szót.
 4. A telefon megmutatja, ki kezd, és merre haladjatok. Mondjatok sorban egy-egy kapcsolódó szót, például „jegy”. A saját szavatokat tartsátok titokban! Beszéljétek meg, ki gyanús, és szavazzatok szóban. Nincs időkorlát.
 5. Az **Új kör** gombbal ugyanazzal a névsorral játszhattok tovább.
 
@@ -16,7 +16,7 @@ A játék minden körben egymástól függetlenül sorsolja ki az imposztort, a 
 
 ## Mennyit tud az imposztor?
 
-Az imposztor egyetlen laza utalást lát. A „hétvége” például a mozi, az állatkert és a strand mellett is előfordulhat. Így a többiek utalásaiból kell rájönnie, miről beszélnek.
+Az imposztor egyetlen laza utalást lát. Az „épület” például a mozi, a színház és a múzeum mellett is előfordulhat. Így a többiek utalásaiból kell rájönnie, miről beszélnek.
 
 Mindkét szótárban minden feladványhoz legalább három segédszó tartozik. A játék osztáskor választ közülük egyet. Ha újra megnézed a kártyát, ugyanazt látod. Az előző kör tippjét a játék kihagyja az új sorsolásból.
 
