@@ -18,7 +18,7 @@ A játék minden körben egymástól függetlenül sorsolja ki az imposztort, a 
 
 Az imposztor egyetlen laza utalást lát. A „hétvége” például a mozi, az állatkert és a strand mellett is előfordulhat. Így a többiek utalásaiból kell rájönnie, miről beszélnek.
 
-Mindkét szótárban minden feladványhoz legalább három segédszó tartozik, és az adott témán belül mindegyik legalább hat feladványnál előfordulhat. A játék osztáskor választ közülük egyet. Ha újra megnézed a kártyát, ugyanazt látod. Az előző kör tippjét a játék kihagyja az új sorsolásból.
+Mindkét szótárban minden feladványhoz legalább három segédszó tartozik. A játék osztáskor választ közülük egyet. Ha újra megnézed a kártyát, ugyanazt látod. Az előző kör tippjét a játék kihagyja az új sorsolásból.
 
 ## Témák
 

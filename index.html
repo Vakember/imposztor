@@ -730,7 +730,7 @@ dialog::backdrop {background:#19152278;backdrop-filter:blur(4px)}
   'use strict';
   (() => {
 // Egyszavas, laza utalások. Minden sor egy választható készlet.
-// Minden utalás legalább hat szóhoz illik az adott témán belül.
+// A segédszavak több feladványhoz is kapcsolódhatnak.
 const hintSets = `
 Otthon Gondozás Figyelem Család
 Udvar Reggel Vidék Zaj
@@ -3431,6 +3431,23 @@ Vásárlás~1320~14~650
     return {word,hints:hintSets[group]};
   })
 }));
+
+// Hétköznapi, több megoldásra is illő tulajdonságok.
+const betterHints = [
+  ["Alma Körte Barack Szilva Cseresznye Meggy", ["Gyümölcs", "Fa", "Termés"]],
+  ["Banán Narancs Mandarin Citrom Kivi Mangó Ananász", ["Gyümölcs", "Héj", "Vitamin"]],
+  ["Szőlő Eper Málna Dinnye", ["Gyümölcs", "Édes", "Lédús"]],
+  ["Zsiráf Elefánt Zebra Oroszlán Tigris Orrszarvú Víziló Gepárd", ["Állat", "Vad", "Állatkert"]],
+  ["Kutya Macska Hörcsög Nyúl Aranyhal Papagáj", ["Állat", "Kedvenc", "Gondozás"]]
+];
+for (const [list, hints] of betterHints) {
+  const names = new Set(list.split(' '));
+  for (const pack of [...packs, ...easyPacks]) {
+    for (const item of pack.words) {
+      if (names.has(item.word)) item.hints = hints.filter(h=>!item.word.toLocaleLowerCase('hu').includes(h.toLocaleLowerCase('hu')) && !h.toLocaleLowerCase('hu').includes(item.word.toLocaleLowerCase('hu')));
+    }
+  }
+}
 
 const minPlayers = 3;
 const maxPlayers = 20;
