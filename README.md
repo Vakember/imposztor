@@ -23,8 +23,8 @@ Mindkét szótárban minden feladványhoz legalább három segédszó tartozik. 
 ## Témák
 
 - A **Könnyű** válogatásban minden feladvány és minden segédszó egyetlen szó. A könnyítés a titkos szavakra vonatkozik. Az imposztor itt is csak egy laza utalást kap.
-- A **Témák → Teljes szótár** menüben elérhető a bővebb kínálat is. Összesen 61 kategória és 12 026 feladvány van, köztük a könnyű válogatás összes szava. A nevek és a címek több szóból is állhatnak. A segédszó mindig egyszavas.
-- A teljes szótár 11 826 normál feladványt és 200 külön bekapcsolható, felnőtteknek szóló feladványt tartalmaz. A **Mind (18+ nélkül)** gomb és az oldal újratöltése kikapcsolja a felnőtt témát.
+- A **Témák → Teljes szótár** menüben elérhető a bővebb kínálat is. Összesen 61 kategória és 12 040 feladvány van, köztük a könnyű válogatás összes szava. A nevek és a címek több szóból is állhatnak. A segédszó mindig egyszavas.
+- A teljes szótár 11 840 normál feladványt és 200 külön bekapcsolható, felnőtteknek szóló feladványt tartalmaz. A **Mind (18+ nélkül)** gomb és az oldal újratöltése kikapcsolja a felnőtt témát.
 
 Válasszatok témákat, majd koppintsatok a **Mentés** gombra. A két válogatás témáit külön jegyzi meg a játék. Az eddigi beállításaitokat a teljes szótárban találjátok.
 
