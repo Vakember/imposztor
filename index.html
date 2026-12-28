@@ -3463,6 +3463,56 @@ for (const [word,topic] of extraEasy) {
   easyPacks[topic].words.push({word:item.word,hints:item.hints});
 }
 
+
+// Egyenként javított, a feladványhoz ténylegesen kapcsolódó segédszavak.
+const semanticCorrections = {
+  'Tigris':['Állatkert','Ragadozó','Csíkos'],
+  'Lángos':['Étel','Olaj','Kerek'],
+  'Egér':['Állat','Rágcsáló','Kicsi'],
+  'Hal':['Állat','Víz','Uszony'],
+  'Fóka':['Állat','Víz','Tenger'],
+  'Páva':['Madár','Toll','Színes'],
+  'Strucc':['Madár','Toll','Futás'],
+  'Papagáj':['Madár','Toll','Színes'],
+  'Pék':['Foglalkozás','Sütés','Tészta'],
+  'Cukrász':['Foglalkozás','Sütemény','Konyha'],
+  'Pincér':['Foglalkozás','Vendég','Étterem'],
+  'Tó':['Víz','Természet','Part'],
+  'Patak':['Víz','Természet','Folyás'],
+  'Óvoda':['Gyerek','Nevelés','Játék'],
+  'Cirkusz':['Szórakozás','Sátor','Előadás'],
+  'Múzeum':['Kiállítás','Kultúra','Épület'],
+  'Kocsma':['Ital','Pult','Vendég'],
+  'Bukósisak':['Fej','Védelem','Motor'],
+  'Állatorvos':['Gyógyítás','Kedvenc','Foglalkozás'],
+  'Fék':['Jármű','Lassítás','Biztonság'],
+  'Furulya':['Zene','Fúvós','Hangszer'],
+  'Gereblye':['Kert','Szerszám','Levél'],
+};
+for(const pack of [...packs,...easyPacks]) for(const item of pack.words) {
+  if(semanticCorrections[item.word]) item.hints=semanticCorrections[item.word];
+}
+const newWords = [
+  ['Bundáskenyér',1,['Reggeli','Tojás','Serpenyő']],
+  ['Rántotthús',1,['Ebéd','Panír','Sütés']],
+  ['Rakottkrumpli',1,['Sütő','Réteg','Ebéd']],
+  ['Túróstészta',1,['Étel','Főzés','Tejföl']],
+  ['Káposztástészta',1,['Étel','Főzés','Bors']],
+  ['Horgászbot',9,['Víz','Fogás','Peca']],
+  ['Gumikacsa',46,['Fürdés','Játék','Sárga']],
+  ['Kiskutya',0,['Állat','Kölyök','Kedvenc']],
+  ['Buszjegy',8,['Utazás','Utas','Ellenőr']],
+  ['Focikapu',6,['Pálya','Labda','Háló']],
+  ['Macskakaja',0,['Kedvenc','Etetés','Tál']],
+  ['Légmatrac',9,['Strand','Felfújás','Víz']],
+  ['Autópályamatrica',8,['Útdíj','Utazás','Szélvédő']],
+  ['Gyümölcskosár',1,['Termés','Válogatás','Ajándék']]
+];
+for(const [word,group,hints] of newWords) {
+  if(packs.some(pack=>pack.words.some(item=>item.word.toLocaleLowerCase('hu')===word.toLocaleLowerCase('hu')))) throw Error('Ismétlődő szó: '+word);
+  packs[group].words.push({word,hints});
+}
+
 const minPlayers = 3;
 const maxPlayers = 20;
 const maxLength = 24;
@@ -3585,6 +3635,7 @@ function cardFor(round) {
   if (round.hand === round.spy) return {spy:true, text:round.hint};
   return {spy:false, text:round.word};
 }
+
 
 const shapes = {
   pencil: '<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1Zm10-10 4 4"/>',
