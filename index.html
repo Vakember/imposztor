@@ -608,6 +608,10 @@ dialog::backdrop {background:#19152278;backdrop-filter:blur(4px)}
   .teams .modal-head,.portraits-modal .modal-head {padding-block:10px}
   .portraits-modal .foot {padding-block:8px}
 }
+.topics {display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 6px}
+.topics button {background:var(--sheet);border:2px solid var(--ink);border-radius:20px;padding:8px 11px;font-size:14px;min-height:40px;transition:background .16s,transform .16s}
+.topics button[aria-pressed=true] {background:var(--green);box-shadow:1px 2px var(--ink);transform:translateY(-1px)}
+.topics button:active {transform:translateY(2px)}
 </style>
 </head>
 <body>
@@ -3513,6 +3517,26 @@ for(const [word,group,hints] of newWords) {
   packs[group].words.push({word,hints});
 }
 
+
+// Külön témák, a meglévő mentések témasorszámai változatlanok.
+const peopleHints = {"Anya": ["Otthon", "Gondoskodás", "Család"], "Apa": ["Család", "Otthon", "Gyerekkor"], "Nagymama": ["Látogatás", "Emlék", "Család"], "Nagypapa": ["Történet", "Család", "Látogatás"], "Testvér": ["Gyerekkor", "Rokonság", "Osztozás"], "Unokatestvér": ["Találkozó", "Rokonság", "Gyerekkor"], "Nagynéni": ["Látogatás", "Rokonság", "Ünnep"], "Nagybácsi": ["Család", "Látogatás", "Rokonság"], "Unoka": ["Generáció", "Család", "Látogatás"], "Ikerpár": ["Születés", "Hasonlóság", "Család"], "Keresztanya": ["Ünnep", "Szertartás", "Gyerek"], "Anyós": ["Esküvő", "Rokonság", "Ebéd"], "Após": ["Család", "Házasság", "Találkozás"], "Sógor": ["Házasság", "Rokonság", "Ünnep"], "Menyasszony": ["Ünnep", "Ruha", "Vendégek"], "Vőlegény": ["Ünnep", "Öltöny", "Vacsora"], "Koszorúslány": ["Ünnep", "Kíséret", "Ruha"], "Násznagy": ["Szertartás", "Ünnep", "Család"], "Dédnagymama": ["Emlék", "Család", "Generáció"], "Szomszéd": ["Köszönés", "Kerítés", "Lakás"], "Osztálytárs": ["Szünet", "Tábla", "Kirándulás"], "Munkatárs": ["Szünet", "Feladat", "Csapat"], "Lakótárs": ["Rezsi", "Konyha", "Kulcs"], "Barát": ["Bizalom", "Program", "Beszélgetés"], "Ismerős": ["Köszönés", "Találkozás", "Beszélgetés"], "Levelezőtárs": ["Távolság", "Üzenet", "Válasz"], "Példakép": ["Tisztelet", "Siker", "Utánzás"], "Hódoló": ["Figyelem", "Ajándék", "Bók"], "Rokon": ["Ünnep", "Család", "Találkozó"], "Kisbaba": ["Alvás", "Gondoskodás", "Sírás"], "Óvodás": ["Udvar", "Játék", "Mese"], "Kamasz": ["Változás", "Iskola", "Barátok"], "Felnőtt": ["Felelősség", "Döntés", "Munka"], "Nyugdíjas": ["Pihenés", "Életkor", "Tapasztalat"], "Vendég": ["Érkezés", "Kínálás", "Meghívás"], "Házigazda": ["Üdvözlés", "Kínálás", "Lakás"], "Látogató": ["Érkezés", "Belépés", "Fogadás"], "Idegen": ["Bemutatkozás", "Távolság", "Óvatosság"], "Járókelő": ["Utca", "Forgalom", "Járda"], "Keresztapa": ["Szertartás", "Család", "Gyerek"], "Dédnagypapa": ["Emlék", "Generáció", "Család"], "Dédunoka": ["Generáció", "Család", "Születés"], "Sógornő": ["Rokonság", "Házasság", "Ünnep"], "Meny": ["Család", "Házasság", "Látogatás"], "Vő": ["Házasság", "Család", "Ünnep"], "Mostohaanya": ["Mese", "Család", "Házasság"], "Mostohaapa": ["Házasság", "Család", "Otthon"], "Féltestvér": ["Rokonság", "Szülő", "Gyerekkor"], "Báty": ["Kor", "Család", "Testvér"], "Húg": ["Család", "Fiatalabb", "Testvér"], "Nővér": ["Idősebb", "Testvér", "Család"], "Öcs": ["Fiatalabb", "Család", "Testvér"], "Csecsemő": ["Gondoskodás", "Alvás", "Születés"], "Újszülött": ["Kórház", "Érkezés", "Takaró"], "Kisgyerek": ["Játék", "Mese", "Udvar"], "Kisdiák": ["Táska", "Szünet", "Ceruza"], "Évfolyamtárs": ["Vizsga", "Iskola", "Szünet"], "Csoporttárs": ["Feladat", "Egyetem", "Csapat"], "Vetélytárs": ["Verseny", "Kihívás", "Cél"], "Bálvány": ["Siker", "Csodálat", "Példakép"], "Beosztott": ["Feladat", "Munka", "Utasítás"], "Ügyfél": ["Időpont", "Várakozás", "Ügyintézés"], "Tulajdonos": ["Kulcs", "Jog", "Érték"], "Albérlő": ["Kulcs", "Költözés", "Szerződés"], "Főbérlő": ["Lakás", "Szerződés", "Kulcs"], "Utas": ["Jegy", "Csomag", "Indulás"], "Stoppos": ["Útszél", "Utazás", "Várakozás"], "Kiránduló": ["Hátizsák", "Ösvény", "Pihenő"], "Játékos": ["Szabály", "Kör", "Győzelem"], "Segítő": ["Támogatás", "Feladat", "Kedvesség"], "Bűntárs": ["Titok", "Terv", "Bizalom"], "Jegyes": ["Ígéret", "Ünnep", "Jövő"], "Élettárs": ["Otthon", "Kapcsolat", "Mindennapok"], "Házastárs": ["Otthon", "Ígéret", "Család"], "Férj": ["Házasság", "Család", "Otthon"], "Feleség": ["Házasság", "Család", "Otthon"], "Barátnő": ["Kapcsolat", "Program", "Bizalom"], "Ünnepelt": ["Ajándék", "Köszöntés", "Torta"], "Meghívott": ["Program", "Érkezés", "Ünnep"], "Elsős": ["Táska", "Kezdés", "Iskola"], "Végzős": ["Búcsú", "Vizsga", "Iskola"], "Kollégista": ["Szoba", "Tanulás", "Közösség"], "Tanítvány": ["Gyakorlás", "Fejlődés", "Figyelem"], "Mentor": ["Tanács", "Tapasztalat", "Segítség"], "Kezdő": ["Gyakorlás", "Tanulás", "Hiba"], "Profi": ["Tapasztalat", "Teljesítmény", "Gyakorlás"]};
+const actorHints = {"Robert Downey Jr.": ["Páncél", "Visszatérés", "Akció"], "Chris Hemsworth": ["Ausztrália", "Erő", "Kaland"], "Chris Evans": ["Pajzs", "Egyenruha", "Csapat"], "Tom Holland": ["Akrobatika", "Fiatal", "Kaland"], "Benedict Cumberbatch": ["Rejtély", "London", "Varázslat"], "Mark Ruffalo": ["Tudós", "Átváltozás", "Harag"], "Jeremy Renner": ["Célzás", "Küldetés", "Akció"], "Hugh Jackman": ["Ausztrália", "Izom", "Musical"], "Ryan Reynolds": ["Humor", "Maszk", "Kanada"], "Andrew Garfield": ["Magasság", "Kaland", "Színpad"], "Tobey Maguire": ["Fotó", "Hős", "Iskola"], "Willem Dafoe": ["Mosoly", "Gonosz", "Szerep"], "Joaquin Phoenix": ["Smink", "Dráma", "Díj"], "Heath Ledger": ["Kártya", "Mosoly", "Ausztrália"], "Christian Bale": ["Éjszaka", "Átalakulás", "Álarc"], "Robert Pattinson": ["Éjszaka", "Álarc", "Sápadt"], "Kristen Stewart": ["Erdő", "Szerelem", "Dráma"], "Taylor Lautner": ["Erdő", "Átváltozás", "Izom"], "Emma Stone": ["Tánc", "Zene", "Díj"], "Emma Roberts": ["Sikoly", "Sorozat", "Iskola"], "Anne Hathaway": ["Divat", "Palota", "Musical"], "Jennifer Lawrence": ["Verseny", "Nyíl", "Lázadás"], "Mila Kunis": ["Humor", "Balett", "Sorozat"], "Ashton Kutcher": ["Humor", "Sorozat", "Kamera"], "Megan Fox": ["Autó", "Akció", "Modell"], "Shia LaBeouf": ["Robot", "Autó", "Kaland"], "Vin Diesel": ["Csapat", "Sebesség", "Kopasz"], "Paul Walker": ["Verseny", "Utca", "Kormány"], "Jason Statham": ["Öltöny", "Üldözés", "Harc"], "Jason Momoa": ["Tenger", "Szakáll", "Trón"], "Gal Gadot": ["Harc", "Karkötő", "Modell"], "Henry Cavill": ["Köpeny", "Kard", "Erő"], "Ben Stiller": ["Múzeum", "Humor", "Utazás"], "Owen Wilson": ["Humor", "Autó", "Utazás"], "Jack Black": ["Zene", "Humor", "Iskola"], "Kevin Hart": ["Humor", "Színpad", "Kaland"], "Eddie Murphy": ["Hang", "Humor", "Rendőr"], "Chris Rock": ["Színpad", "Humor", "Mikrofon"], "Steve Carell": ["Iroda", "Főnök", "Humor"], "Ricky Gervais": ["Anglia", "Színpad", "Humor"], "Sacha Baron Cohen": ["Álruha", "Interjú", "Humor"], "Nicolas Cage": ["Kincs", "Kaland", "Motor"], "Liam Neeson": ["Telefon", "Mentés", "Akció"], "Gerard Butler": ["Csata", "Vezér", "Akció"], "Russell Crowe": ["Aréna", "Harc", "Dráma"], "Anthony Hopkins": ["Doktor", "Feszültség", "Díj"], "Samuel L. Jackson": ["Szemkötő", "Akció", "Csapat"], "Laurence Fishburne": ["Döntés", "Szemüveg", "Mentor"], "Orlando Bloom": ["Hajó", "Íj", "Kaland"], "Elijah Wood": ["Utazás", "Hegy", "Kaland"], "Ian McKellen": ["Szakáll", "Varázslat", "Színpad"], "Viggo Mortensen": ["Kard", "Trón", "Utazás"], "Sean Bean": ["Észak", "Kard", "Dráma"], "Peter Dinklage": ["Trón", "Tanács", "Sorozat"], "Emilia Clarke": ["Tűz", "Királynő", "Sorozat"], "Kit Harington": ["Tél", "Fal", "Kard"], "Pedro Pascal": ["Utazás", "Maszk", "Védelem"], "Jenna Ortega": ["Tánc", "Iskola", "Rejtély"], "Millie Bobby Brown": ["Képesség", "Barátok", "Rejtély"], "Bryan Cranston": ["Tanár", "Sivatag", "Sorozat"], "Aaron Paul": ["Lakókocsi", "Sivatag", "Sorozat"], "Bob Odenkirk": ["Öltöny", "Tárgyalás", "Sorozat"], "Cillian Murphy": ["Kalap", "Tudós", "Díj"], "Timothée Chalamet": ["Sivatag", "Édesség", "Kaland"], "Austin Butler": ["Zene", "Színpad", "Sivatag"], "Florence Pugh": ["Család", "Dráma", "Akció"], "Keira Knightley": ["Tenger", "Ruha", "Romantika"], "Helena Bonham Carter": ["Varázslat", "Jelmez", "Királyné"], "Rupert Grint": ["Barátság", "Iskola", "Sakk"], "Alan Rickman": ["Tanár", "Titok", "Hang"], "Maggie Smith": ["Iskola", "Kastély", "Tanár"], "Ralph Fiennes": ["Varázslat", "Hotel", "Gonosz"], "Daniel Craig": ["Öltöny", "Kaszinó", "Küldetés"], "Pierce Brosnan": ["Ügynök", "Sziget", "Zene"], "Sean Connery": ["Skócia", "Kaland", "Öltöny"], "Roger Moore": ["Küldetés", "Elegancia", "Autó"], "Jack Nicholson": ["Mosoly", "Hotel", "Feszültség"], "Jim Parsons": ["Tudomány", "Sorozat", "Kanapé"], "Kaley Cuoco": ["Szomszéd", "Sorozat", "Humor"], "Courteney Cox": ["Konyha", "Barátság", "Sorozat"], "David Schwimmer": ["Múzeum", "Barátság", "Sorozat"], "Matthew Perry": ["Humor", "Kávézó", "Barátság"], "Matt LeBlanc": ["Pizza", "Barátság", "Sorozat"], "Lisa Kudrow": ["Gitár", "Kávézó", "Barátság"], "Macaulay Culkin": ["Ünnep", "Csapda", "Repülőtér"], "Joe Pesci": ["Betörés", "Humor", "Bűnözés"], "Catherine O’Hara": ["Utazás", "Család", "Ünnep"], "Lindsay Lohan": ["Iker", "Iskola", "Humor"], "Amanda Seyfried": ["Sziget", "Zene", "Esküvő"], "Zac Efron": ["Kosárlabda", "Iskola", "Tánc"], "Vanessa Hudgens": ["Iskola", "Zene", "Tánc"], "Channing Tatum": ["Tánc", "Akció", "Humor"], "Blake Lively": ["Divat", "Sorozat", "Tenger"], "Penélope Cruz": ["Spanyolország", "Dráma", "Díj"], "Antonio Banderas": ["Kard", "Maszk", "Hang"], "Salma Hayek": ["Mexikó", "Festészet", "Dráma"], "Jet Li": ["Harc", "Gyorsaság", "Akció"], "Chuck Norris": ["Texas", "Harc", "Vicc"], "Jean-Claude Van Damme": ["Harc", "Rugalmasság", "Akció"], "Bruce Lee": ["Harc", "Sebesség", "Edzés"]};
+const famousHints = {"Petőfi Sándor": ["Tavasz", "Szabadság", "Vers"], "Arany János": ["Ballada", "Iskola", "Vers"], "József Attila": ["Vers", "Budapest", "Gyerekkor"], "Rubik Ernő": ["Színek", "Logika", "Forgatás"], "Leonardo DiCaprio": ["Hajó", "Díj", "Álom"], "Tom Hanks": ["Sziget", "Futás", "Utazás"], "Tom Cruise": ["Magasság", "Küldetés", "Repülés"], "Keanu Reeves": ["Döntés", "Öltöny", "Akció"], "Jim Carrey": ["Arc", "Humor", "Zöld"], "Johnny Depp": ["Kalap", "Smink", "Hajó"], "Will Smith": ["Űr", "Humor", "Zene"], "Dwayne Johnson": ["Izom", "Kaland", "Ring"], "Arnold Schwarzenegger": ["Gép", "Izom", "Jövő"], "Sylvester Stallone": ["Edzés", "Lépcső", "Küzdelem"], "Marilyn Monroe": ["Ruha", "Hollywood", "Szőke"], "Emma Watson": ["Könyv", "Iskola", "Varázslat"], "Jackie Chan": ["Akció", "Humor", "Ugrás"], "Charlie Chaplin": ["Kalap", "Csend", "Humor"], "Rowan Atkinson": ["Autó", "Humor", "Csend"], "Bud Spencer": ["Bab", "Erő", "Humor"], "Terence Hill": ["Kalap", "Humor", "Vadnyugat"], "Albert Einstein": ["Haj", "Tudomány", "Képlet"], "Isaac Newton": ["Esés", "Mozgás", "Tudomány"], "Steve Jobs": ["Bemutató", "Technika", "Garbó"], "Bill Gates": ["Számítógép", "Üzlet", "Program"], "Leonardo da Vinci": ["Mosoly", "Találmány", "Festmény"], "Vincent van Gogh": ["Sárga", "Csillag", "Festmény"], "Kleopátra": ["Palota", "Ókor", "Uralkodó"], "Napóleon": ["Csata", "Sziget", "Franciaország"], "Brad Pitt": ["Hollywood", "Harc", "Akció"], "Angelina Jolie": ["Kaland", "Akció", "Kincs"], "Morgan Freeman": ["Hang", "Börtön", "Narrátor"], "Bruce Willis": ["Karácsony", "Torony", "Akció"], "Jennifer Aniston": ["Kávézó", "Barátság", "Humor"], "Margot Robbie": ["Rózsaszín", "Baba", "Humor"], "Ryan Gosling": ["Autó", "Tánc", "Zene"], "Adam Sandler": ["Humor", "Golf", "Nyaralás"], "Kate Winslet": ["Tenger", "Hideg", "Szerelem"], "Daniel Radcliffe": ["Iskola", "Szemüveg", "Varázslat"], "Mucsi Zoltán": ["Humor", "Indulat", "Színház"], "Majka": ["Mikrofon", "Műsor", "Duett"], "Azahriah": ["Stadion", "Gitár", "Rajongók"], "Rúzsa Magdi": ["Verseny", "Színpad", "Hang"], "Curtis": ["Foci", "Szöveg", "Színpad"], "Lady Gaga": ["Ruha", "Zongora", "Film"], "Justin Bieber": ["Kanada", "Fiatal", "Rajongók"], "Michael Jackson": ["Tánc", "Kesztyű", "Ritmus"], "Elvis Presley": ["Haj", "Tánc", "Gitár"], "Madonna": ["Tánc", "Divat", "Színpad"], "Beyoncé": ["Tánc", "Koncert", "Csapat"], "Taylor Swift": ["Gitár", "Turné", "Karkötő"], "Ed Sheeran": ["Gitár", "Vörös", "Dalszerzés"], "Rihanna": ["Divat", "Sziget", "Sláger"], "Shakira": ["Tánc", "Foci", "Ritmus"], "Eminem": ["Gyorsaság", "Szöveg", "Film"], "Snoop Dogg": ["Lazaság", "Szöveg", "Amerika"], "Szoboszlai Dominik": ["Kapitány", "Anglia", "Pálya"], "Puskás Ferenc": ["Bal", "Arany", "Madrid"], "Cristiano Ronaldo": ["Ugrás", "Ünneplés", "Portugália"], "Lionel Messi": ["Bal", "Argentína", "Kapitány"], "Neymar": ["Csel", "Brazília", "Haj"], "Pelé": ["Legenda", "Brazília", "Trófea"], "Diego Maradona": ["Argentína", "Kéz", "Csel"], "Kylian Mbappé": ["Gyorsaság", "Franciaország", "Pálya"], "Erling Haaland": ["Szőke", "Erő", "Gól"], "Ronaldinho": ["Mosoly", "Csel", "Brazília"], "David Beckham": ["Divat", "Anglia", "Szabadrúgás"], "Usain Bolt": ["Rajt", "Gyorsaság", "Rekord"], "Michael Jordan": ["Cipő", "Ugrás", "Kosár"], "Serena Williams": ["Háló", "Testvér", "Ütő"], "Roger Federer": ["Fű", "Elegancia", "Háló"], "Michael Schumacher": ["Piros", "Sebesség", "Sisak"], "Lewis Hamilton": ["Divat", "Sebesség", "Anglia"], "Max Verstappen": ["Narancs", "Előzés", "Pálya"], "Hosszú Katinka": ["Víz", "Érem", "Edzés"], "Egerszegi Krisztina": ["Víz", "Olimpia", "Hát"], "LeBron James": ["Korona", "Palánk", "Amerika"], "Kobe Bryant": ["Lila", "Palánk", "Dobás"], "Mike Tyson": ["Ring", "Erő", "Tetoválás"], "Muhammad Ali": ["Kesztyű", "Ring", "Gyorsaság"], "Dancsó Péter": ["Videó", "Vélemény", "Humor"], "Nessaj": ["Játék", "Közvetítés", "Humor"]};
+const entries = obj=>Object.entries(obj).map(([word,hints])=>({word,hints}));
+packs[23].words=packs[23].words.filter(x=>!Object.hasOwn(peopleHints,x.word));
+packs[23].title='Érzések és kapcsolatok';
+const peopleId=packs.push({title:'Személyek',words:entries(peopleHints)})-1;
+const actorId=packs.push({title:'Filmsztárok',words:entries(actorHints)})-1;
+for(const p of packs) for(const x of p.words) if(Object.hasOwn(famousHints,x.word)) x.hints=famousHints[x.word];
+for(const p of easyPacks) p.words=p.words.filter(x=>!Object.hasOwn(peopleHints,x.word));
+const easyPerson=easyPacks.push({title:'Személyek',words:entries(peopleHints)})-1;
+const easyStar=easyPacks.push({title:'Hírességek',words:entries(famousHints).concat(entries(actorHints).slice(0,20))})-1;
+const topics={
+  easy:[[easyPerson],[easyStar],[7],[12],[8]],
+  full:[[peopleId],[26,actorId,31,32,33,34],[5],[31,32,15,54],[6,33,34]]
+};
+const topicTitles=['Személyek','Hírességek','Foglalkozások','Zene','Sport'];
+
 const minPlayers = 3;
 const maxPlayers = 20;
 const maxLength = 24;
@@ -3531,9 +3555,10 @@ const easyWords = new Set(easyPacks.flatMap(p=>p.words.map(item=>item.word)));
 function restoreDecks(saved) {
   const normal = Array.isArray(saved?.used) ? saved.used.filter(w=>wordIndex.has(w) && !adultWords.has(w)) : [];
   const easy = easyGroups.filter(i=>Array.isArray(saved?.easy) && saved.easy.includes(i));
+  if(!saved?.topics && easy.length===15) easy.push(easyPerson);
   const previous = Array.isArray(saved?.easyUsed) ? saved.easyUsed : normal;
   return {
-    easy: {packs:easyPacks, all:easyGroups, groups:easy.length ? easy : [...easyGroups], used:previous.filter(w=>easyWords.has(w))},
+    easy: {packs:easyPacks, all:easyGroups, groups:easy.length ? easy : easyGroups.filter(i=>i!==easyStar), used:previous.filter(w=>easyWords.has(w))},
     full: {packs, all:standardGroups, groups:restoreGroups(saved), used:normal}
   };
 }
@@ -3542,6 +3567,8 @@ function restoreDecks(saved) {
 // A 18+ csomag csak az adott betöltéskor, kézi kiválasztással kapcsolható be.
 function restoreGroups(saved) {
   const selected = standardGroups.filter(g=>Array.isArray(saved?.groups) && saved.groups.includes(g));
+  if(!saved?.topics && selected.includes(23)) selected.push(peopleId);
+  if(!saved?.topics && selected.includes(26)) selected.push(actorId);
   const previous = saved?.edition===3 ? 50 : !saved?.edition ? 30 : 0;
   if (!selected.length || (previous && standardGroups.every(g=>g>=previous||selected.includes(g)))) return [...standardGroups];
   return selected;
@@ -3923,7 +3950,7 @@ function save() {
   const {easy,full}=decks;
   try {
     localStorage.setItem(key, JSON.stringify({
-      edition:5, mode, easy:easy.groups, easyUsed:easy.used,
+      edition:5, topics:true, mode, easy:easy.groups, easyUsed:easy.used,
       groups:full.groups.filter(g=>g!==adultGroup), used:full.used.filter(w=>!adultWords.has(w))
     }));
   } catch {}
@@ -4075,6 +4102,7 @@ function groupsDialog() {
       <button data-act="full" aria-pressed="${mode==='full'}">Teljes szótár</button>
     </div>
     <p class="deck-note"></p>
+    <div class="topics" role="group" aria-label="Gyorsválasztás">${topicTitles.map((t,i)=>`<button data-act="topic" data-index="${i}" aria-pressed="false">${t}</button>`).join('')}</div>
     <div class="batch"><button data-act="all"></button><button data-act="none">Kijelölés törlése</button></div>
     <div class="groups"></div>`,
     action('save-groups','Mentés','check','primary','aria-live="polite"'), 'chooser');
@@ -4087,25 +4115,34 @@ function showGroups(next) {
     modal.querySelector('[data-act="'+id+'"]').setAttribute('aria-pressed',id===next);
   }
   modal.querySelector('.deck-note').textContent=easy
-    ? 'Hétköznapi szavak, sejtelmes tippek.'
-    : 'Az összes téma, nevekkel és nehezebb szavakkal is.';
+    ? 'Válassz egy témakört, vagy állítsd össze a listát lent.'
+    : 'Bővebb válogatás, ritkább nevekkel és nehezebb szavakkal.';
   modal.querySelector('[data-act="all"]').textContent=easy?'Mindet':'Mind (18+ nélkül)';
   const list=modal.querySelector('.groups');
-  if (easy) list.innerHTML=easyGroups.map(groupOption).join('');
-  else {
-    const featured=standardGroups.filter(i=>packs[i].featured);
-    const fresh=standardGroups.filter(i=>packs[i].fresh);
-    const rest=standardGroups.filter(i=>!packs[i].featured&&!packs[i].fresh);
-    list.innerHTML=`<h3>Új témák</h3>${fresh.map(groupOption).join('')}
-      <h3>Kiemelt témák</h3>${featured.map(groupOption).join('')}${groupOption(adultGroup)}
-      <h3>További témák</h3>${rest.map(groupOption).join('')}`;
-  }
-  modal.querySelector('.scroll').scrollTop=0;
+  const sections=easy ? [
+    ['Emberek',[easyPerson,easyStar,7]],
+    ['Mindennapok',[1,2,3,5,6,9,10,11,14]],
+    ['Természet és szabadidő',[0,4,8,12,13]]
+  ] : [
+    ['Személyek és hírességek',[peopleId,26,actorId,31,32,33,34,30,5]],
+    ['Film, zene és játék',[51,15,54,17,21,46,9,59,48]],
+    ['Otthon és mindennapok',[3,49,11,12,41,18,19,13,42,60,40]],
+    ['Ételek és italok',[1,2,20,53]],
+    ['Sport, utazás és közlekedés',[6,8,22,35,47,10,14,37,38,28,4]],
+    ['Természet és világűr',[0,7,39,57,45]],
+    ['Társaság és élmények',[23,44,24,16,25,55,43,50,56,27,58,29,52]],
+    ['Felnőtteknek',[adultGroup]]
+  ];
+  list.innerHTML=sections.map(([title,ids])=>`<h3>${title}</h3>${ids.map(groupOption).join('')}`).join('');
   refreshGroups();
 }
 function refreshGroups() {
   const current=draft[draft.mode];
   modal.querySelectorAll('[data-act="group"]').forEach(btn => btn.setAttribute('aria-pressed',current.has(+btn.dataset.index)));
+  modal.querySelectorAll('[data-act="topic"]').forEach(btn=>{
+    const ids=topics[draft.mode][+btn.dataset.index];
+    btn.setAttribute('aria-pressed',ids.length===current.size && ids.every(i=>current.has(i)));
+  });
   const apply = modal.querySelector('[data-act="save-groups"]');
   apply.disabled = !current.size;
   const count=[...current].reduce((n,i)=>n+decks[draft.mode].packs[i].words.length,0);
@@ -4301,6 +4338,7 @@ document.addEventListener('click', event => {
     case 'groups': groupsDialog(); break;
     case 'easy':
     case 'full': showGroups(b.dataset.act); break;
+    case 'topic': draft[draft.mode]=new Set(topics[draft.mode][idx]); refreshGroups(); break;
     case 'none': draft[draft.mode].clear(); refreshGroups(); break;
     case 'all': draft[draft.mode]=new Set(decks[draft.mode].all); refreshGroups(); break;
     case 'group': {
