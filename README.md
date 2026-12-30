@@ -2,15 +2,15 @@
 
 [**Játék indítása**](https://vakember.github.io/imposztor/)
 
-Magyar társasjáték 3–20 főnek, egyetlen telefonon. Elég beírni a neveket. A játék **1107 könnyű szóval** indul, 16 témában. A 17. könnyű téma a külön választható Hírességek.
+Magyar társasjáték 3–20 főnek, egyetlen telefonon. Elég beírni a neveket. A könnyű válogatás 1209 feladványt tartalmaz 16 témában.
 
-A **Témák** menüben a Személyek, Hírességek, Foglalkozások, Zene és Sport gombok lecserélik az aktuális kijelölést. Utána a listában további témákat is bepipálhattok.
+A **Témák** menüben az **Emberek** kategória együtt tartalmazza a hétköznapi személyeket, a hírességeket, a zenekarokat és a sportolókat. A **Kijelölés törlése** után egyetlen témát is kiválaszthattok.
 
 ## Hogyan játsszatok?
 
 1. Írjátok be a neveket ülésrendben, majd nyomjátok meg a **Játék indítása** gombot. A névsort egyszerre is beilleszthetitek, sorokkal vagy vesszőkkel tagolva.
 2. Adjátok körbe a telefont. Ha te jössz, tartsd nyomva a kártyát. Amint elengeded, a szó eltűnik. Koppints az **Add tovább** gombra. Az utolsó játékos a **Kész** gombot látja.
-3. Egyikőtök az imposztor. Ha a többiek szava „mozi”, ő például a „épület” segédszót kaphatja. Úgy kell tennie, mintha tudná a titkos szót.
+3. Egyikőtök az imposztor. Ha a többiek szava „mozi”, ő például a „program” segédszót kaphatja. Úgy kell tennie, mintha tudná a titkos szót.
 4. A telefon megmutatja, ki kezd, és merre haladjatok. Mondjatok sorban egy-egy kapcsolódó szót, például „jegy”. A saját szavatokat tartsátok titokban! Beszéljétek meg, ki gyanús, és szavazzatok szóban. Nincs időkorlát.
 5. Az **Új kör** gombbal ugyanazzal a névsorral játszhattok tovább.
 
@@ -18,17 +18,17 @@ A játék minden körben egymástól függetlenül sorsolja ki az imposztort, a 
 
 ## Mennyit tud az imposztor?
 
-Az imposztor egyetlen laza utalást lát. Az „épület” például a mozi, a színház és a múzeum mellett is előfordulhat. Így a többiek utalásaiból kell rájönnie, miről beszélnek.
+Az imposztor egyetlen laza utalást lát. A „program” például a mozi, a színház és a múzeum mellett is előfordulhat. Így a többiek utalásaiból kell rájönnie, miről beszélnek.
 
 Mindkét szótárban minden feladványhoz legalább három segédszó tartozik. A játék osztáskor választ közülük egyet. Ha újra megnézed a kártyát, ugyanazt látod. Az előző kör tippjét a játék kihagyja az új sorsolásból.
 
 ## Témák
 
-- A **Könnyű** válogatásban minden feladvány és minden segédszó egyetlen szó. A könnyítés a titkos szavakra vonatkozik. Az imposztor itt is csak egy laza utalást kap.
-- A **Témák → Teljes szótár** menüben elérhető a bővebb kínálat is. Összesen 63 kategória és 12 187 feladvány van, köztük a könnyű válogatás összes szava. A nevek és a címek több szóból is állhatnak. A segédszó mindig egyszavas.
+- A **Könnyű** válogatásban a nevek több szóból is állhatnak. A segédszó mindig egyetlen szó. A könnyítés a titkos szavakra vonatkozik. Az imposztor itt is csak egy laza utalást kap.
+- A **Témák → Teljes szótár** menüben elérhető a bővebb kínálat is. Összesen 23 kategória és 12 187 feladvány van, köztük a könnyű válogatás összes szava. A nevek és a címek több szóból is állhatnak. A segédszó mindig egyszavas.
 - A teljes szótár 11 987 normál feladványt és 200 külön bekapcsolható, felnőtteknek szóló feladványt tartalmaz. A **Mind (18+ nélkül)** gomb és az oldal újratöltése kikapcsolja a felnőtt témát.
 
-Válasszatok témákat, majd koppintsatok a **Mentés** gombra. A két válogatás témáit külön jegyzi meg a játék. Az eddigi beállításaitokat a teljes szótárban találjátok.
+Válasszatok témákat, majd koppintsatok a **Mentés** gombra. A két válogatás témáit külön jegyzi meg a játék. A korábbi kijelöléseket a játék átviszi az összevont témákra.
 
 Minden kijelölt témának ugyanakkora az esélye. A játék a kisorsolt témából húz egy még nem látott szót. Ha egy téma elfogy, csak abban indul új sorozat. Két egymást követő húzáskor nem jön ugyanaz a szó.
 
