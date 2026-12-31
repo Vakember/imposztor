@@ -608,6 +608,22 @@ dialog::backdrop {background:#19152278;backdrop-filter:blur(4px)}
   .teams .modal-head,.portraits-modal .modal-head {padding-block:10px}
   .portraits-modal .foot {padding-block:8px}
 }
+.modes[hidden]{display:none}
+.mode-tag.picture,.pic-toggle[aria-checked=true] i {background:var(--green)}
+.pic-toggle {width:100%;margin-top:11px;display:flex;align-items:center;text-align:left;gap:10px;padding:7px 3px;min-height:52px;font-size:17px;font-weight:800;line-height:1.15}
+.pic-toggle small {display:block;font-size:13px;font-weight:500;margin-top:3px;color:var(--muted)}
+.pic-sample {font-size:26px;transform:rotate(-9deg)}
+.pic-toggle i {width:49px;height:29px;flex:none;border:2px solid var(--ink);border-radius:24px;padding:3px;background:#e6dfd0;margin-left:auto;transition:background .18s}
+.pic-toggle i::after {display:block;content:"";width:19px;height:19px;background:white;border:2px solid var(--ink);border-radius:50%;box-sizing:border-box;transition:transform .18s}
+.pic-toggle[aria-checked=true] i::after {transform:translateX(20px)}
+.setup .pic-toggle~.primary {margin-top:9px}
+.secret .face.illustrated {gap:4px;container-type:size}
+.illustrated>small {display:none}
+.pic-role {font-size:15px;line-height:1.25;padding:3px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--green);font-weight:800}
+.pic-role.masked {background:var(--red)}
+.pictogram {font:normal 54px/1.12 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:clamp(38px,49cqh,94px);letter-spacing:normal}
+.secret .illustrated strong {font-size:22px;font-size:clamp(16px,min(18cqh,9cqw),32px);line-height:1.05}
+@media(max-height:700px),(max-width:365px){.pic-role{font-size:13px}.pic-toggle small{font-size:12px}.pic-toggle{margin-top:6px;gap:6px}}
 </style>
 </head>
 <body>
@@ -7250,7 +7266,7 @@ function drawFromDeck(decks, mode, random = Math.random) {
   deck.used = picked.used;
   // A közös szavakat mindkét válogatásban megjegyezzük, de egy kifogyott
   // téma újrakezdése ne törölje a másik válogatás előzményeit.
-  if (easyWords.has(picked.word)) {
+  if (mode!=='picture' && easyWords.has(picked.word)) {
     const other = mode==='easy' ? decks.full : decks.easy;
     other.used = other.used.filter(word=>word!==picked.word);
     other.used.push(picked.word);
@@ -7560,8 +7576,281 @@ const safe = value => String(value).replace(/[&<>"']/g, char =>
 let saved, groupNames;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
 try { groupNames = JSON.parse(sessionStorage.getItem(key)); } catch {}
+// A képes pakli csak előre összeállított, egyetlen jellel ábrázolható párokat tartalmaz.
+const pictures = new Map();
+const picturePacks = [];
+for(const row of `
+#Állatok
+Kutya🐶 Csont🦴 Labda⚽
+Macska🐱 Hal🐟 Tej🥛
+Egér🐭 Sajt🧀 Ház🏠
+Hörcsög🐹 Répa🥕 Alma🍎
+Nyúl🐰 Fű🌿 Répa🥕
+Róka🦊 Fa🌳 Hold🌙
+Medve🐻 Méz🍯 Hal🐟
+Panda🐼 Fa🌳 Levél🍃
+Koala🐨 Levél🍃 Fa🌳
+Tigris🐯 Hús🥩 Fa🌳
+Oroszlán🦁 Nap☀️ Hús🥩
+Tehén🐮 Fű🌿 Tej🥛
+Disznó🐷 Kukorica🌽 Alma🍎
+Béka🐸 Víz💧 Levél🍃
+Majom🐵 Fa🌳 Banán🍌
+Tyúk🐔 Tojás🥚 Kukorica🌽
+Csibe🐥 Tojás🥚 Nap☀️
+Pingvin🐧 Hó❄️ Hal🐟
+Madár🐦 Tojás🥚 Fa🌳
+Kacsa🦆 Víz💧 Tojás🥚
+Sas🦅 Hegy⛰️ Hal🐟
+Bagoly🦉 Hold🌙 Fa🌳
+Denevér🦇 Hold🌙 Csillag⭐
+Farkas🐺 Hold🌙 Hó❄️
+Ló🐴 Alma🍎 Répa🥕
+Méh🐝 Virág🌼 Nap☀️
+Pillangó🦋 Virág🌼 Levél🍃
+Csiga🐌 Eső🌧️ Levél🍃
+Katica🐞 Levél🍃 Virág🌼
+Hangya🐜 Fű🌿 Kenyér🍞
+Pók🕷️ Háló🕸️ Hangya🐜
+Teknős🐢 Víz💧 Levél🍃
+Kígyó🐍 Fű🌿 Nap☀️
+Gyík🦎 Nap☀️ Szikla🪨
+Polip🐙 Hullám🌊 Kagyló🐚
+Rák🦀 Kagyló🐚 Hullám🌊
+Hal🐟 Víz💧 Hajó⛵
+Delfin🐬 Hullám🌊 Hal🐟
+Bálna🐳 Hullám🌊 Hajó⛵
+Cápa🦈 Hal🐟 Hullám🌊
+Krokodil🐊 Víz💧 Hús🥩
+Zsiráf🦒 Fa🌳 Levél🍃
+Elefánt🐘 Víz💧 Fa🌳
+Zebra🦓 Fű🌿 Nap☀️
+Teve🐪 Nap☀️ Kaktusz🌵
+Kenguru🦘 Fű🌿 Nap☀️
+Gorilla🦍 Fa🌳 Levél🍃
+Bárány🐑 Fű🌿 Fonal🧶
+Kecske🐐 Hegy⛰️ Fű🌿
+Kakas🐓 Nap☀️ Kukorica🌽
+Mókus🐿️ Fa🌳 Mogyoró🥜
+Sün🦔 Levél🍃 Csiga🐌
+Papagáj🦜 Fa🌳 Alma🍎
+Páva🦚 Toll🪶 Fa🌳
+Flamingó🦩 Víz💧 Rák🦀
+#Ételek és italok
+Alma🍎 Fa🌳 Kosár🧺
+Körte🍐 Fa🌳 Kosár🧺
+Banán🍌 Pálma🌴 Majom🐵
+Szőlő🍇 Nap☀️ Kosár🧺
+Dinnye🍉 Nap☀️ Kés🔪
+Citrom🍋 Tea🍵 Hal🐟
+Narancs🍊 Fa🌳 Nap☀️
+Eper🍓 Torta🎂 Kosár🧺
+Cseresznye🍒 Fa🌳 Torta🎂
+Barack🍑 Fa🌳 Kosár🧺
+Ananász🍍 Pálma🌴 Nap☀️
+Kókusz🥥 Pálma🌴 Hullám🌊
+Kivi🥝 Kés🔪 Kosár🧺
+Mangó🥭 Fa🌳 Nap☀️
+Paradicsom🍅 Saláta🥗 Pizza🍕
+Avokádó🥑 Kenyér🍞 Saláta🥗
+Padlizsán🍆 Kés🔪 Serpenyő🍳
+Krumpli🥔 Traktor🚜 Kosár🧺
+Répa🥕 Nyúl🐰 Leves🍲
+Kukorica🌽 Nap☀️ Traktor🚜
+Uborka🥒 Saláta🥗 Kés🔪
+Brokkoli🥦 Leves🍲 Villa🍴
+Fokhagyma🧄 Kenyér🍞 Leves🍲
+Hagyma🧅 Kés🔪 Leves🍲
+Gomba🍄 Fa🌳 Eső🌧️
+Mogyoró🥜 Mókus🐿️ Csoki🍫
+Kenyér🍞 Kés🔪 Búza🌾
+Croissant🥐 Kávé☕ Tej🥛
+Perec🥨 Só🧂 Kenyér🍞
+Sajt🧀 Tej🥛 Kenyér🍞
+Tojás🥚 Tyúk🐔 Serpenyő🍳
+Szalonna🥓 Serpenyő🍳 Kenyér🍞
+Hús🥩 Tűz🔥 Kés🔪
+Hamburger🍔 Sajt🧀 Paradicsom🍅
+Pizza🍕 Sajt🧀 Paradicsom🍅
+Szendvics🥪 Kenyér🍞 Sajt🧀
+Taco🌮 Kukorica🌽 Saláta🥗
+Saláta🥗 Paradicsom🍅 Villa🍴
+Spagetti🍝 Villa🍴 Paradicsom🍅
+Rizs🍚 Kanál🥄 Pálcika🥢
+Szusi🍣 Hal🐟 Rizs🍚
+Leves🍲 Kanál🥄 Répa🥕
+Fagyi🍦 Nap☀️ Tej🥛
+Fánk🍩 Csoki🍫 Kávé☕
+Keksz🍪 Tej🥛 Csoki🍫
+Torta🎂 Ajándék🎁 Lufi🎈
+Muffin🧁 Csoki🍫 Torta🎂
+Csoki🍫 Tej🥛 Ajándék🎁
+Cukorka🍬 Ajándék🎁 Lufi🎈
+Nyalóka🍭 Cukorka🍬 Lufi🎈
+Méz🍯 Méh🐝 Tea🍵
+Popcorn🍿 Film🎬 Só🧂
+Tej🥛 Tehén🐮 Keksz🍪
+Kávé☕ Nap☀️ Keksz🍪
+Tea🍵 Citrom🍋 Méz🍯
+#Természet
+Nap☀️ Felhő☁️ Strand🏖️
+Hold🌙 Csillag⭐ Bagoly🦉
+Csillag⭐ Hold🌙 Távcső🔭
+Felhő☁️ Nap☀️ Eső🌧️
+Eső🌧️ Esernyő☂️ Csiga🐌
+Villám⚡ Felhő☁️ Eső🌧️
+Szivárvány🌈 Nap☀️ Eső🌧️
+Hó❄️ Kesztyű🧤 Hegy⛰️
+Hóember⛄ Répa🥕 Sál🧣
+Hullám🌊 Hajó⛵ Hal🐟
+Víz💧 Hal🐟 Eső🌧️
+Tűz🔥 Fa🌳 Gyertya🕯️
+Hegy⛰️ Hó❄️ Fa🌳
+Vulkán🌋 Tűz🔥 Hegy⛰️
+Sziget🏝️ Hullám🌊 Hajó⛵
+Sivatag🏜️ Nap☀️ Teve🐪
+Strand🏖️ Nap☀️ Fürdőruha🩱
+Fa🌳 Madár🐦 Alma🍎
+Fenyő🌲 Hó❄️ Hegy⛰️
+Pálma🌴 Nap☀️ Strand🏖️
+Kaktusz🌵 Nap☀️ Teve🐪
+Levél🍃 Fa🌳 Szél🌬️
+Rózsa🌹 Ajándék🎁 Szív❤️
+Tulipán🌷 Nap☀️ Méh🐝
+Napraforgó🌻 Méh🐝 Nap☀️
+Föld🌍 Rakéta🚀 Hold🌙
+#Járművek és helyek
+Autó🚗 Benzinkút⛽ Kulcs🔑
+Taxi🚕 Pénz💵 Bőrönd🧳
+Busz🚌 Jegy🎫 Táska🎒
+Kamion🚚 Doboz📦 Benzinkút⛽
+Traktor🚜 Kukorica🌽 Búza🌾
+Bicikli🚲 Sisak⛑️ Láb🦶
+Roller🛴 Sisak⛑️ Cipő👟
+Motor🏍️ Sisak⛑️ Benzinkút⛽
+Vonat🚆 Jegy🎫 Bőrönd🧳
+Repülő✈️ Felhő☁️ Bőrönd🧳
+Helikopter🚁 Felhő☁️ Hegy⛰️
+Rakéta🚀 Csillag⭐ Hold🌙
+Vitorlás⛵ Hullám🌊 Szél🌬️
+Csónak🛶 Hal🐟 Víz💧
+Mentő🚑 Kórház🏥 Szív❤️
+Tűzoltóautó🚒 Víz💧 Létra🪜
+Rendőrautó🚓 Sziréna🚨 Lakat🔒
+Ház🏠 Kulcs🔑 Ágy🛏️
+Iskola🏫 Könyv📖 Ceruza✏️
+Kórház🏥 Gyógyszer💊 Ágy🛏️
+Templom⛪ Harang🔔 Gyertya🕯️
+Vár🏰 Korona👑 Kard🗡️
+Sátor⛺ Fa🌳 Hegy⛰️
+Cirkusz🎪 Lufi🎈 Jegy🎫
+Óriáskerék🎡 Jegy🎫 Lufi🎈
+Híd🌉 Víz💧 Autó🚗
+#Tárgyak
+Óra⌚ Kéz✋ Ébresztőóra⏰
+Telefon📱 Hangjegy🎵 Fül👂
+Laptop💻 Számítógép🖥️ Billentyűzet⌨️
+Billentyűzet⌨️ Kéz✋ Laptop💻
+Tévé📺 Kanapé🛋️ Film🎬
+Fényképezőgép📷 Kép🖼️ Hegy⛰️
+Rádió📻 Hangjegy🎵 Fül👂
+Fejhallgató🎧 Hangjegy🎵 Telefon📱
+Mikrofon🎤 Hangjegy🎵 Száj👄
+Gitár🎸 Hangjegy🎵 Kéz✋
+Hegedű🎻 Hangjegy🎵 Kéz✋
+Dob🥁 Hangjegy🎵 Kéz✋
+Trombita🎺 Hangjegy🎵 Száj👄
+Könyv📖 Szemüveg👓 Táska🎒
+Ceruza✏️ Papír📄 Táska🎒
+Olló✂️ Papír📄 Fonal🧶
+Ecset🖌️ Kép🖼️ Papír📄
+Nagyító🔍 Szem👁️ Hangya🐜
+Kulcs🔑 Ajtó🚪 Autó🚗
+Lakat🔒 Kulcs🔑 Bicikli🚲
+Ajtó🚪 Kulcs🔑 Ház🏠
+Ágy🛏️ Hold🌙 Ház🏠
+Szék🪑 Ház🏠 Könyv📖
+Kanapé🛋️ Tévé📺 Ház🏠
+Kád🛁 Víz💧 Szappan🧼
+Szappan🧼 Kéz✋ Víz💧
+Vécé🚽 Tekercs🧻 Víz💧
+Seprű🧹 Levél🍃 Ház🏠
+Gyertya🕯️ Tűz🔥 Torta🎂
+Kalapács🔨 Szerszámosláda🧰 Ház🏠
+Kés🔪 Kenyér🍞 Alma🍎
+Kanál🥄 Leves🍲 Fagyi🍦
+Kosár🧺 Alma🍎 Kenyér🍞
+Doboz📦 Kamion🚚 Ajándék🎁
+Ajándék🎁 Torta🎂 Lufi🎈
+Lufi🎈 Ajándék🎁 Cirkusz🎪
+Esernyő☂️ Felhő☁️ Víz💧
+Bőrönd🧳 Repülő✈️ Autó🚗
+#Ruhák és testrészek
+Szemüveg👓 Könyv📖 Szem👁️
+Napszemüveg🕶️ Nap☀️ Strand🏖️
+Kalap👒 Nap☀️ Virág🌼
+Korona👑 Vár🏰 Gyémánt💎
+Gyűrű💍 Szív❤️ Ajándék🎁
+Sál🧣 Hó❄️ Kabát🧥
+Kesztyű🧤 Hó❄️ Kéz✋
+Kabát🧥 Hó❄️ Sál🧣
+Póló👕 Nadrág👖 Táska🎒
+Nadrág👖 Cipő👟 Póló👕
+Zokni🧦 Láb🦶 Cipő👟
+Cipő👟 Labda⚽ Zokni🧦
+Csizma👢 Eső🌧️ Láb🦶
+Bikini👙 Nap☀️ Hullám🌊
+Táska🎒 Könyv📖 Ceruza✏️
+Szem👁️ Szemüveg👓 Könyv📖
+Fül👂 Hangjegy🎵 Telefon📱
+Orr👃 Virág🌼 Kutya🐶
+Száj👄 Fog🦷 Alma🍎
+Fog🦷 Alma🍎 Cukorka🍬
+Nyelv👅 Fagyi🍦 Száj👄
+Kéz✋ Kesztyű🧤 Ceruza✏️
+Láb🦶 Zokni🧦 Cipő👟
+Szív❤️ Rózsa🌹 Ajándék🎁
+#Játék és sport
+Labda⚽ Cipő👟 Fű🌿
+Kosárlabda🏀 Kéz✋ Cipő👟
+Tenisz🎾 Kupa🏆 Cipő👟
+Biliárd🎱 Háromszög🔺 Kupa🏆
+Síelés⛷️ Hegy⛰️ Kesztyű🧤
+Szánkó🛷 Hó❄️ Sál🧣
+Korcsolya⛸️ Hó❄️ Kesztyű🧤
+Gördeszka🛹 Cipő👟 Sisak⛑️
+Úszás🏊 Víz💧 Hal🐟
+Futás🏃 Cipő👟 Érem🏅
+Horgászat🎣 Víz💧 Csónak🛶
+Boksz🥊 Kéz✋ Érem🏅
+Súlyemelés🏋️ Kar💪 Érem🏅
+Kupa🏆 Érem🏅 Labda⚽
+Érem🏅 Futás🏃 Kupa🏆
+Dobókocka🎲 Kéz✋ Kupa🏆
+Plüssmaci🧸 Ágy🛏️ Ajándék🎁
+Karácsonyfa🎄 Hó❄️ Ajándék🎁
+Tűzijáték🎆 Hold🌙 Csillag⭐
+`.trim().split('\n')){
+  if(row.startsWith('#')) {
+    picturePacks.push({title:row.slice(1),words:[]});
+    continue;
+  }
+  const [word,...hints]=row.split(' ').map(token=>{
+    const name=token.match(/^\p{L}+/u)[0];
+    pictures.set(name,token.slice(name.length));
+    return name;
+  });
+  picturePacks[picturePacks.length-1].words.push({word,hints});
+}
 const decks = restoreDecks(saved);
+const pictureAll=picturePacks.map((_,i)=>i);
+const pictureGroups=pictureAll.filter(i=>Array.isArray(saved?.pictureGroups)&&saved.pictureGroups.includes(i));
+const pictureWords=new Set(picturePacks.flatMap(p=>p.words.map(x=>x.word)));
+decks.picture={packs:picturePacks,all:pictureAll,groups:pictureGroups.length?pictureGroups:[...pictureAll],
+  used:Array.isArray(saved?.pictureUsed)?saved.pictureUsed.filter(w=>pictureWords.has(w)):[]};
 let mode = [5,6].includes(saved?.edition) && saved.mode==='full' ? 'full' : 'easy';
+let textMode=mode;
+if(saved?.pictures===true) mode='picture';
 // A régi verzió a böngészőlapon egyszerű névlistát tárolt.
 const previousNames = Array.isArray(groupNames) ? groupNames : groupNames?.names;
 let names = Array.isArray(previousNames) ? previousNames.filter(n=>typeof n==='string').slice(0,maxPlayers).map(cleanName) : [];
@@ -7578,7 +7867,8 @@ function save() {
   const {easy,full}=decks;
   try {
     localStorage.setItem(key, JSON.stringify({
-      edition:6, mode, easy:easy.groups, easyUsed:easy.used,
+      edition:6, mode:textMode, pictures:mode==='picture',
+      pictureGroups:decks.picture.groups, pictureUsed:decks.picture.used, easy:easy.groups, easyUsed:easy.used,
       groups:full.groups.filter(g=>g!==adultGroup), used:full.used.filter(w=>!adultWords.has(w))
     }));
   } catch {}
@@ -7591,7 +7881,7 @@ function topbar() {
   guide.innerHTML = view === 'home' ? icon('help') + 'Szabályok' : icon('back') + 'Nevek';
   categories.hidden = view !== 'home';
   const adult = mode==='full' && decks.full.groups.includes(adultGroup);
-  const label = mode==='easy' ? 'Könnyű' : adult ? '18+' : 'Teljes';
+  const label = mode==='picture' ? 'Képes' : mode==='easy' ? 'Könnyű' : adult ? '18+' : 'Teljes';
   categories.innerHTML = art('cards',28) + 'Témák <span class="mode-tag '+(adult?'adult':mode)+'">'+label+'</span>';
 }
 function mount(next, body) {
@@ -7621,6 +7911,11 @@ function home() {
         <button class="add" data-act="add" aria-label="Játékos hozzáadása">${icon('plus',19)}<span>Játékos<span class="wide-copy"> hozzáadása</span></span></button>
         <button class="team-button" data-act="teams">${art('players',26)}Társaságok</button>
       </div>
+      <button type="button" class="pic-toggle" role="switch" aria-label="Képes mód" aria-describedby="pic-note" aria-checked="${mode==='picture'}" data-act="picture">
+        <span aria-hidden="true" class="pic-sample">🍎</span>
+        <span>Képes mód<small id="pic-note">Kép a szó és a segédszó mellett</small></span>
+        <i aria-hidden="true"></i>
+      </button>
       <p id="error" role="alert" hidden></p>
       ${action('start','Játék indítása','play')}
     </section>`);
@@ -7714,6 +8009,7 @@ function rules() {
   const rows = [
     ['players','Adjátok körbe a telefont!', 'Írjátok be a neveket ülésrendben. Ha te jössz, tartsd nyomva a kártyát. Engedd el, majd koppints a piros gombra.'],
     ['spy','Egyikőtök az imposztor', 'Ha a többiek szava „mozi”, az imposztor például a „program” segédszót kapja. Úgy kell tennie, mintha tudná a titkos szót.'],
+    ['cards','Képes mód', 'A kezdőlapon kapcsolhatod be. Mutasd meg előre a jeleket a gyerekeknek! A ✅ mellett a titkos szó képe látszik, a 🎭 mellett az imposztor csak egy kapcsolódó képet kap.'],
     ['clue','Ki blöfföl?', 'Mondjatok sorban egy-egy kapcsolódó szót, például „jegy”. A saját szavadat tartsd titokban! A végén szavazzatok szóban.']
   ];
   showModal('Játékszabály',rows.map(([img,h,p])=>`<section class="rule">${art(img,42)}<div><h3>${h}</h3><p>${p}</p></div></section>`).join(''), action('close','Értem!','check'));
@@ -7724,8 +8020,8 @@ function groupOption(i) {
     <span class="box">${icon('check',16)}</span><b>${safe(title)}${adult?'<span>Csak felnőtteknek · Külön kapcsolható be</span>':''}</b><small>${words.length} db</small></button>`;
 }
 function groupsDialog() {
-  draft = {mode, easy:new Set(decks.easy.groups), full:new Set(decks.full.groups)};
-  showModal('Témák',`<div class="modes" role="group" aria-label="Szókészlet">
+  draft = {mode, picture:new Set(decks.picture.groups), easy:new Set(decks.easy.groups), full:new Set(decks.full.groups)};
+  showModal(mode==='picture'?'Képes témák':'Témák',`<div class="modes" ${mode==='picture'?'hidden':''} role="group" aria-label="Szókészlet">
       <button data-act="easy" aria-pressed="${mode==='easy'}">Könnyű</button>
       <button data-act="full" aria-pressed="${mode==='full'}">Teljes szótár</button>
     </div>
@@ -7741,10 +8037,10 @@ function showGroups(next) {
   for (const id of ['easy','full']) {
     modal.querySelector('[data-act="'+id+'"]').setAttribute('aria-pressed',id===next);
   }
-  modal.querySelector('.deck-note').textContent=easy
+  modal.querySelector('.deck-note').textContent=next==='picture' ? 'Csak képes szavak. Az álarc az imposztort jelöli.' : easy
     ? 'Ismerős szavak és nevek. Több témát is választhatsz.'
     : 'Bővebb válogatás, ritkább nevekkel és nehezebb szavakkal.';
-  modal.querySelector('[data-act="all"]').textContent=easy?'Mindet':'Mind (18+ nélkül)';
+  modal.querySelector('[data-act="all"]').textContent=next!=='full'?'Mindet':'Mind (18+ nélkül)';
   const list=modal.querySelector('.groups');
   list.innerHTML=decks[next].packs.map((_,i)=>groupOption(i)).join('');
   refreshGroups();
@@ -7840,9 +8136,13 @@ function startPress(el,id) {
   held.delay = setTimeout(()=>{
     if (press!==held || document.hidden || modal.open) return;
     const {spy,text}=cardFor(round);
-    const header = spy
+    const header = mode==='picture'
+      ? `<span class="pic-role ${spy?'masked':''}">${spy?'🎭 Imposztor · Segédszó':'✅ Titkos szó'}</span>
+         <span class="pictogram" aria-hidden="true">${pictures.get(text)}</span>`
+      : spy
       ? `<span class="spy-label">${art('spy',36)}Imposztor</span><small>Segédszó</small>`
       : `${art('cards',54)}<small>A titkos szó</small>`;
+    el.querySelector('.face').classList.toggle('illustrated',mode==='picture');
     el.querySelector('.face').innerHTML = `
       ${header}
       <strong class="${text.length>16?'long':''}">${safe(text)}</strong>
@@ -7944,6 +8244,10 @@ document.addEventListener('click', event => {
     case 'remove':
       if (names.length>minPlayers) {names.splice(idx,1); looks.splice(idx,1); saveNames(); renderNames();}
       break;
+    case 'picture':
+      mode=mode==='picture'?textMode:'picture';
+      b.setAttribute('aria-checked',String(mode==='picture'));
+      topbar(); save(); break;
     case 'groups': groupsDialog(); break;
     case 'easy':
     case 'full': showGroups(b.dataset.act); break;
@@ -7958,6 +8262,7 @@ document.addEventListener('click', event => {
     case 'save-groups':
       if (!draft[draft.mode].size) return;
       mode=draft.mode;
+      if(mode!=='picture') textMode=mode;
       decks[mode].groups=[...draft[mode]];
       save(); dismiss(); topbar(); break;
     case 'start': newRound(); break;

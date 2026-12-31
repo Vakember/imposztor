@@ -6,6 +6,10 @@ Magyar társasjáték 3–20 főnek, egyetlen telefonon. Elég beírni a neveket
 
 A **Témák** menüben az **Emberek** kategória együtt tartalmazza a hétköznapi személyeket, a hírességeket, a zenekarokat és a sportolókat. A **Kijelölés törlése** után egyetlen témát is kiválaszthattok.
 
+## Képes mód
+
+A kezdőlap kapcsolója 243 képes feladványt kínál hét témában. Mutassátok meg a jeleket játék előtt. A ✅ a titkos szót jelöli, a 🎭 az imposztort, aki csak egy kapcsolódó képet és a hozzá tartozó segédszót látja. A képek a készülék beépített emojijai. A kapcsoló kikapcsolásakor visszatér a korábbi szótár és a témaválasztás.
+
 ## Hogyan játsszatok?
 
 1. Írjátok be a neveket ülésrendben, majd nyomjátok meg a **Játék indítása** gombot. A névsort egyszerre is beilleszthetitek, sorokkal vagy vesszőkkel tagolva.
