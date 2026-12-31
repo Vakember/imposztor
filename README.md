@@ -8,7 +8,7 @@ A **Témák** menüben az **Emberek** kategória együtt tartalmazza a hétközn
 
 ## Képes mód
 
-A kezdőlap kapcsolója 243 képes feladványt kínál hét témában. Mutassátok meg a jeleket játék előtt. A ✅ a titkos szót jelöli, a 🎭 az imposztort, aki csak egy kapcsolódó képet és a hozzá tartozó segédszót látja. A képek a készülék beépített emojijai. A kapcsoló kikapcsolásakor visszatér a korábbi szótár és a témaválasztás.
+A kezdőlap kapcsolója 614 képes feladványt kínál kilenc témában. Minden feladványhoz három lehetséges képes segédszó tartozik, amelyekből körönként egyet sorsol a játék. Mutassátok meg a jeleket játék előtt. A ✅ a titkos szót jelöli, a 🎭 az imposztort, aki csak egy kapcsolódó képet és a hozzá tartozó segédszót látja. A képek a készülék beépített emojijai. A kapcsoló kikapcsolásakor visszatér a korábbi szótár és a témaválasztás.
 
 ## Hogyan játsszatok?
 

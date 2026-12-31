@@ -624,6 +624,7 @@ dialog::backdrop {background:#19152278;backdrop-filter:blur(4px)}
 .pictogram {font:normal 54px/1.12 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:clamp(38px,49cqh,94px);letter-spacing:normal}
 .secret .illustrated strong {font-size:22px;font-size:clamp(16px,min(18cqh,9cqw),32px);line-height:1.05}
 @media(max-height:700px),(max-width:365px){.pic-role{font-size:13px}.pic-toggle small{font-size:12px}.pic-toggle{margin-top:6px;gap:6px}}
+.secret .illustrated strong.long {font-size:clamp(14px,min(15cqh,7cqw),23px)}
 </style>
 </head>
 <body>
@@ -7581,255 +7582,628 @@ const pictures = new Map();
 const picturePacks = [];
 for(const row of `
 #Állatok
-Kutya🐶 Csont🦴 Labda⚽
-Macska🐱 Hal🐟 Tej🥛
-Egér🐭 Sajt🧀 Ház🏠
-Hörcsög🐹 Répa🥕 Alma🍎
-Nyúl🐰 Fű🌿 Répa🥕
-Róka🦊 Fa🌳 Hold🌙
-Medve🐻 Méz🍯 Hal🐟
-Panda🐼 Fa🌳 Levél🍃
-Koala🐨 Levél🍃 Fa🌳
-Tigris🐯 Hús🥩 Fa🌳
-Oroszlán🦁 Nap☀️ Hús🥩
-Tehén🐮 Fű🌿 Tej🥛
-Disznó🐷 Kukorica🌽 Alma🍎
-Béka🐸 Víz💧 Levél🍃
-Majom🐵 Fa🌳 Banán🍌
-Tyúk🐔 Tojás🥚 Kukorica🌽
-Csibe🐥 Tojás🥚 Nap☀️
-Pingvin🐧 Hó❄️ Hal🐟
-Madár🐦 Tojás🥚 Fa🌳
-Kacsa🦆 Víz💧 Tojás🥚
-Sas🦅 Hegy⛰️ Hal🐟
-Bagoly🦉 Hold🌙 Fa🌳
-Denevér🦇 Hold🌙 Csillag⭐
-Farkas🐺 Hold🌙 Hó❄️
-Ló🐴 Alma🍎 Répa🥕
-Méh🐝 Virág🌼 Nap☀️
-Pillangó🦋 Virág🌼 Levél🍃
-Csiga🐌 Eső🌧️ Levél🍃
-Katica🐞 Levél🍃 Virág🌼
-Hangya🐜 Fű🌿 Kenyér🍞
-Pók🕷️ Háló🕸️ Hangya🐜
-Teknős🐢 Víz💧 Levél🍃
-Kígyó🐍 Fű🌿 Nap☀️
-Gyík🦎 Nap☀️ Szikla🪨
-Polip🐙 Hullám🌊 Kagyló🐚
-Rák🦀 Kagyló🐚 Hullám🌊
-Hal🐟 Víz💧 Hajó⛵
-Delfin🐬 Hullám🌊 Hal🐟
-Bálna🐳 Hullám🌊 Hajó⛵
-Cápa🦈 Hal🐟 Hullám🌊
-Krokodil🐊 Víz💧 Hús🥩
-Zsiráf🦒 Fa🌳 Levél🍃
-Elefánt🐘 Víz💧 Fa🌳
-Zebra🦓 Fű🌿 Nap☀️
-Teve🐪 Nap☀️ Kaktusz🌵
-Kenguru🦘 Fű🌿 Nap☀️
-Gorilla🦍 Fa🌳 Levél🍃
-Bárány🐑 Fű🌿 Fonal🧶
-Kecske🐐 Hegy⛰️ Fű🌿
-Kakas🐓 Nap☀️ Kukorica🌽
-Mókus🐿️ Fa🌳 Mogyoró🥜
-Sün🦔 Levél🍃 Csiga🐌
-Papagáj🦜 Fa🌳 Alma🍎
-Páva🦚 Toll🪶 Fa🌳
-Flamingó🦩 Víz💧 Rák🦀
+Kutya🐶 Labda⚽ Ház🏠 Csont🦴
+Macska🐱 Fonal🧶 Kanapé🛋️ Hal🐟
+Egér🐭 Kenyér🍞 Sajt🧀 Hold🌙
+Hörcsög🐹 Répa🥕 Mogyoró🥜 Alma🍎
+Nyúl🐰 Fű🌿 Répa🥕 Salátalevél🥬
+Róka🦊 Fa🌳 Hold🌙 Egér🐭
+Medve🐻 Hal🐟 Fenyő🌲 Méz🍯
+Panda🐼 Fa🌳 Levél🍃 Hegy⛰️
+Koala🐨 Levél🍃 Fa🌳 Hold🌙
+Tigris🐯 Hús🥩 Fa🌳 Mancsnyom🐾
+Oroszlán🦁 Nap☀️ Hús🥩 Mancsnyom🐾
+Tehén🐮 Fű🌿 Tej🥛 Traktor🚜
+Disznó🐷 Kukorica🌽 Alma🍎 Traktor🚜
+Béka🐸 Víz💧 Levél🍃 Szúnyog🦟
+Majom🐵 Fa🌳 Banán🍌 Kókusz🥥
+Tyúk🐔 Tojás🥚 Kukorica🌽 Traktor🚜
+Csibe🐥 Tojás🥚 Kukorica🌽 Fű🌿
+Pingvin🐧 Hó❄️ Hal🐟 Fóka🦭
+Madár🐦 Tojás🥚 Fa🌳 Toll🪶
+Kacsa🦆 Víz💧 Tojás🥚 Toll🪶
+Sas🦅 Hegy⛰️ Hal🐟 Toll🪶
+Bagoly🦉 Hold🌙 Fa🌳 Egér🐭
+Denevér🦇 Hold🌙 Csillag⭐ Szúnyog🦟
+Farkas🐺 Hold🌙 Hó❄️ Fenyő🌲
+Ló🐴 Alma🍎 Répa🥕 Fű🌿
+Méh🐝 Virág🌼 Nap☀️ Fa🌳
+Pillangó🦋 Virág🌼 Levél🍃 Nap☀️
+Csiga🐌 Eső🌧️ Levél🍃 Salátalevél🥬
+Katica🐞 Levél🍃 Virág🌼 Fű🌿
+Hangya🐜 Fű🌿 Kenyér🍞 Keksz🍪
+Pók🕷️ Légy🪰 Hangya🐜 Ház🏠
+Teknős🐢 Víz💧 Levél🍃 Salátalevél🥬
+Kígyó🐍 Fű🌿 Nap☀️ Egér🐭
+Gyík🦎 Nap☀️ Szikla🪨 Légy🪰
+Polip🐙 Hullám🌊 Kagyló🐚 Rák🦀
+Rák🦀 Kagyló🐚 Hullám🌊 Szikla🪨
+Hal🐟 Víz💧 Vitorlás⛵ Giliszta🪱
+Delfin🐬 Hullám🌊 Hal🐟 Vitorlás⛵
+Bálna🐳 Hullám🌊 Vitorlás⛵ Víz💧
+Cápa🦈 Hal🐟 Hullám🌊 Fóka🦭
+Krokodil🐊 Víz💧 Hús🥩 Nap☀️
+Zsiráf🦒 Fa🌳 Levél🍃 Nap☀️
+Elefánt🐘 Víz💧 Fa🌳 Fű🌿
+Zebra🦓 Fű🌿 Nap☀️ Mancsnyom🐾
+Teve🐪 Nap☀️ Kaktusz🌵 Sivatag🏜️
+Kenguru🦘 Fű🌿 Nap☀️ Mancsnyom🐾
+Gorilla🦍 Fa🌳 Levél🍃 Banán🍌
+Bárány🐑 Fű🌿 Fonal🧶 Traktor🚜
+Kecske🐐 Hegy⛰️ Fű🌿 Tej🥛
+Kakas🐓 Nap☀️ Kukorica🌽 Toll🪶
+Mókus🐿️ Fa🌳 Mogyoró🥜 Ősz🍂
+Sün🦔 Levél🍃 Csiga🐌 Hold🌙
+Papagáj🦜 Fa🌳 Alma🍎 Toll🪶
+Páva🦚 Toll🪶 Fa🌳 Fű🌿
+Flamingó🦩 Víz💧 Garnéla🦐 Toll🪶
+Mosómedve🦝 Hold🌙 Fa🌳 Szemetes🗑️
+Leopárd🐆 Fa🌳 Hús🥩 Mancsnyom🐾
+Szarvas🦌 Fenyő🌲 Levél🍃 Hó❄️
+Bölény🦬 Fű🌿 Hegy⛰️ Nap☀️
+Bivaly🐃 Fű🌿 Víz💧 Traktor🚜
+Bika🐂 Fű🌿 Traktor🚜 Mancsnyom🐾
+Kos🐏 Fű🌿 Hegy⛰️ Fonal🧶
+Láma🦙 Hegy⛰️ Fű🌿 Fonal🧶
+Orrszarvú🦏 Fű🌿 Nap☀️ Víz💧
+Víziló🦛 Fű🌿 Nap☀️ Mancsnyom🐾
+Jegesmedve🐻‍❄️ Hó❄️ Hal🐟 Hullám🌊
+Hód🦫 Fa🌳 Víz💧 Farönk🪵
+Borz🦡 Fa🌳 Hold🌙 Giliszta🪱
+Vidra🦦 Hal🐟 Víz💧 Szikla🪨
+Lajhár🦥 Fa🌳 Levél🍃 Hold🌙
+Orángután🦧 Banán🍌 Fa🌳 Levél🍃
+Fóka🦭 Hullám🌊 Hal🐟 Hó❄️
+Hattyú🦢 Víz💧 Toll🪶 Fű🌿
+Galamb🕊️ Fa🌳 Kenyér🍞 Város🏙️
+Pulyka🦃 Kukorica🌽 Toll🪶 Traktor🚜
+Osztriga🦪 Hullám🌊 Szikla🪨 Citrom🍋
+Garnéla🦐 Hullám🌊 Rizs🍚 Citrom🍋
+Homár🦞 Hullám🌊 Szikla🪨 Villa🍴
+Tintahal🦑 Hullám🌊 Garnéla🦐 Víz💧
+Gömbhal🐡 Hullám🌊 Víz💧 Korall🪸
+Bohóchal🐠 Hullám🌊 Korall🪸 Kagyló🐚
+Szúnyog🦟 Hold🌙 Víz💧 Vér🩸
+Légy🪰 Alma🍎 Szemetes🗑️ Ház🏠
+Hernyó🐛 Levél🍃 Fa🌳 Alma🍎
+Tücsök🦗 Fű🌿 Hold🌙 Hangjegy🎵
+Bogár🪲 Levél🍃 Fa🌳 Fű🌿
+Giliszta🪱 Eső🌧️ Ősz🍂 Horgászat🎣
+Skorpió🦂 Sivatag🏜️ Szikla🪨 Hold🌙
+Dínó🦖 Csont🦴 Vulkán🌋 Hús🥩
+Unikornis🦄 Szivárvány🌈 Csillag⭐ Korona👑
+Sárkány🐉 Tűz🔥 Vár🏰 Gyémánt💎
+Mamut🦣 Hó❄️ Csont🦴 Fű🌿
+Lúd🪿 Toll🪶 Víz💧 Kukorica🌽
+Szamár🫏 Répa🥕 Fű🌿 Traktor🚜
+Jávorszarvas🫎 Fenyő🌲 Hó❄️ Levél🍃
+Medúza🪼 Hullám🌊 Strand🏖️ Víz💧
+Bűzösborz🦨 Fa🌳 Hold🌙 Ősz🍂
 #Ételek és italok
-Alma🍎 Fa🌳 Kosár🧺
-Körte🍐 Fa🌳 Kosár🧺
-Banán🍌 Pálma🌴 Majom🐵
-Szőlő🍇 Nap☀️ Kosár🧺
-Dinnye🍉 Nap☀️ Kés🔪
-Citrom🍋 Tea🍵 Hal🐟
-Narancs🍊 Fa🌳 Nap☀️
-Eper🍓 Torta🎂 Kosár🧺
-Cseresznye🍒 Fa🌳 Torta🎂
-Barack🍑 Fa🌳 Kosár🧺
-Ananász🍍 Pálma🌴 Nap☀️
-Kókusz🥥 Pálma🌴 Hullám🌊
-Kivi🥝 Kés🔪 Kosár🧺
-Mangó🥭 Fa🌳 Nap☀️
-Paradicsom🍅 Saláta🥗 Pizza🍕
-Avokádó🥑 Kenyér🍞 Saláta🥗
-Padlizsán🍆 Kés🔪 Serpenyő🍳
-Krumpli🥔 Traktor🚜 Kosár🧺
-Répa🥕 Nyúl🐰 Leves🍲
-Kukorica🌽 Nap☀️ Traktor🚜
-Uborka🥒 Saláta🥗 Kés🔪
-Brokkoli🥦 Leves🍲 Villa🍴
-Fokhagyma🧄 Kenyér🍞 Leves🍲
-Hagyma🧅 Kés🔪 Leves🍲
-Gomba🍄 Fa🌳 Eső🌧️
-Mogyoró🥜 Mókus🐿️ Csoki🍫
-Kenyér🍞 Kés🔪 Búza🌾
-Croissant🥐 Kávé☕ Tej🥛
-Perec🥨 Só🧂 Kenyér🍞
-Sajt🧀 Tej🥛 Kenyér🍞
-Tojás🥚 Tyúk🐔 Serpenyő🍳
-Szalonna🥓 Serpenyő🍳 Kenyér🍞
-Hús🥩 Tűz🔥 Kés🔪
-Hamburger🍔 Sajt🧀 Paradicsom🍅
-Pizza🍕 Sajt🧀 Paradicsom🍅
-Szendvics🥪 Kenyér🍞 Sajt🧀
-Taco🌮 Kukorica🌽 Saláta🥗
-Saláta🥗 Paradicsom🍅 Villa🍴
-Spagetti🍝 Villa🍴 Paradicsom🍅
-Rizs🍚 Kanál🥄 Pálcika🥢
-Szusi🍣 Hal🐟 Rizs🍚
-Leves🍲 Kanál🥄 Répa🥕
-Fagyi🍦 Nap☀️ Tej🥛
-Fánk🍩 Csoki🍫 Kávé☕
-Keksz🍪 Tej🥛 Csoki🍫
-Torta🎂 Ajándék🎁 Lufi🎈
-Muffin🧁 Csoki🍫 Torta🎂
-Csoki🍫 Tej🥛 Ajándék🎁
-Cukorka🍬 Ajándék🎁 Lufi🎈
-Nyalóka🍭 Cukorka🍬 Lufi🎈
-Méz🍯 Méh🐝 Tea🍵
-Popcorn🍿 Film🎬 Só🧂
-Tej🥛 Tehén🐮 Keksz🍪
-Kávé☕ Nap☀️ Keksz🍪
-Tea🍵 Citrom🍋 Méz🍯
+Alma🍎 Fa🌳 Kosár🧺 Pite🥧
+Körte🍐 Fa🌳 Kosár🧺 Kés🔪
+Banán🍌 Pálma🌴 Nap☀️ Zabkása🥣
+Szőlő🍇 Nap☀️ Kosár🧺 Levél🍃
+Dinnye🍉 Nap☀️ Kés🔪 Strand🏖️
+Citrom🍋 Tea🍵 Hal🐟 Jégkocka🧊
+Narancs🍊 Fa🌳 Nap☀️ Gyümölcslé🧃
+Eper🍓 Torta🎂 Kosár🧺 Fagyi🍦
+Cseresznye🍒 Fa🌳 Torta🎂 Kosár🧺
+Barack🍑 Fa🌳 Kosár🧺 Pite🥧
+Ananász🍍 Pálma🌴 Sziget🏝️ Kés🔪
+Kókusz🥥 Pálma🌴 Hullám🌊 Sziget🏝️
+Kivi🥝 Kés🔪 Kosár🧺 Zabkása🥣
+Mangó🥭 Fa🌳 Nap☀️ Gyümölcslé🧃
+Paradicsom🍅 Saláta🥗 Pizza🍕 Spagetti🍝
+Avokádó🥑 Kenyér🍞 Saláta🥗 Kés🔪
+Padlizsán🍆 Kés🔪 Rántotta🍳 Kosár🧺
+Krumpli🥔 Traktor🚜 Kosár🧺 Leves🍲
+Répa🥕 Nyúl🐰 Leves🍲 Kés🔪
+Kukorica🌽 Nap☀️ Traktor🚜 Fű🌿
+Uborka🥒 Saláta🥗 Kés🔪 Szendvics🥪
+Brokkoli🥦 Leves🍲 Villa🍴 Kosár🧺
+Fokhagyma🧄 Kenyér🍞 Leves🍲 Spagetti🍝
+Hagyma🧅 Kés🔪 Leves🍲 Saláta🥗
+Gomba🍄 Fa🌳 Eső🌧️ Pizza🍕
+Mogyoró🥜 Mókus🐿️ Csoki🍫 Keksz🍪
+Kenyér🍞 Kés🔪 Búza🌾 Vaj🧈
+Croissant🥐 Kávé☕ Tej🥛 Vaj🧈
+Perec🥨 Só🧂 Búza🌾 Kosár🧺
+Sajt🧀 Tej🥛 Kenyér🍞 Pizza🍕
+Tojás🥚 Zabkása🥣 Rántotta🍳 Muffin🧁
+Szalonna🥓 Rántotta🍳 Kenyér🍞 Tűz🔥
+Hús🥩 Tűz🔥 Kés🔪 Villa🍴
+Hamburger🍔 Sajt🧀 Paradicsom🍅 Hagyma🧅
+Pizza🍕 Sajt🧀 Paradicsom🍅 Doboz📦
+Szendvics🥪 Szalonna🥓 Sajt🧀 Uborka🥒
+Taco🌮 Kukorica🌽 Saláta🥗 Sajt🧀
+Saláta🥗 Paradicsom🍅 Villa🍴 Uborka🥒
+Spagetti🍝 Villa🍴 Paradicsom🍅 Sajt🧀
+Rizs🍚 Kanál🥄 Pálcika🥢 Búza🌾
+Szusi🍣 Hal🐟 Rizs🍚 Pálcika🥢
+Leves🍲 Kanál🥄 Répa🥕 Hagyma🧅
+Fagyi🍦 Nap☀️ Tej🥛 Strand🏖️
+Fánk🍩 Csoki🍫 Kávé☕ Tej🥛
+Keksz🍪 Tej🥛 Csoki🍫 Kávé☕
+Torta🎂 Ajándék🎁 Lufi🎈 Eper🍓
+Muffin🧁 Csoki🍫 Tej🥛 Eper🍓
+Csoki🍫 Tej🥛 Ajándék🎁 Keksz🍪
+Cukorka🍬 Ajándék🎁 Lufi🎈 Fog🦷
+Nyalóka🍭 Ajándék🎁 Lufi🎈 Fog🦷
+Méz🍯 Virág🌼 Tea🍵 Kenyér🍞
+Popcorn🍿 Só🧂 Kukorica🌽 Tévé📺
+Tej🥛 Zabkása🥣 Keksz🍪 Kávé☕
+Kávé☕ Nap☀️ Keksz🍪 Tej🥛
+Tea🍵 Citrom🍋 Méz🍯 Hó❄️
+Áfonya🫐 Kosár🧺 Zabkása🥣 Muffin🧁
+Olajbogyó🫒 Saláta🥗 Pizza🍕 Fa🌳
+Paprika🫑 Saláta🥗 Leves🍲 Kés🔪
+Csili🌶 Tűz🔥 Leves🍲 Taco🌮
+Salátalevél🥬 Szendvics🥪 Csiga🐌 Répa🥕
+Borsó🫛 Leves🍲 Répa🥕 Fű🌿
+Bab🫘 Leves🍲 Taco🌮 Kanál🥄
+Gesztenye🌰 Ősz🍂 Fa🌳 Tűz🔥
+Gyömbér🫚 Tea🍵 Citrom🍋 Kés🔪
+Bagett🥖 Vaj🧈 Kosár🧺 Búza🌾
+Palacsinta🥞 Tej🥛 Méz🍯 Eper🍓
+Gofri🧇 Eper🍓 Csoki🍫 Fagyi🍦
+Vaj🧈 Kenyér🍞 Kés🔪 Tej🥛
+Rántotta🍳 Kenyér🍞 Só🧂 Szalonna🥓
+Csirkecomb🍗 Tűz🔥 Villa🍴 Só🧂
+Hasábburgonya🍟 Só🧂 Hamburger🍔 Paradicsom🍅
+Hotdog🌭 Paradicsom🍅 Stadion🏟️ Üdítő🥤
+Burrito🌯 Bab🫘 Kukorica🌽 Sajt🧀
+Falafel🧆 Saláta🥗 Villa🍴 Kosár🧺
+Lepény🫓 Búza🌾 Tűz🔥 Sajt🧀
+Pita🥙 Saláta🥗 Hús🥩 Paradicsom🍅
+Tészta🍜 Pálcika🥢 Zabkása🥣 Villa🍴
+Pálcika🥢 Rizs🍚 Zabkása🥣 Hal🐟
+Gombóc🥟 Pálcika🥢 Villa🍴 Zabkása🥣
+Süti🍰 Kávé☕ Eper🍓 Villa🍴
+Pite🥧 Alma🍎 Cseresznye🍒 Villa🍴
+Puding🍮 Tej🥛 Kanál🥄 Csoki🍫
+Zabkása🥣 Tej🥛 Banán🍌 Kanál🥄
+Jégkocka🧊 Víz💧 Citrom🍋 Nap☀️
+Üdítő🥤 Hamburger🍔 Popcorn🍿 Jégkocka🧊
+Gyümölcslé🧃 Alma🍎 Narancs🍊 Kosár🧺
+Limonádé🍹 Narancs🍊 Jégkocka🧊 Strand🏖️
+Só🧂 Leves🍲 Rántotta🍳 Krumpli🥔
+Befőttesüveg🫙 Cseresznye🍒 Méz🍯 Uborka🥒
+Sütőtök🎃 Ősz🍂 Kés🔪 Gyertya🕯️
+Konzerv🥫 Paradicsom🍅 Kanál🥄 Bab🫘
 #Természet
-Nap☀️ Felhő☁️ Strand🏖️
-Hold🌙 Csillag⭐ Bagoly🦉
-Csillag⭐ Hold🌙 Távcső🔭
-Felhő☁️ Nap☀️ Eső🌧️
-Eső🌧️ Esernyő☂️ Csiga🐌
-Villám⚡ Felhő☁️ Eső🌧️
-Szivárvány🌈 Nap☀️ Eső🌧️
-Hó❄️ Kesztyű🧤 Hegy⛰️
-Hóember⛄ Répa🥕 Sál🧣
-Hullám🌊 Hajó⛵ Hal🐟
-Víz💧 Hal🐟 Eső🌧️
-Tűz🔥 Fa🌳 Gyertya🕯️
-Hegy⛰️ Hó❄️ Fa🌳
-Vulkán🌋 Tűz🔥 Hegy⛰️
-Sziget🏝️ Hullám🌊 Hajó⛵
-Sivatag🏜️ Nap☀️ Teve🐪
-Strand🏖️ Nap☀️ Fürdőruha🩱
-Fa🌳 Madár🐦 Alma🍎
-Fenyő🌲 Hó❄️ Hegy⛰️
-Pálma🌴 Nap☀️ Strand🏖️
-Kaktusz🌵 Nap☀️ Teve🐪
-Levél🍃 Fa🌳 Szél🌬️
-Rózsa🌹 Ajándék🎁 Szív❤️
-Tulipán🌷 Nap☀️ Méh🐝
-Napraforgó🌻 Méh🐝 Nap☀️
-Föld🌍 Rakéta🚀 Hold🌙
+Nap☀️ Felhő☁️ Strand🏖️ Virág🌼
+Hold🌙 Csillag⭐ Távcső🔭 Ágy🛏️
+Csillag⭐ Hold🌙 Távcső🔭 Éjszaka🌌
+Felhő☁️ Nap☀️ Eső🌧️ Repülő✈️
+Eső🌧️ Víz💧 Csiga🐌 Felhő☁️
+Villám⚡ Felhő☁️ Eső🌧️ Éjszaka🌌
+Szivárvány🌈 Nap☀️ Eső🌧️ Festék🎨
+Hó❄️ Kesztyű🧤 Hegy⛰️ Fenyő🌲
+Hóember⛄ Répa🥕 Sál🧣 Kesztyű🧤
+Hullám🌊 Vitorlás⛵ Hal🐟 Strand🏖️
+Víz💧 Hal🐟 Eső🌧️ Kád🛁
+Tűz🔥 Fa🌳 Gyertya🕯️ Hold🌙
+Hegy⛰️ Hó❄️ Fa🌳 Bakancs🥾
+Vulkán🌋 Tűz🔥 Hegy⛰️ Szikla🪨
+Sziget🏝️ Hullám🌊 Vitorlás⛵ Pálma🌴
+Sivatag🏜️ Nap☀️ Kaktusz🌵 Kígyó🐍
+Strand🏖️ Nap☀️ Hullám🌊 Kagyló🐚
+Fa🌳 Madár🐦 Bagoly🦉 Levél🍃
+Fenyő🌲 Hó❄️ Hegy⛰️ Mókus🐿️
+Pálma🌴 Nap☀️ Strand🏖️ Kókusz🥥
+Kaktusz🌵 Nap☀️ Sivatag🏜️ Virág🌼
+Levél🍃 Fa🌳 Szél🌬️ Eső🌧️
+Rózsa🌹 Ajándék🎁 Szív❤️ Méh🐝
+Tulipán🌷 Nap☀️ Méh🐝 Kosár🧺
+Napraforgó🌻 Méh🐝 Nap☀️ Traktor🚜
+Föld🌍 Rakéta🚀 Hold🌙 Hullám🌊
+Virág🌼 Méh🐝 Fű🌿 Nap☀️
+Csokor💐 Ajándék🎁 Szív❤️ Masni🎀
+Virágzás🌸 Fa🌳 Méh🐝 Nap☀️
+Fű🌿 Tea🍵 Méh🐝 Víz💧
+Palánta🌱 Víz💧 Nap☀️ Kesztyű🧤
+Szobanövény🪴 Ház🏠 Víz💧 Nap☀️
+Búza🌾 Traktor🚜 Nap☀️ Kenyér🍞
+Ősz🍂 Fa🌳 Eső🌧️ Szél🌬️
+Szikla🪨 Hegy⛰️ Hullám🌊 Bakancs🥾
+Farönk🪵 Fenyő🌲 Tűz🔥 Gomba🍄
+Toll🪶 Madár🐦 Kacsa🦆 Szél🌬️
+Kagyló🐚 Strand🏖️ Hullám🌊 Rák🦀
+Korall🪸 Hullám🌊 Bohóchal🐠 Víz💧
+Fészek🪹 Fa🌳 Toll🪶 Levél🍃
+Mancsnyom🐾 Kutya🐶 Hó❄️ Macska🐱
+Pókháló🕸️ Légy🪰 Víz💧 Ház🏠
+Szél🌬️ Levél🍃 Vitorlás⛵ Hullám🌊
+Tornádó🌪️ Szél🌬️ Felhő☁️ Eső🌧️
+Köd🌫️ Fa🌳 Autó🚗 Felhő☁️
+Naplemente🌅 Hullám🌊 Pálma🌴 Vitorlás⛵
+Éjszaka🌌 Hold🌙 Bagoly🦉 Ágy🛏️
+Üstökös☄️ Csillag⭐ Rakéta🚀 Éjszaka🌌
+Bolygó🪐 Hold🌙 Rakéta🚀 Csillag⭐
+Napfelkelte🌄 Kakas🐓 Kávé☕ Hegy⛰️
+Táj🏞️ Hegy⛰️ Fenyő🌲 Bőrönd🧳
+Hullócsillag🌠 Éjszaka🌌 Rakéta🚀 Hold🌙
 #Járművek és helyek
-Autó🚗 Benzinkút⛽ Kulcs🔑
-Taxi🚕 Pénz💵 Bőrönd🧳
-Busz🚌 Jegy🎫 Táska🎒
-Kamion🚚 Doboz📦 Benzinkút⛽
-Traktor🚜 Kukorica🌽 Búza🌾
-Bicikli🚲 Sisak⛑️ Láb🦶
-Roller🛴 Sisak⛑️ Cipő👟
-Motor🏍️ Sisak⛑️ Benzinkút⛽
-Vonat🚆 Jegy🎫 Bőrönd🧳
-Repülő✈️ Felhő☁️ Bőrönd🧳
-Helikopter🚁 Felhő☁️ Hegy⛰️
-Rakéta🚀 Csillag⭐ Hold🌙
-Vitorlás⛵ Hullám🌊 Szél🌬️
-Csónak🛶 Hal🐟 Víz💧
-Mentő🚑 Kórház🏥 Szív❤️
-Tűzoltóautó🚒 Víz💧 Létra🪜
-Rendőrautó🚓 Sziréna🚨 Lakat🔒
-Ház🏠 Kulcs🔑 Ágy🛏️
-Iskola🏫 Könyv📖 Ceruza✏️
-Kórház🏥 Gyógyszer💊 Ágy🛏️
-Templom⛪ Harang🔔 Gyertya🕯️
-Vár🏰 Korona👑 Kard🗡️
-Sátor⛺ Fa🌳 Hegy⛰️
-Cirkusz🎪 Lufi🎈 Jegy🎫
-Óriáskerék🎡 Jegy🎫 Lufi🎈
-Híd🌉 Víz💧 Autó🚗
+Autó🚗 Benzinkút⛽ Kulcs🔑 Jelzőlámpa🚦
+Taxi🚕 Pénz💵 Bőrönd🧳 Szálloda🏨
+Busz🚌 Jegy🎫 Táska🎒 Város🏙️
+Kamion🚚 Doboz📦 Benzinkút⛽ Autópálya🛣️
+Traktor🚜 Kukorica🌽 Búza🌾 Krumpli🥔
+Bicikli🚲 Sisak⛑️ Láb🦶 Autópálya🛣️
+Roller🛴 Sisak⛑️ Cipő👟 Város🏙️
+Motor🏍️ Sisak⛑️ Benzinkút⛽ Autópálya🛣️
+Vonat🚆 Jegy🎫 Bőrönd🧳 Város🏙️
+Repülő✈️ Felhő☁️ Bőrönd🧳 Jegy🎫
+Helikopter🚁 Felhő☁️ Hegy⛰️ Kórház🏥
+Rakéta🚀 Csillag⭐ Hold🌙 Tűz🔥
+Vitorlás⛵ Hullám🌊 Szél🌬️ Nap☀️
+Csónak🛶 Hal🐟 Horgászat🎣 Hullám🌊
+Mentő🚑 Kórház🏥 Szív❤️ Sziréna🚨
+Tűzoltóautó🚒 Víz💧 Létra🪜 Sziréna🚨
+Rendőrautó🚓 Sziréna🚨 Lakat🔒 Autópálya🛣️
+Ház🏠 Kulcs🔑 Ágy🛏️ Ajtó🚪
+Iskola🏫 Könyv📖 Ceruza✏️ Táska🎒
+Kórház🏥 Gyógyszer💊 Ágy🛏️ Ragtapasz🩹
+Templom⛪ Harang🔔 Gyertya🕯️ Gyűrű💍
+Vár🏰 Korona👑 Kard🗡️ Hegy⛰️
+Sátor⛺ Fa🌳 Hegy⛰️ Szúnyog🦟
+Cirkusz🎪 Lufi🎈 Jegy🎫 Ló🐴
+Óriáskerék🎡 Jegy🎫 Lufi🎈 Város🏙️
+Híd🌉 Víz💧 Autó🚗 Vonat🚆
+Benzinkút⛽ Autó🚗 Autópálya🛣️ Motor🏍️
+Autópálya🛣️ Busz🚌 Kamion🚚 Benzinkút⛽
+Jelzőlámpa🚦 Autó🚗 Séta🚶 Bicikli🚲
+Megálló🚏 Busz🚌 Jegy🎫 Város🏙️
+Metró🚇 Jegy🎫 Állomás🚉 Séta🚶
+Villamos🚋 Jegy🎫 Város🏙️ Villám⚡
+Gőzmozdony🚂 Fa🌳 Bőrönd🧳 Jegy🎫
+Gyorsvonat🚄 Bőrönd🧳 Város🏙️ Jegy🎫
+Sín🛤️ Bőrönd🧳 Állomás🚉 Hegy⛰️
+Állomás🚉 Bőrönd🧳 Jegy🎫 Város🏙️
+Libegő🚠 Hegy⛰️ Hó❄️ Jegy🎫
+Robogó🛵 Sisak⛑️ Város🏙️ Benzinkút⛽
+Versenyautó🏎 Kupa🏆 Sisak⛑️ Benzinkút⛽
+Kisbusz🚐 Bőrönd🧳 Autópálya🛣️ Benzinkút⛽
+Terepjáró🚙 Hegy⛰️ Fenyő🌲 Autópálya🛣️
+Furgon🚛 Doboz📦 Autópálya🛣️ Benzinkút⛽
+Kisteherautó🛻 Farönk🪵 Autópálya🛣️ Benzinkút⛽
+Riksa🛺 Nap☀️ Város🏙️ Pénz💵
+Hajó🚢 Hullám🌊 Bőrönd🧳 Horgony⚓
+Komp⛴ Autó🚗 Hullám🌊 Jegy🎫
+Motorcsónak🚤 Hullám🌊 Benzinkút⛽ Nap☀️
+Horgony⚓ Hullám🌊 Kötél🪢 Vitorlás⛵
+Kerék🛞 Autó🚗 Autópálya🛣️ Csavarkulcs🔧
+Ejtőernyő🪂 Felhő☁️ Repülő✈️ Szél🌬️
+UFO🛸 Hold🌙 Csillag⭐ Éjszaka🌌
+Sziréna🚨 Autó🚗 Kórház🏥 Tűz🔥
+Térkép🗺️ Bőrönd🧳 Hegy⛰️ Iránytű🧭
+Iránytű🧭 Fenyő🌲 Hegy⛰️ Vitorlás⛵
+Város🏙️ Autó🚗 Jelzőlámpa🚦 Séta🚶
+Kemping🏕️ Fenyő🌲 Tűz🔥 Hegy⛰️
+Stadion🏟️ Jegy🎫 Kupa🏆 Cipő👟
+Hullámvasút🎢 Jegy🎫 Lufi🎈 Cirkusz🎪
+Körhinta🎠 Lufi🎈 Jegy🎫 Hangjegy🎵
+Szálloda🏨 Bőrönd🧳 Kulcs🔑 Ágy🛏️
+Bolt🏪 Bevásárlókocsi🛒 Bankkártya💳 Kosár🧺
+Bank🏦 Pénz💵 Kulcs🔑 Lakat🔒
+Gyár🏭 Kamion🚚 Doboz📦 Fogaskerék⚙️
+Iroda🏢 Laptop💻 Papír📄 Kávé☕
+Posta🏤 Papír📄 Doboz📦 Bicikli🚲
+Mozi🎦 Jegy🎫 Popcorn🍿 Üdítő🥤
+Szökőkút⛲ Víz💧 Fa🌳 Város🏙️
+Játszótér🛝 Körhinta🎠 Labda⚽ Nap☀️
+Építkezés🏗️ Kalapács🔨 Tégla🧱 Kamion🚚
 #Tárgyak
-Óra⌚ Kéz✋ Ébresztőóra⏰
-Telefon📱 Hangjegy🎵 Fül👂
-Laptop💻 Számítógép🖥️ Billentyűzet⌨️
-Billentyűzet⌨️ Kéz✋ Laptop💻
-Tévé📺 Kanapé🛋️ Film🎬
-Fényképezőgép📷 Kép🖼️ Hegy⛰️
-Rádió📻 Hangjegy🎵 Fül👂
-Fejhallgató🎧 Hangjegy🎵 Telefon📱
-Mikrofon🎤 Hangjegy🎵 Száj👄
-Gitár🎸 Hangjegy🎵 Kéz✋
-Hegedű🎻 Hangjegy🎵 Kéz✋
-Dob🥁 Hangjegy🎵 Kéz✋
-Trombita🎺 Hangjegy🎵 Száj👄
-Könyv📖 Szemüveg👓 Táska🎒
-Ceruza✏️ Papír📄 Táska🎒
-Olló✂️ Papír📄 Fonal🧶
-Ecset🖌️ Kép🖼️ Papír📄
-Nagyító🔍 Szem👁️ Hangya🐜
-Kulcs🔑 Ajtó🚪 Autó🚗
-Lakat🔒 Kulcs🔑 Bicikli🚲
-Ajtó🚪 Kulcs🔑 Ház🏠
-Ágy🛏️ Hold🌙 Ház🏠
-Szék🪑 Ház🏠 Könyv📖
-Kanapé🛋️ Tévé📺 Ház🏠
-Kád🛁 Víz💧 Szappan🧼
-Szappan🧼 Kéz✋ Víz💧
-Vécé🚽 Tekercs🧻 Víz💧
-Seprű🧹 Levél🍃 Ház🏠
-Gyertya🕯️ Tűz🔥 Torta🎂
-Kalapács🔨 Szerszámosláda🧰 Ház🏠
-Kés🔪 Kenyér🍞 Alma🍎
-Kanál🥄 Leves🍲 Fagyi🍦
-Kosár🧺 Alma🍎 Kenyér🍞
-Doboz📦 Kamion🚚 Ajándék🎁
-Ajándék🎁 Torta🎂 Lufi🎈
-Lufi🎈 Ajándék🎁 Cirkusz🎪
-Esernyő☂️ Felhő☁️ Víz💧
-Bőrönd🧳 Repülő✈️ Autó🚗
+Óra⌚ Kéz✋ Számok🔢 Elem🔋
+Telefon📱 Hangjegy🎵 Fül👂 Elem🔋
+Laptop💻 Billentyűzet⌨️ Elem🔋 Papír📄
+Billentyűzet⌨️ Kéz✋ Laptop💻 Számok🔢
+Tévé📺 Kanapé🛋️ Film🎬 Popcorn🍿
+Fényképezőgép📷 Nap☀️ Hegy⛰️ Bőrönd🧳
+Rádió📻 Hangjegy🎵 Fül👂 Autó🚗
+Fejhallgató🎧 Hangjegy🎵 Telefon📱 Fül👂
+Mikrofon🎤 Hangjegy🎵 Száj👄 Film🎬
+Gitár🎸 Hangjegy🎵 Kéz✋ Mikrofon🎤
+Hegedű🎻 Hangjegy🎵 Kéz✋ Kotta🎼
+Dob🥁 Hangjegy🎵 Kéz✋ Kotta🎼
+Trombita🎺 Hangjegy🎵 Száj👄 Kotta🎼
+Könyv📖 Szemüveg👓 Táska🎒 Iskola🏫
+Ceruza✏️ Papír📄 Táska🎒 Iskola🏫
+Olló✂️ Papír📄 Fonal🧶 Kéz✋
+Ecset🖌️ Kép🖼️ Papír📄 Festék🎨
+Nagyító🔍 Szem👁️ Hangya🐜 Könyv📖
+Kulcs🔑 Ajtó🚪 Autó🚗 Ház🏠
+Lakat🔒 Kulcs🔑 Bicikli🚲 Bőrönd🧳
+Ajtó🚪 Kulcs🔑 Ház🏠 Harang🔔
+Ágy🛏️ Hold🌙 Ház🏠 Plüssmaci🧸
+Szék🪑 Ház🏠 Könyv📖 Iskola🏫
+Kanapé🛋️ Tévé📺 Ház🏠 Macska🐱
+Kád🛁 Víz💧 Szappan🧼 Kacsa🦆
+Szappan🧼 Kéz✋ Víz💧 Kád🛁
+Vécé🚽 Szappan🧼 Víz💧 Ajtó🚪
+Seprű🧹 Levél🍃 Ház🏠 Ősz🍂
+Gyertya🕯️ Tűz🔥 Torta🎂 Hold🌙
+Kalapács🔨 Szerszámosláda🧰 Ház🏠 Kéz✋
+Kés🔪 Kenyér🍞 Alma🍎 Villa🍴
+Kanál🥄 Leves🍲 Fagyi🍦 Zabkása🥣
+Kosár🧺 Alma🍎 Kenyér🍞 Gomba🍄
+Doboz📦 Kamion🚚 Ajándék🎁 Postaláda📮
+Ajándék🎁 Torta🎂 Lufi🎈 Karácsonyfa🎄
+Lufi🎈 Ajándék🎁 Cirkusz🎪 Torta🎂
+Esernyő☂️ Felhő☁️ Víz💧 Szél🌬️
+Bőrönd🧳 Repülő✈️ Autó🚗 Szálloda🏨
+Csont🦴 Kutya🐶 Kórház🏥 Csirkecomb🍗
+Ébresztőóra⏰ Ágy🛏️ Nap☀️ Kávé☕
+Számítógép🖥️ Billentyűzet⌨️ Elem🔋 Papír📄
+Nyomtató🖨️ Papír📄 Laptop💻 Kép🖼️
+Számítógépegér🖱️ Kéz✋ Laptop💻 Billentyűzet⌨️
+Lemez💿 Hangjegy🎵 Laptop💻 Film🎬
+Kamera🎥 Mikrofon🎤 Film🎬 Tévé📺
+Videókazetta📼 Tévé📺 Film🎬 Doboz📦
+Film🎬 Tévé📺 Popcorn🍿 Jegy🎫
+Elem🔋 Villám⚡ Telefon📱 Ébresztőóra⏰
+Dugó🔌 Villám⚡ Laptop💻 Ház🏠
+Villanykörte💡 Villám⚡ Hold🌙 Ház🏠
+Zseblámpa🔦 Hold🌙 Elem🔋 Kemping🏕️
+Távcső🔭 Hold🌙 Hegy⛰️ Csillag⭐
+Mikroszkóp🔬 Iskola🏫 Légy🪰 Szem👁️
+Mágnes🧲 Csavar🔩 Iránytű🧭 Szerszámosláda🧰
+Harang🔔 Karácsonyfa🎄 Hangjegy🎵 Fül👂
+Hangszóró🔊 Hangjegy🎵 Tévé📺 Fül👂
+Hangjegy🎵 Fül👂 Mikrofon🎤 Zongora🎹
+Kotta🎼 Zongora🎹 Papír📄 Mikrofon🎤
+Zongora🎹 Hangjegy🎵 Kéz✋ Kotta🎼
+Szaxofon🎷 Hangjegy🎵 Száj👄 Kotta🎼
+Harmonika🪗 Hangjegy🎵 Kéz✋ Tánc💃
+Furulya🪈 Hangjegy🎵 Száj👄 Iskola🏫
+Papír📄 Ceruza✏️ Olló✂️ Iskola🏫
+Füzet📓 Táska🎒 Ceruza✏️ Iskola🏫
+Golyóstoll🖊️ Papír📄 Táska🎒 Kéz✋
+Zsírkréta🖍 Papír📄 Festék🎨 Táska🎒
+Vonalzó📏 Táska🎒 Ceruza✏️ Papír📄
+Gémkapocs📎 Papír📄 Füzet📓 Iroda🏢
+Rajzszög📌 Papír📄 Térkép🗺️ Kép🖼️
+Naptár📅 Torta🎂 Ébresztőóra⏰ Ajándék🎁
+Boríték✉️ Papír📄 Postaláda📮 Golyóstoll🖊️
+Postaláda📮 Papír📄 Ház🏠 Doboz📦
+Újság📰 Szemüveg👓 Kávé☕ Papír📄
+Címke🏷 Póló👕 Pénz💵 Doboz📦
+Jegy🎫 Hullámvasút🎢 Film🎬 Cirkusz🎪
+Pénz💵 Bevásárlókocsi🛒 Bank🏦 Bolt🏪
+Érme🪙 Bank🏦 Bolt🏪 Bevásárlókocsi🛒
+Bankkártya💳 Bevásárlókocsi🛒 Bolt🏪 Pénz💵
+Bevásárlókocsi🛒 Alma🍎 Tej🥛 Bolt🏪
+Fonal🧶 Kesztyű🧤 Olló✂️ Sál🧣
+Cérna🧵 Póló👕 Olló✂️ Nadrág👖
+Varrótű🪡 Cérna🧵 Póló👕 Olló✂️
+Biztosítótű🧷 Póló👕 Cérna🧵 Nadrág👖
+Kötél🪢 Vitorlás⛵ Hegy⛰️ Horgony⚓
+Kép🖼️ Ház🏠 Ecset🖌️ Fa🌳
+Festék🎨 Ecset🖌️ Papír📄 Kép🖼️
+Tükör🪞 Szem👁️ Rúzs💄 Ház🏠
+Ablak🪟 Nap☀️ Ház🏠 Eső🌧️
+Létra🪜 Ház🏠 Fa🌳 Kalapács🔨
+Vödör🪣 Víz💧 Strand🏖️ Szivacs🧽
+Szivacs🧽 Víz💧 Szappan🧼 Autó🚗
+Tekercs🧻 Kosár🧺 Víz💧 Ház🏠
+Zuhany🚿 Víz💧 Szappan🧼 Kád🛁
+Fogkefe🪥 Víz💧 Száj👄 Tükör🪞
+Borotva🪒 Tükör🪞 Víz💧 Szappan🧼
+Fésű🪮 Tükör🪞 Kézitáska👜 Víz💧
+Mosdó🚰 Víz💧 Szappan🧼 Kéz✋
+Tányér🍽 Spagetti🍝 Kenyér🍞 Csirkecomb🍗
+Villa🍴 Saláta🥗 Spagetti🍝 Csirkecomb🍗
+Teáskanna🫖 Víz💧 Citrom🍋 Méz🍯
+Szemetes🗑️ Papír📄 Seprű🧹 Banán🍌
+Szerszámosláda🧰 Csavar🔩 Ház🏠 Autó🚗
+Csavarkulcs🔧 Autó🚗 Bicikli🚲 Szerszámosláda🧰
+Csavarhúzó🪛 Szerszámosláda🧰 Szék🪑 Kéz✋
+Csavar🔩 Szék🪑 Szerszámosláda🧰 Bicikli🚲
+Fogaskerék⚙️ Gyár🏭 Bicikli🚲 Csavarkulcs🔧
+Fűrész🪚 Farönk🪵 Szék🪑 Szerszámosláda🧰
+Fejsze🪓 Fenyő🌲 Farönk🪵 Tűz🔥
+Tégla🧱 Ház🏠 Kalapács🔨 Kesztyű🧤
+Lánc⛓ Lakat🔒 Bicikli🚲 Horgony⚓
+Hordó🛢 Kamion🚚 Benzinkút⛽ Gyár🏭
+Poroltó🧯 Tűz🔥 Ház🏠 Autó🚗
+Gyógyszer💊 Kórház🏥 Víz💧 Hőmérő🌡
+Hőmérő🌡 Kórház🏥 Nap☀️ Hó❄️
+Ragtapasz🩹 Kórház🏥 Lábszár🦵 Kéz✋
+Injekció💉 Gyógyszer💊 Kórház🏥 Vér🩸
+Sztetoszkóp🩺 Szív❤️ Fül👂 Kórház🏥
+Kémcső🧪 Iskola🏫 Víz💧 Kesztyű🧤
+Petárda🧨 Tűz🔥 Hold🌙 Buli🎉
+Homokóra⏳ Strand🏖️ Ébresztőóra⏰ Stopper⏱️
+Stopper⏱️ Cipő👟 Érem🏅 Úszás🏊
+Mérleg⚖️ Bolt🏪 Alma🍎 Krumpli🥔
+Kard🗡️ Vár🏰 Kesztyű🧤 Korona👑
+Pajzs🛡️ Vár🏰 Kard🗡️ Korona👑
+Varázspálca🪄 Cilinder🎩 Csillag⭐ Könyv📖
+Zászló🏁 Kupa🏆 Érem🏅 Stopper⏱️
+Pénzeszsák💰 Bank🏦 Pénz💵 Kulcs🔑
+Lámpás🏮 Hold🌙 Tűz🔥 Buli🎉
+Koponya💀 Csont🦴 Sütőtök🎃 Hold🌙
+Csákány⛏️ Szikla🪨 Hegy⛰️ Szerszámosláda🧰
+Telefonkagyló📞 Fül👂 Száj👄 Számok🔢
+Szatyor🛍️ Bolt🏪 Pénz💵 Ajándék🎁
 #Ruhák és testrészek
-Szemüveg👓 Könyv📖 Szem👁️
-Napszemüveg🕶️ Nap☀️ Strand🏖️
-Kalap👒 Nap☀️ Virág🌼
-Korona👑 Vár🏰 Gyémánt💎
-Gyűrű💍 Szív❤️ Ajándék🎁
-Sál🧣 Hó❄️ Kabát🧥
-Kesztyű🧤 Hó❄️ Kéz✋
-Kabát🧥 Hó❄️ Sál🧣
-Póló👕 Nadrág👖 Táska🎒
-Nadrág👖 Cipő👟 Póló👕
-Zokni🧦 Láb🦶 Cipő👟
-Cipő👟 Labda⚽ Zokni🧦
-Csizma👢 Eső🌧️ Láb🦶
-Bikini👙 Nap☀️ Hullám🌊
-Táska🎒 Könyv📖 Ceruza✏️
-Szem👁️ Szemüveg👓 Könyv📖
-Fül👂 Hangjegy🎵 Telefon📱
-Orr👃 Virág🌼 Kutya🐶
-Száj👄 Fog🦷 Alma🍎
-Fog🦷 Alma🍎 Cukorka🍬
-Nyelv👅 Fagyi🍦 Száj👄
-Kéz✋ Kesztyű🧤 Ceruza✏️
-Láb🦶 Zokni🧦 Cipő👟
-Szív❤️ Rózsa🌹 Ajándék🎁
+Szemüveg👓 Könyv📖 Szem👁️ Iskola🏫
+Napszemüveg🕶️ Nap☀️ Strand🏖️ Autó🚗
+Kalap👒 Nap☀️ Virág🌼 Strand🏖️
+Korona👑 Vár🏰 Gyémánt💎 Masni🎀
+Gyűrű💍 Szív❤️ Ajándék🎁 Kéz✋
+Sál🧣 Hó❄️ Kesztyű🧤 Szél🌬️
+Kesztyű🧤 Hó❄️ Kéz✋ Sál🧣
+Kabát🧥 Hó❄️ Sál🧣 Eső🌧️
+Póló👕 Nadrág👖 Táska🎒 Cipő👟
+Nadrág👖 Cipő👟 Póló👕 Kabát🧥
+Zokni🧦 Láb🦶 Cipő👟 Hó❄️
+Cipő👟 Labda⚽ Zokni🧦 Láb🦶
+Csizma👢 Eső🌧️ Láb🦶 Kabát🧥
+Bikini👙 Nap☀️ Hullám🌊 Strand🏖️
+Táska🎒 Könyv📖 Ceruza✏️ Iskola🏫
+Szem👁️ Szemüveg👓 Könyv📖 Víz💧
+Fül👂 Hangjegy🎵 Telefon📱 Harang🔔
+Orr👃 Virág🌼 Kutya🐶 Rózsa🌹
+Száj👄 Fog🦷 Alma🍎 Mikrofon🎤
+Fog🦷 Alma🍎 Csoki🍫 Répa🥕
+Nyelv👅 Fagyi🍦 Száj👄 Citrom🍋
+Kéz✋ Kesztyű🧤 Ceruza✏️ Gyűrű💍
+Láb🦶 Zokni🧦 Cipő👟 Labda⚽
+Szív❤️ Rózsa🌹 Ajándék🎁 Gyűrű💍
+Kar💪 Kéz✋ Súlyemelés🏋️ Injekció💉
+Lábszár🦵 Nadrág👖 Roller🛴 Ragtapasz🩹
+Agy🧠 Könyv📖 Kirakó🧩 Villanykörte💡
+Vér🩸 Kórház🏥 Ragtapasz🩹 Injekció💉
+Lábnyom👣 Strand🏖️ Cipő👟 Hó❄️
+Ing👔 Iroda🏢 Nadrág👖 Aktatáska💼
+Ruha👗 Magassarkú👠 Tánc💃 Masni🎀
+Fürdőruha🩱 Nap☀️ Hullám🌊 Strand🏖️
+Rövidnadrág🩳 Nap☀️ Póló👕 Strand🏖️
+Papucs🩴 Strand🏖️ Nap☀️ Láb🦶
+Bakancs🥾 Hegy⛰️ Fenyő🌲 Láb🦶
+Magassarkú👠 Ruha👗 Tánc💃 Kézitáska👜
+Balettcipő🩰 Hangjegy🎵 Láb🦶 Tánc💃
+Sapka🧢 Nap☀️ Stadion🏟️ Póló👕
+Cilinder🎩 Cirkusz🎪 Nyúl🐰 Csillag⭐
+Sisak⛑️ Bicikli🚲 Motor🏍️ Roller🛴
+Kézitáska👜 Kulcs🔑 Rúzs💄 Pénz💵
+Pénztárca👛 Bankkártya💳 Bevásárlókocsi🛒 Kézitáska👜
+Aktatáska💼 Iroda🏢 Papír📄 Laptop💻
+Rúzs💄 Tükör🪞 Kézitáska👜 Száj👄
+Körömlakk💅 Kéz✋ Rúzs💄 Festék🎨
+Gyémánt💎 Gyűrű💍 Korona👑 Ajándék🎁
+Masni🎀 Ajándék🎁 Ruha👗 Plüssmaci🧸
+Legyező🪭 Nap☀️ Kéz✋ Tánc💃
 #Játék és sport
-Labda⚽ Cipő👟 Fű🌿
-Kosárlabda🏀 Kéz✋ Cipő👟
-Tenisz🎾 Kupa🏆 Cipő👟
-Biliárd🎱 Háromszög🔺 Kupa🏆
-Síelés⛷️ Hegy⛰️ Kesztyű🧤
-Szánkó🛷 Hó❄️ Sál🧣
-Korcsolya⛸️ Hó❄️ Kesztyű🧤
-Gördeszka🛹 Cipő👟 Sisak⛑️
-Úszás🏊 Víz💧 Hal🐟
-Futás🏃 Cipő👟 Érem🏅
-Horgászat🎣 Víz💧 Csónak🛶
-Boksz🥊 Kéz✋ Érem🏅
-Súlyemelés🏋️ Kar💪 Érem🏅
-Kupa🏆 Érem🏅 Labda⚽
-Érem🏅 Futás🏃 Kupa🏆
-Dobókocka🎲 Kéz✋ Kupa🏆
-Plüssmaci🧸 Ágy🛏️ Ajándék🎁
-Karácsonyfa🎄 Hó❄️ Ajándék🎁
-Tűzijáték🎆 Hold🌙 Csillag⭐
+Labda⚽ Cipő👟 Fű🌿 Kupa🏆
+Kosárlabda🏀 Kéz✋ Cipő👟 Kupa🏆
+Tenisz🎾 Kupa🏆 Cipő👟 Érem🏅
+Biliárd🎱 Kéz✋ Kupa🏆 Számok🔢
+Síelés⛷️ Hegy⛰️ Kesztyű🧤 Hó❄️
+Szánkó🛷 Hó❄️ Sál🧣 Hegy⛰️
+Korcsolya⛸️ Hó❄️ Kesztyű🧤 Hangjegy🎵
+Gördeszka🛹 Cipő👟 Sisak⛑️ Város🏙️
+Úszás🏊 Víz💧 Hal🐟 Érem🏅
+Futás🏃 Cipő👟 Lábszár🦵 Stopper⏱️
+Horgászat🎣 Kemping🏕️ Víz💧 Giliszta🪱
+Boksz🥊 Kéz✋ Érem🏅 Kar💪
+Súlyemelés🏋️ Kar💪 Érem🏅 Kupa🏆
+Kupa🏆 Érem🏅 Labda⚽ Futás🏃
+Érem🏅 Futás🏃 Súlyemelés🏋️ Úszás🏊
+Dobókocka🎲 Kéz✋ Számok🔢 Plüssmaci🧸
+Plüssmaci🧸 Ágy🛏️ Ajándék🎁 Szív❤️
+Karácsonyfa🎄 Hó❄️ Ajándék🎁 Csillag⭐
+Tűzijáték🎆 Hold🌙 Csillag⭐ Buli🎉
+Baseball⚾ Fű🌿 Stadion🏟️ Kéz✋
+Röplabda🏐 Kéz✋ Strand🏖️ Cipő👟
+Rögbi🏉 Fű🌿 Stadion🏟️ Futás🏃
+Pingpong🏓 Kéz✋ Kupa🏆 Érem🏅
+Tollaslabda🏸 Cipő👟 Kéz✋ Érem🏅
+Golf⛳ Fű🌿 Nap☀️ Kupa🏆
+Darts🎯 Kéz✋ Számok🔢 Kupa🏆
+Bowling🎳 Cipő👟 Számok🔢 Kupa🏆
+Kapu🥅 Fű🌿 Cipő👟 Kesztyű🧤
+Frizbi🥏 Kutya🐶 Fa🌳 Kéz✋
+Görkorcsolya🛼 Cipő👟 Sisak⛑️ Autópálya🛣️
+Hódeszka🏂 Hegy⛰️ Kesztyű🧤 Hó❄️
+Szörfözés🏄 Nap☀️ Szél🌬️ Strand🏖️
+Evezés🚣 Víz💧 Érem🏅 Hullám🌊
+Búvárkodás🤿 Bohóchal🐠 Hullám🌊 Kagyló🐚
+Lovaglás🏇 Fű🌿 Sisak⛑️ Kupa🏆
+Vívás🤺 Érem🏅 Kesztyű🧤 Kard🗡️
+Karate🥋 Kupa🏆 Érem🏅 Láb🦶
+Jóga🧘 Fa🌳 Nap☀️ Fű🌿
+Mászás🧗 Hegy⛰️ Kötél🪢 Bakancs🥾
+Zsonglőr🤹 Cirkusz🎪 Kéz✋ Jegy🎫
+Biciklizés🚴 Sisak⛑️ Autópálya🛣️ Érem🏅
+Tánc💃 Hangjegy🎵 Magassarkú👠 Ruha👗
+Sakk♟ Korona👑 Ló🐴 Vár🏰
+Kártya🃏 Kéz✋ Szív❤️ Számok🔢
+Kirakó🧩 Plüssmaci🧸 Kép🖼️ Kéz✋
+Jojó🪀 Kéz✋ Cérna🧵 Ajándék🎁
+Papírsárkány🪁 Szél🌬️ Felhő☁️ Fű🌿
+Kontroller🎮 Tévé📺 Kéz✋ Elem🔋
+Vízipisztoly🔫 Nap☀️ Strand🏖️ Kád🛁
+Buborék🫧 Szappan🧼 Víz💧 Szél🌬️
+Birkózás🤼 Kar💪 Kupa🏆 Érem🏅
+Kézilabda🤾 Cipő👟 Kapu🥅 Kupa🏆
+Vízilabda🤽 Úszás🏊 Kapu🥅 Kupa🏆
+Cigánykerék🤸 Fű🌿 Kéz✋ Láb🦶
+Krikett🏏 Fű🌿 Cipő👟 Kupa🏆
+Curling🥌 Hó❄️ Seprű🧹 Érem🏅
+#Emberek és mesék
+Kisbaba👶 Tej🥛 Plüssmaci🧸 Ágy🛏️
+Kislány👧 Plüssmaci🧸 Táska🎒 Lufi🎈
+Kisfiú👦 Táska🎒 Labda⚽ Plüssmaci🧸
+Nagymama👵 Szemüveg👓 Könyv📖 Fonal🧶
+Nagypapa👴 Szemüveg👓 Kávé☕ Könyv📖
+Család👨‍👩‍👧‍👦 Ház🏠 Szív❤️ Kosár🧺
+Rendőr👮 Autó🚗 Sziréna🚨 Kulcs🔑
+Tűzoltó👨‍🚒 Víz💧 Létra🪜 Sisak⛑️
+Orvos👩‍⚕️ Szív❤️ Kórház🏥 Hőmérő🌡
+Tanár👨‍🏫 Könyv📖 Ceruza✏️ Iskola🏫
+Szakács👩‍🍳 Kés🔪 Leves🍲 Répa🥕
+Gazda👨‍🌾 Kukorica🌽 Kakas🐓 Traktor🚜
+Pilóta👩‍✈️ Felhő☁️ Bőrönd🧳 Térkép🗺️
+Űrhajós👨‍🚀 Csillag⭐ Hold🌙 Éjszaka🌌
+Festő👩‍🎨 Kép🖼️ Papír📄 Virág🌼
+Szerelő👨‍🔧 Autó🚗 Fogaskerék⚙️ Szerszámosláda🧰
+Énekes👩‍🎤 Hangjegy🎵 Száj👄 Kotta🎼
+Bíró👨‍⚖️ Könyv📖 Papír📄 Golyóstoll🖊️
+Építőmunkás👷 Kalapács🔨 Tégla🧱 Létra🪜
+Tudós👩‍🔬 Nagyító🔍 Villanykörte💡 Könyv📖
+Bohóc🤡 Lufi🎈 Cirkusz🎪 Ajándék🎁
+Királyfi🤴 Vár🏰 Ló🐴 Kard🗡️
+Hercegnő👸 Vár🏰 Ruha👗 Gyémánt💎
+Mikulás🎅 Hó❄️ Ajándék🎁 Fenyő🌲
+Angyal👼 Felhő☁️ Csillag⭐ Toll🪶
+Tündér🧚 Virág🌼 Csillag⭐ Szivárvány🌈
+Varázsló🧙 Könyv📖 Csillag⭐ Cilinder🎩
+Vámpír🧛 Hold🌙 Vár🏰 Vér🩸
+Szellem👻 Hold🌙 Ház🏠 Sütőtök🎃
+Sellő🧜‍♀️ Kagyló🐚 Hullám🌊 Hal🐟
+Zombi🧟 Hold🌙 Sütőtök🎃 Csont🦴
+Robot🤖 Elem🔋 Fogaskerék⚙️ Laptop💻
+Űrlény👽 Hold🌙 Csillag⭐ Éjszaka🌌
+Szuperhős🦸 Kar💪 Város🏙️ Villám⚡
+Nindzsa🥷 Hold🌙 Kard🗡️ Fa🌳
+Detektív🕵️ Nagyító🔍 Papír📄 Cilinder🎩
+Táncos🕺 Hangjegy🎵 Cipő👟 Buli🎉
+Vőlegény🤵 Gyűrű💍 Csokor💐 Torta🎂
+Menyasszony👰 Csokor💐 Gyűrű💍 Szív❤️
+Diplomás🧑‍🎓 Könyv📖 Iskola🏫 Buli🎉
+#Mozdulatok és érzések
+Alvás😴 Hold🌙 Plüssmaci🧸 Ágy🛏️
+Nevetés😂 Buli🎉 Cirkusz🎪 Film🎬
+Sírás😢 Víz💧 Ragtapasz🩹 Kórház🏥
+Harag😡 Tűz🔥 Vulkán🌋 Villám⚡
+Félelem😱 Hold🌙 Villám⚡ Kígyó🐍
+Szerelem😍 Rózsa🌹 Gyűrű💍 Szerelmeslevél💌
+Csók😘 Szív❤️ Rózsa🌹 Szerelmeslevél💌
+Ásítás🥱 Hold🌙 Ágy🛏️ Ébresztőóra⏰
+Tüsszentés🤧 Virág🌼 Hó❄️ Hőmérő🌡
+Láz🤒 Ágy🛏️ Gyógyszer💊 Kórház🏥
+Fázás🥶 Kesztyű🧤 Sál🧣 Hó❄️
+Izzadás🥵 Nap☀️ Futás🏃 Víz💧
+Szédülés😵 Hullámvasút🎢 Körhinta🎠 Gyógyszer💊
+Születésnap🥳 Lufi🎈 Ajándék🎁 Gyertya🕯️
+Kacsintás😉 Szem👁️ Szív❤️ Integetés👋
+Ölelés🫂 Szív❤️ Plüssmaci🧸 Ház🏠
+Integetés👋 Vonat🚆 Repülő✈️ Bőrönd🧳
+Taps👏 Hangjegy🎵 Cirkusz🎪 Kupa🏆
+Kézfogás🤝 Aktatáska💼 Kupa🏆 Iroda🏢
+Írás✍ Papír📄 Füzet📓 Iskola🏫
+Séta🚶 Fa🌳 Nap☀️ Cipő👟
+Fürdés🛀 Víz💧 Szappan🧼 Szivacs🧽
+Hajvágás💇 Tükör🪞 Olló✂️ Szappan🧼
+Esküvő💒 Csokor💐 Gyűrű💍 Torta🎂
+Buli🎉 Lufi🎈 Hangjegy🎵 Torta🎂
+Gondolkodás🤔 Könyv📖 Kirakó🧩 Villanykörte💡
+Öröm😃 Integetés👋 Kupa🏆 Buli🎉
+Meglepetés😮 Ajándék🎁 Torta🎂 Lufi🎈
+Csend🤫 Könyv📖 Ágy🛏️ Hold🌙
 `.trim().split('\n')){
   if(row.startsWith('#')) {
     picturePacks.push({title:row.slice(1),words:[]});
@@ -7845,6 +8219,8 @@ Tűzijáték🎆 Hold🌙 Csillag⭐
 const decks = restoreDecks(saved);
 const pictureAll=picturePacks.map((_,i)=>i);
 const pictureGroups=pictureAll.filter(i=>Array.isArray(saved?.pictureGroups)&&saved.pictureGroups.includes(i));
+// A régi teljes kijelölésbe az új témák is beletartoznak.
+if(!saved?.pictureVersion && pictureGroups.length===7 && pictureGroups.every((id,i)=>id===i)) pictureGroups.push(...pictureAll.slice(7));
 const pictureWords=new Set(picturePacks.flatMap(p=>p.words.map(x=>x.word)));
 decks.picture={packs:picturePacks,all:pictureAll,groups:pictureGroups.length?pictureGroups:[...pictureAll],
   used:Array.isArray(saved?.pictureUsed)?saved.pictureUsed.filter(w=>pictureWords.has(w)):[]};
@@ -7868,7 +8244,7 @@ function save() {
   try {
     localStorage.setItem(key, JSON.stringify({
       edition:6, mode:textMode, pictures:mode==='picture',
-      pictureGroups:decks.picture.groups, pictureUsed:decks.picture.used, easy:easy.groups, easyUsed:easy.used,
+      pictureVersion:2, pictureGroups:decks.picture.groups, pictureUsed:decks.picture.used, easy:easy.groups, easyUsed:easy.used,
       groups:full.groups.filter(g=>g!==adultGroup), used:full.used.filter(w=>!adultWords.has(w))
     }));
   } catch {}
@@ -8145,7 +8521,7 @@ function startPress(el,id) {
     el.querySelector('.face').classList.toggle('illustrated',mode==='picture');
     el.querySelector('.face').innerHTML = `
       ${header}
-      <strong class="${text.length>16?'long':''}">${safe(text)}</strong>
+      <strong class="${(text.length>16 || (mode==='picture' && text.length>10))?'long':''}">${safe(text)}</strong>
       <small>Ne mondd ki!</small>`;
     el.classList.add('visible');
     el.querySelector('.hold-zone span').textContent = 'Engedd el az elrejtéshez';
